@@ -1,0 +1,56 @@
+CUATRO MINEROS — COMPOSICIÓN CORREGIDA
+
+ENTRADA
+Abrir index.html o ejecutar node checks/preview.cjs; PORT opcional.
+La vista activa sigue en http://127.0.0.1:8768/.
+No se publicó el sitio. Three/GLTF y el módulo Blender se conservan sin cargar.
+
+CAMBIOS
+styles.css se reescribió como un único sistema, retirando reglas acumuladas.
+Plano de fondo: imágenes y velos 0–1, contornos 2. Movimiento lento.
+Plano principal: titulares, lectura, enlaces y composición de producto 10.
+Plano cercano: corredores .edge-plane con z-index 6, recorte fijo, pointer-events
+none y anchura limitada a gutter menos 6px. Sólo se transforma la imagen interior.
+Los PNG nunca entran en el área de lectura, aunque su recorrido vertical sea mayor.
+
+Se retiraron de la experiencia los dos SVG de primer plano, incluidos los polígonos
+minerales. Se usan assets/hojas/hoja1.png y hoja3.png. Originales intactos, con
+transparencia; tamaños máximos 280px y blur CSS pequeño, estático y no animado.
+No hay desenfoques grandes, partículas ni WebGL activo.
+
+La uva pasó a .vine-editorial: texto e imagen en columnas propias, sin un velo o
+un degradado que atraviese la fotografía. En móvil, texto y luego imagen, con
+40px de separación. El fondo claro y ondas más bajas continúan hacia el producto.
+El mineral y el fuego se enlazan sobre un mismo ambiente oscuro sin otro corte
+ondulado entre ambos. Los pies tienen su propio espacio y no cruzan el relato.
+
+Footer: Instagram y TikTok exactos, iconos SVG discretos, enlaces de 44px de alto,
+noopener noreferrer y foco visible. Facebook sólo existe como comentario de código.
+El controlador GSAP consulta exclusivamente los enlaces del header, por lo que
+las redes externas no se interpretan como anclas de escenas.
+
+HILO CONSERVADO
+Ica y memoria de la tierra → oficio y profundidad → fuego como metáfora → vid →
+aparición del envase y estuche → contacto. Frases y datos suministrados por la marca
+se conservan; no se inventaron biografías ni métodos de elaboración.
+
+REVISIÓN Y MEDICIÓN
+Screen Ruler disponible y usado en la pestaña activada de Sakari (1878x954),
+para inspeccionar estructura y medir elementos de la referencia. No estaba
+activado en la landing local; ésta se midió con DOM y capturas del navegador.
+No se añadieron cambios temporales con Screen Ruler ni se alteró Sakari.
+
+Landing escritorio: imagen y texto de uva de unos 420px, separados por 83px
+con viewport de 1067px; corredores de borde de 58px.
+Móvil 390x844 (clientWidth 375px): márgenes 22.4px y 40px entre texto e imagen.
+Corredores de 16.4px, separación mínima 6px a la lectura y cero intersecciones
+horizontales medidas con los contenedores principales.
+Footer revisado a 320x740; enlaces de 44px, sin overflow.
+Escritorio ancho/bajo 1920x720: se detectó y corrigió un solapamiento de lectura
+con pies en hero/origen. Tipografía hero limitada por altura de viewport y
+ajuste de título de origen en pantallas bajas. Separación final 65.4px/37.9px.
+Consola sin errores ni avisos. Todos los recursos cargaron.
+node checks/verify.cjs: contenido, ARIA, anclas, rutas, PNG, fuentes y HTTP; redes
+exactas, ausencia de Facebook falso y retirada de los SVG poligonales verificadas.
+No se midieron FPS. Reduced motion está implementado y comprobado por código;
+no se emuló la preferencia del sistema durante esta revisión.

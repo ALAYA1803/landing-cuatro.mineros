@@ -1,0 +1,26 @@
+/* Fuentes locales: sin solicitudes de red, compatibles con file://.
+   Subconjunto latin: incluye las vocales acentuadas, la n con tilde y puntuacion.
+   Archivos variables con pesos declarados 400-600. Licencias OFL adjuntas. */
+@font-face {
+  font-family: 'Bodoni Moda';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('./bodoni-moda-latin-variable.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('./source-sans-3-latin-variable.woff2') format('woff2');
+}
+
+/* Cursiva real para los fragmentos destacados de los titulares. */
+@font-face {
+  font-family: 'Bodoni Moda';
+  font-style: italic;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('./bodoni-moda-latin-italic-variable.woff2') format('woff2');
+}

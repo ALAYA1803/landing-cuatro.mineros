@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Prototipo de archivo documental con un visor geométrico accesible, fichas y galería.">
+  <title>Archivo de formas — Estudio de objetos</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Scripts clásicos con defer: funcionan también al abrir index.html con file://. -->
+  <script defer src="js/records.js"></script>
+  <script defer src="js/viewer.js"></script>
+  <script defer src="js/gallery.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#archivo">Saltar al contenido</a>
+  <header class="site-header">
+    <a class="wordmark" href="#archivo" aria-label="Archivo de formas, inicio"><span class="brand-mark" aria-hidden="true"></span>Archivo de formas</a>
+    <nav aria-label="Navegación principal">
+      <a href="#archivo">Archivo</a><a href="#ficha">Ficha</a><a href="#galeria">Galería</a><a href="#fuentes">Fuentes</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro page-width" id="archivo" aria-labelledby="archive-title">
+      <div><p class="eyebrow">Colección de estudio · Archivo abierto</p><h1 id="archive-title">Un archivo para<br><em>mirar de cerca.</em></h1></div>
+      <div class="intro-aside"><p>Forma, superficie y proporción.<br>Explora cada objeto a tu ritmo.</p><a class="text-link" href="#exploracion">Explorar el registro</a></div>
+    </section>
+
+    <section class="exploration page-width" id="exploracion" aria-label="Exploración del objeto">
+      <div class="exploration-sticky">
+        <div class="viewer-card" data-viewer>
+          <div class="viewer-topline"><span class="eyebrow">Mesa de observación</span><span class="small-tag">Simulación 2D</span></div>
+          <div class="viewer-stage" tabindex="0" role="group" aria-label="Visor rotatorio del objeto" aria-describedby="viewer-help viewer-description" aria-keyshortcuts="ArrowLeft ArrowRight Home R">
+            <!-- Sustituye este SVG por una fotografía local si existe un objeto documentado. -->
+            <img class="viewer-fallback" src="assets/object-front.svg" width="900" height="760" alt="Vista frontal de un cilindro de estudio gris con anillos y una marca geométrica central.">
+            <canvas id="object-canvas" hidden role="img" aria-label="Proyección interactiva de un cilindro geométrico de estudio"></canvas>
+            <span class="stage-note" aria-hidden="true">FORMA / SUPERFICIE / VOLUMEN</span>
+            <span class="angle-readout" aria-hidden="true"><span data-angle>000</span>°</span>
+          </div>
+          <p id="viewer-description" class="sr-only">Pieza geométrica ficticia, sin escala ni material real acreditados. El visor simula volumen mediante Canvas 2D; no es un escaneo ni un modelo tridimensional.</p>
+          <div class="viewer-toolbar" role="group" aria-label="Vistas del objeto">
+            <button type="button" data-view="0" aria-pressed="true" disabled>Frente</button>
+            <button type="button" data-view="90" aria-pressed="false" disabled>90°</button>
+            <button type="button" data-view="180" aria-pressed="false" disabled>180°</button>
+            <button type="button" data-view="270" aria-pressed="false" disabled>270°</button>
+            <button type="button" data-reset disabled>Restablecer</button>
+          </div>
+          <div class="viewer-footer"><p id="viewer-help">Desplázate para girar. Enfoca el visor y usa las flechas; Inicio o R restablecen la vista.</p><p data-viewer-mode>Vista estática disponible.</p></div>
+          <p class="sr-only" role="status" aria-live="polite" data-viewer-status></p>
+          <noscript><p class="notice">JavaScript está desactivado. Puedes consultar la vista frontal, la ficha y las imágenes originales de la galería.</p></noscript>
+        </div>
+
+        <article class="record-panel" id="ficha" aria-labelledby="record-title">
+          <div class="record-heading"><span class="eyebrow" data-record="id">OBJ-001</span><span class="small-tag">Registro de estudio</span></div>
+          <h2 id="record-title" data-record="title">Cuerpo cilíndrico</h2>
+          <p class="record-lead" data-record="description">Una forma elemental para observar cómo cambian sus líneas, sus marcas y su superficie al recorrer distintos puntos de vista.</p>
+          <dl class="metadata">
+            <div><dt>Tipo</dt><dd data-record="type">Geometría de estudio</dd></div>
+            <div><dt>Material</dt><dd data-record="material">Superficie gris simulada</dd></div>
+            <div><dt>Dimensiones</dt><dd data-record="dimensions">Sin escala física</dd></div>
+            <div><dt>Procedencia</dt><dd data-record="origin">Ejemplo digital original</dd></div>
+            <div><dt>Versión</dt><dd data-record="version">1.0 · Prototipo</dd></div>
+          </dl>
+          <div class="observation"><h3>Cómo observar</h3><p>Compara el frente y el reverso. La marca central y la línea vertical ayudan a reconocer la orientación.</p></div>
+          <a class="text-link" href="#detalles">Consultar los detalles</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="document-section page-width" id="detalles" aria-labelledby="detail-title">
+      <div class="section-heading"><div><p class="eyebrow">Lectura del objeto</p><h2 id="detail-title">La forma, por partes.</h2></div><p>Observaciones descriptivas del registro.<br>Los materiales representados son ficticios.</p></div>
+      <!-- Módulo repetible: añade artículos equivalentes para cada registro. -->
+      <div class="detail-grid">
+        <article><span class="detail-icon circle-icon" aria-hidden="true"></span><h3>Volumen</h3><p>Un cuerpo cilíndrico de eje vertical. Los aros superior e inferior permiten leer su profundidad.</p></article>
+        <article><span class="detail-icon lines-icon" aria-hidden="true"></span><h3>Superficie</h3><p>Bandas verticales y una iluminación lateral simulada hacen visible el cambio de orientación.</p></article>
+        <article><span class="detail-icon diamond-icon" aria-hidden="true"></span><h3>Marcas</h3><p>Un rombo frontal y una línea en el reverso distinguen las caras sin depender únicamente del color.</p></article>
+      </div>
+    </section>
+
+    <section class="document-section gallery-section page-width" id="galeria" aria-labelledby="gallery-title">
+      <div class="section-heading"><div><p class="eyebrow">Documentación visual</p><h2 id="gallery-title">Otra manera de mirar.</h2></div><p>Selecciona una imagen para ampliarla.<br>También puedes abrir el archivo original.</p></div>
+      <div class="gallery-grid">
+        <!-- Copia una tarjeta y cambia href, src, alt, título y data-caption para añadir imágenes. -->
+        <figure class="gallery-item"><a href="assets/object-front.svg" data-gallery data-caption="Vista frontal · Marca central y anillos del cilindro."><img src="assets/object-front.svg" alt="Cilindro de estudio visto de frente, con rombo central." width="900" height="760" loading="lazy"><span class="image-action">Ampliar imagen</span></a><figcaption><strong>Vista frontal</strong><span>Forma general y marca central</span></figcaption></figure>
+        <figure class="gallery-item"><a href="assets/object-back.svg" data-gallery data-caption="Vista posterior · Línea vertical y marca rectangular del reverso."><img src="assets/object-back.svg" alt="Reverso del cilindro de estudio, con línea vertical y marca rectangular." width="900" height="760" loading="lazy"><span class="image-action">Ampliar imagen</span></a><figcaption><strong>Vista posterior</strong><span>Continuidad de la superficie</span></figcaption></figure>
+        <figure class="gallery-item"><a href="assets/object-detail.svg" data-gallery data-caption="Detalle geométrico · Anillos y bandas de la superficie, representación esquemática."><img src="assets/object-detail.svg" alt="Detalle esquemático del borde y las bandas verticales del cilindro." width="900" height="760" loading="lazy"><span class="image-action">Ampliar imagen</span></a><figcaption><strong>Detalle de superficie</strong><span>Ritmo de líneas y encuentros</span></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="document-section page-width" id="fuentes" aria-labelledby="sources-title">
+      <div class="section-heading"><div><p class="eyebrow">Trazabilidad</p><h2 id="sources-title">Fuentes y versiones.</h2></div><p>Un registro que puede crecer<br>sin perder su contexto.</p></div>
+      <div class="sources-layout"><div class="source-note"><h3>Sobre este registro</h3><p>Ejemplo ficticio creado para probar una interfaz documental. Los dibujos y la geometría se generan localmente; no representan una pieza histórica ni una reconstrucción verificada.</p><p>Para incorporar otra pieza, conserva su identificador, procedencia, créditos y fecha de revisión.</p></div><div class="table-wrap" tabindex="0" role="region" aria-label="Tabla de fuentes y versiones, desplazable si es necesario"><table><caption class="sr-only">Historial documental del objeto de estudio</caption><thead><tr><th scope="col">Documento</th><th scope="col">Origen</th><th scope="col">Versión</th></tr></thead><tbody><tr><th scope="row">Ficha descriptiva</th><td>Ejemplo original</td><td>1.0</td></tr><tr><th scope="row">Vistas esquemáticas</th><td>Ilustración SVG local</td><td>1.0</td></tr><tr><th scope="row">Visor interactivo</th><td>Simulación Canvas 2D</td><td>1.0</td></tr></tbody></table></div></div>
+    </section>
+  </main>
+  <footer class="site-footer page-width"><span class="wordmark"><span class="brand-mark" aria-hidden="true"></span>Archivo de formas</span><p>Prototipo documental · Consulta a tu ritmo</p><a href="#archivo">Volver al inicio</a></footer>
+
+  <dialog id="gallery-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-caption">
+    <div class="dialog-header"><h2 id="dialog-title">Imagen del registro</h2><button type="button" data-close-dialog autofocus>Cerrar</button></div>
+    <img data-dialog-image alt=""><p id="dialog-caption"></p><a data-original-image href="assets/object-front.svg" target="_blank" rel="noopener">Abrir archivo original</a>
+  </dialog>
+</body>
+</html>

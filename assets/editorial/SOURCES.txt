@@ -1,0 +1,58 @@
+FOTOGRAFÍAS TEMPORALES — SOLO REFERENCIAS VISUALES
+Sustituir por fotografías y renders autorizados de Cuatro Mineros.
+No documentan integrantes, territorio de origen, cultivo ni producción propios.
+
+andes-reference.jpg — Max (@sonicfire3000), Unsplash
+https://unsplash.com/photos/a-rocky-mountainous-area-8RHirNqEWm8
+Uso: fondo de apertura. Descarga 1920 px.
+
+cumbre-reference.jpg — Kenneth Schipper, Unsplash
+https://unsplash.com/photos/green-and-brown-mountain-under-white-clouds-and-blue-sky-during-daytime-uFAuLxxn5-4
+Uso: capítulo del paisaje. Descarga 1600 px.
+
+uva-reference.jpg — Heimo Runggaldier, Unsplash
+https://unsplash.com/photos/a-bunch-of-grapes-hanging-from-a-vine-in-a-vineyard-lZRGaDsBUZ4
+Uso: transición de materia e identidad. Descarga 1000 px.
+
+oficio-reference.jpg — fotografía del Musée de la poterie, Provence Tourisme
+https://provence-alpes-cotedazur.com/provence/que-faire/culture-et-patrimoine/top-5-des-musees-dartisanat-dart-en-provence/
+Uso: metáfora referencial del trabajo manual; NO es oficio ni proceso documentado
+ de Cuatro Mineros. Referencia local temporal. Sustituir antes de publicación;
+la autorización de reutilización pública de esta foto no ha sido verificada.
+
+Localizadas mediante búsqueda web de imágenes. Google no es el propietario de
+las fotografías; las fuentes y autores se registran arriba. No se ha publicado.
+
+ACTUALIZACIÓN NARRATIVA MINERAL
+ica-reference.jpg — Ze Paulo Galveias, Unsplash GeReAnOMiZ8
+https://unsplash.com/photos/brown-sand-dunes-under-white-sky-during-daytime-GeReAnOMiZ8
+Dunas de Huacachina como paisaje referencial. No representan terreno propio.
+
+mineral-reference.jpg — Bernd Dittrich, Unsplash 23Kp93AizKU
+https://unsplash.com/photos/a-close-up-of-a-rock-surface-with-small-rocks-23Kp93AizKU
+Detalle de roca; referencia atmosférica, no una mina de la marca.
+
+fuego-reference.jpg — Alina Sofronova, Unsplash zPcyn4WIM-o
+https://unsplash.com/photos/red-fire-in-close-up-photography-zPcyn4WIM-o
+Brasas como metáfora de revelación; no prueba de un proceso productivo.
+
+mineral-foreground.svg / vine-foreground.svg: dibujos vectoriales ambientales
+creados para esta composición. Desenfoque estático incorporado al SVG; no son
+fotografías de mineral propio ni ilustración botánica de la variedad Quebranta.
+wave-mask.svg: máscara vectorial orgánica de enlace entre ambientes.
+
+WhatsApp Image 2026-12-01 at 10.54.51 AM.jpeg: referencia aportada por el usuario,
+mostrada completa en producto. No se presenta como modelo Blender final.
+
+Los antiguos recursos de cerámica y cordillera se conservan, pero ya no están
+cargados. La foto de uva sigue siendo referencial: su variedad no está verificada.
+Los datos de producto mostrados provienen de la confirmación explícita del usuario
+en este encargo; la fotografía de uva no es su fuente de verificación.
+
+CORRECCIÓN DE COMPOSICIÓN Y PROFUNDIDAD
+Los SVG mineral-foreground.svg y vine-foreground.svg se conservan como legado,
+pero ya no se cargan. Se usan hoja1.png y hoja3.png de assets/hojas sin editar.
+Se inspeccionaron sus dimensiones y transparencia: 1260x980 y 1000x850.
+hoja2.webp también existe (720x733); no fue necesario incorporarla.
+Los PNG son decoración de borde, sin atribuir variedad botánica a la marca.
+Blur CSS estático de 0.8–2 px, tamaño de presentación menor al original.

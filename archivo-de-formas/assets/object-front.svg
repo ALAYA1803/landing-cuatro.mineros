@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="760" viewBox="0 0 900 760">
+  <title>Cilindro de estudio, vista frontal</title>
+  <defs><linearGradient id="body"><stop stop-color="#586772"/><stop offset=".35" stop-color="#d3dce2"/><stop offset=".65" stop-color="#aebbc4"/><stop offset="1" stop-color="#4e606c"/></linearGradient><linearGradient id="top"><stop stop-color="#8395a1"/><stop offset=".5" stop-color="#e7edf1"/><stop offset="1" stop-color="#8f9faa"/></linearGradient></defs>
+  <path fill="#f1f4f5" d="M0 0h900v760H0z"/>
+  <ellipse cx="450" cy="650" rx="240" ry="35" fill="none" stroke="#cbd4db"/>
+  <ellipse cx="450" cy="641" rx="160" ry="18" fill="#263e4c" opacity=".12"/>
+  <path d="M300 150 Q450 100 600 150V600Q450 660 300 600Z" fill="url(#body)"/>
+  <g stroke="#465d6b" opacity=".15"><path d="M325 160v440m25-440v450m30-450v455m35-455v460m35-460v460m35-460v460m35-460v455m30-455v450m25-450v440"/></g>
+  <ellipse cx="450" cy="150" rx="150" ry="38" fill="url(#top)" stroke="#667c8b" stroke-width="3"/>
+  <ellipse cx="450" cy="150" rx="136" ry="30" fill="none" stroke="#aebdc7"/>
+  <path d="M302 590Q450 650 598 590" fill="none" stroke="#6c7e8a" stroke-width="8"/>
+  <path d="m450 280 48 52-48 52-48-52Z" fill="#e9eef1" stroke="#354b59" stroke-width="2"/>
+  <g fill="#263e4c" text-anchor="middle" font-family="system-ui, sans-serif"><text x="450" y="444" font-size="24">FORMA</text><text x="450" y="478" font-size="16">OBJ–001</text></g>
+</svg>
