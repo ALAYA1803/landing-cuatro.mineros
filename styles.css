@@ -72,7 +72,7 @@ html[data-motion] .site-header:not([data-glass]):not(:focus-within)::before { op
 }
 .header-inner { position: relative; min-height: 3.8rem; padding: .2rem clamp(.8rem, 2.3vw, 2rem); display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .wordmark { display: inline-flex; align-items: center; gap: .65rem; flex: none; min-height: 44px; font: 400 1.125rem/.85 var(--serif); text-decoration: none; }
-.wordmark img { width: 29px; filter: brightness(0) invert(1); }
+.wordmark img { width: 46px; filter: brightness(0) invert(1); }
 .site-header nav { display: flex; align-items: center; gap: clamp(.85rem, 3.1vw, 3.4rem); }
 .site-header nav a { position: relative; display: inline-flex; align-items: center; min-height: 44px; font-size: .9375rem; text-decoration: none; white-space: nowrap; }
 .site-header nav a::after { content: ''; position: absolute; bottom: .43rem; inset-inline: 0; height: 1px; background: #dfc697; transform: scaleX(0); transform-origin: left; transition: transform .2s ease-out; }
@@ -123,7 +123,7 @@ html[data-motion] .site-header:not([data-glass]):not(:focus-within)::before { op
 .history em, .cultivation em { color: #555b3c; }
 .history-reading p:not(.eyebrow), .cultivation-reading p:not(.eyebrow), .product-story > p:not(.eyebrow) { max-width: 32rem; color: var(--muted); margin-top: 1.1rem; }
 .history-reading p.lead { font: 400 clamp(1.45rem, 3vw, 2.1rem)/1.28 var(--serif); margin-top: 1.65rem; color: var(--ink); }
-.history-second, .craft-note { margin-top: clamp(2.6rem, 6vw, 5.8rem); padding-top: 1.35rem; border-top: 1px solid #555b3c4d; }
+.history-second, .craft-note { margin-top: clamp(3.3rem, 6.8vw, 6.5rem); padding-top: 1.6rem; border-top: 1px solid #555b3c4d; }
 
 .photo-window { position: relative; overflow: clip; background: #504939; }
 .photo-window img { position: absolute; inset: -14% 0 auto; width: 100%; height: 128%; object-fit: cover; }
@@ -134,10 +134,14 @@ html[data-motion] .site-header:not([data-glass]):not(:focus-within)::before { op
 .history-figure img { object-position: 55% 46%; filter: saturate(.64) contrast(1.03); }
 
 .depth { display: grid; align-items: center; min-height: 94svh; padding-block: clamp(6rem, 12vw, 12rem) clamp(8rem, 14vw, 14rem); background: var(--bedrock); color: var(--paper); --next: var(--forest); }
-.depth-landscape img { object-position: 70% 56%; filter: saturate(.48) sepia(.12); }
+.depth-rock { position: absolute; inset: -15% 0; }
+.depth-rock img, .depth-fissures { position: absolute; inset: 0; width: 100%; height: 100%; }
+.depth-rock img { filter: saturate(.48) sepia(.12); }
+.depth-fissures { stroke: #edb77a; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; opacity: .52; filter: drop-shadow(0 0 3px #c28652); }
 .depth-shade { position: absolute; z-index: -2; inset: 0; background: linear-gradient(180deg, var(--bedrock), #18191448 30%, #18191461 58%, var(--bedrock)), linear-gradient(90deg, #151610d9, #16161065 62%, #161610be); }
-.depth-light { position: absolute; z-index: -1; inset: -8% -10%; pointer-events: none; background: radial-gradient(ellipse at 51% 39%, #bd8d4838, transparent 43%); }
-.depth-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(2rem, 7vw, 8rem); align-items: center; }
+.depth-vein { position: absolute; z-index: -1; inset: 16% auto auto 12%; width: clamp(12rem, 43vw, 42rem); height: 68%; pointer-events: none; mix-blend-mode: screen; }
+.depth-vein span { position: absolute; inset: 0; transform: rotate(-31deg); background: radial-gradient(ellipse 16% 57% at 48% 54%, #d299476a, #9d663133 40%, transparent 100%); }
+.depth-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(2.6rem, 7vw, 8rem); align-items: center; }
 .depth h2 { margin-top: 1.1rem; font-size: clamp(4.3rem, 9.4vw, 10.4rem); }
 .depth h2 em { color: #e1ba83; }
 .depth-reading { max-width: 30rem; padding-left: clamp(1.25rem, 3vw, 2.6rem); border-left: 1px solid #ebd8af70; color: #f0ebdd; }
@@ -255,10 +259,11 @@ html[data-motion] .site-header:not([data-glass]):not(:focus-within)::before { op
 .mosto-heading em { color: #e8ce91; }
 .mosto-copy { grid-area: copy; align-self: start; max-width: 33rem; color: #efe6cd; }
 .mosto-copy p + p { margin-top: 1rem; }
-.mosto-art { position: relative; isolation: isolate; grid-area: art; aspect-ratio: 1; display: grid; place-items: center; pointer-events: none; }
-.mosto-light { position: absolute; inset: -15%; background: radial-gradient(ellipse at 52% 50%, #b1985875, #76794438 35%, transparent 65%); }
-.mosto-halo { position: absolute; width: 76%; aspect-ratio: 1; border: 1px solid #e4d09876; border-radius: 50%; box-shadow: 0 0 1.25rem #e0bf5333; }
-.mosto-art img { position: relative; width: 62%; }
+.mosto-art { position: relative; isolation: isolate; grid-area: art; aspect-ratio: 4 / 5; display: grid; place-items: center; pointer-events: none; }
+.mosto-light { position: absolute; inset: -9%; background: radial-gradient(ellipse at 52% 48%, #c2a76482, #85864b48 34%, transparent 67%); }
+.mosto-halo { position: absolute; width: 77%; height: 73%; border: 1px solid #e4d09848; border-radius: 52% 52% 46% 46%; }
+.mosto-silhouette { position: relative; width: 83%; filter: blur(.7px) drop-shadow(.5rem 1.05rem .95rem #14180e7a); }
+.mosto-haze { position: absolute; inset: 38% -8% -3%; background: radial-gradient(ellipse at 54% 75%, #a19e5f41, transparent 63%); }
 
 .contact { background: var(--forest); color: var(--paper); padding-top: clamp(4rem, 9vw, 8rem); }
 .contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 3rem; padding-block: 1.5rem clamp(3.6rem, 7vw, 7rem); }
@@ -319,9 +324,9 @@ html[data-motion] .site-header:not([data-glass]):not(:focus-within)::before { op
   .cocktail-visual img { width: min(83%, 20rem); }
   .cocktail-copy h3 { font-size: clamp(2.4rem, 8vw, 4rem); }
   .cocktail-copy p { margin-top: .55rem; }
-  .mosto-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "headline" "art" "copy"; gap: 1.7rem; }
+  .mosto-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "headline" "art" "copy"; gap: 2.15rem; }
   .mosto-heading h2 { font-size: clamp(3.5rem, 15vw, 6rem); }
-  .mosto-art { width: min(76%, 22rem); justify-self: center; }
+  .mosto-art { width: min(78%, 21rem); justify-self: center; }
   .history, .cultivation, .craft { padding-block: clamp(4.4rem, 11vw, 6.5rem) clamp(5.5rem, 14vw, 8.5rem); }
   .contact-grid { align-items: start; }
   .site-footer { align-items: flex-start; flex-wrap: wrap; }

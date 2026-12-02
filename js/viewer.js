@@ -169,20 +169,30 @@
       });
     });
 
+    const vein = document.querySelector('[data-vein]');
+    if (vein) {
+      gsap.fromTo(vein, { clipPath: 'inset(0 79% 0 0)', opacity: .12 }, {
+        clipPath: 'inset(0 0% 0 0)',
+        opacity: .64,
+        ease: 'sine.inOut',
+        scrollTrigger: { trigger: vein.closest('.scene'), start: 'top 94%', end: 'center 50%', scrub: true }
+      });
+    }
+
     document.querySelectorAll('[data-enter]').forEach((block, index) => {
       const fromRight = index % 2 === 0;
       gsap.fromTo(block, {
-        clipPath: fromRight ? 'inset(-12px -4% -12px 64%)' : 'inset(-12px 64% -12px -4%)',
-        x: (fromRight ? 1 : -1) * (compact ? 8 : 14),
+        clipPath: fromRight ? 'inset(-12px -4% -12px 86%)' : 'inset(-12px 86% -12px -4%)',
+        x: (fromRight ? 1 : -1) * (compact ? 11 : 18),
         y: compact ? 6 : 10,
-        opacity: .42
+        opacity: .55
       }, {
         clipPath: 'inset(-12px -4% -12px -4%)',
         x: 0,
         y: 0,
         opacity: 1,
-        ease: 'sine.out',
-        scrollTrigger: { trigger: block, start: 'clamp(top 99%)', end: 'clamp(top 77%)', scrub: true }
+        ease: 'power1.out',
+        scrollTrigger: { trigger: block, start: 'clamp(top 115%)', end: 'clamp(top 55%)', scrub: true }
       });
     });
 

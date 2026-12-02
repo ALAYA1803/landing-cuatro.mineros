@@ -21,7 +21,7 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="wordmark" href="#inicio" aria-label="Cuatro Mineros, inicio">
-        <img src="assets/images/logo%20CUATRO%20MINEROS.svg" alt="" width="427" height="447">
+        <img src="assets/images/logo%20CUATRO%20MINEROS.svg" alt="" width="600" height="600">
         <span>Cuatro<br>Mineros</span>
       </a>
       <nav aria-label="Navegación principal">
@@ -89,10 +89,17 @@
     <section class="depth scene" id="profundidad" aria-labelledby="depth-title" data-scene="depth">
       <!-- TEMPORAL: Bernd Dittrich, Unsplash. Textura de roca para la atmósfera del descenso. -->
       <div class="backdrop depth-landscape" aria-hidden="true">
-        <img src="assets/editorial/mineral-reference.jpg" alt="" width="1400" height="933" loading="lazy" decoding="async" data-layer="back" data-x="18" data-y="-86" data-scale="1.14">
+        <div class="depth-rock" data-layer="back" data-x="18" data-y="-86" data-scale="1.14">
+          <img src="assets/editorial/mineral-reference.jpg" alt="" width="1400" height="933" loading="lazy" decoding="async">
+          <svg class="depth-fissures" data-vein viewBox="0 0 650 433" preserveAspectRatio="xMidYMid slice" fill="none">
+            <path d="M138 262 159 244 181 236 192 224 214 219 228 201 231 180 246 164 252 146 267 142 288 132 302 137 317 150 M190 224L205 208 208 193 M244 165L264 169 275 180 M284 135L289 121 308 113"/>
+          </svg>
+        </div>
       </div>
       <div class="depth-shade" aria-hidden="true"></div>
-      <div class="depth-light" aria-hidden="true" data-layer="object" data-x="-42" data-y="90"></div>
+      <div class="depth-vein" aria-hidden="true" data-layer="object" data-x="240" data-y="-94">
+        <span></span>
+      </div>
       <div class="page-width depth-grid">
         <div class="depth-heading" data-enter>
           <p class="eyebrow"><span aria-hidden="true"></span> La mística del descenso</p>
@@ -333,8 +340,10 @@
         </div>
         <div class="mosto-art" aria-hidden="true">
           <div class="mosto-light" data-layer="back" data-x="14" data-y="40"></div>
-          <div class="mosto-halo" data-layer="object" data-x="-14" data-y="-42" data-scale="1.09"></div>
-          <img src="assets/hojas/vid-media.webp" alt="" width="560" height="560" loading="lazy" decoding="async" data-layer="object" data-x="-14" data-y="-58" data-rotate="8">
+          <div class="mosto-halo" data-layer="back" data-x="-14" data-y="-36" data-scale="1.09"></div>
+          <!-- TEMPORAL: silueta generada de un envase sin etiqueta. Sustituir por el render definitivo de Mosto Verde. -->
+          <img class="mosto-silhouette" src="assets/editorial/mosto-verde-anticipo.webp" alt="" width="560" height="760" loading="lazy" decoding="async" data-layer="object" data-y="-56" data-scale="1.08">
+          <div class="mosto-haze" data-layer="front" data-x="-36" data-y="-39"></div>
         </div>
         <div class="mosto-copy" data-enter>
           <p>Un nuevo pisco exclusivo de la casa. Se obtiene al destilar mostos de uva cuya fermentación se interrumpe antes de concluir. El proceso suele requerir más uva por litro y exige precisión para elegir el momento de la destilación.</p>

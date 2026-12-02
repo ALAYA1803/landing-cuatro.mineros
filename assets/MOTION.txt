@@ -32,8 +32,12 @@ comparten la posición del scroll y pueden recorrerse en ambos sentidos.
 El paso de la roca a los surcos usa opacidad y desplazamiento en sentido inverso
 al volver. En la escena botánica, una hoja de fondo, otra intermedia y una hoja
 cercana con desenfoque fijo acompañan el acercamiento al racimo.
-La lectura se revela con un barrido lateral reversible entre el 99 % y el
-77 % de la altura de la ventana, con opacidad completa al entrar por teclado.
+La lectura se revela con un barrido lateral reversible entre el 115 % y el
+55 % de la altura de la ventana, con opacidad completa al entrar por teclado.
+En El silencio de la roca, una luz diagonal descubre un trazado alineado al
+relieve de la fotografía. El trazado comparte el movimiento del fondo.
+En Mosto Verde, el halo, la silueta temporal y la bruma se mueven en planos
+separados. La silueta se sustituirá por el render definitivo.
 En el oficio, el encabezado acompaña a los tres
 bloques de lectura en escritorio. El titular inicial es visible desde el primer frame.
 El primer plano se recorta en los bordes y queda debajo de la superficie de
