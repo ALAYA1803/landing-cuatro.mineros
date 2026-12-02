@@ -1,56 +1,62 @@
-CUATRO MINEROS — COMPOSICIÓN CORREGIDA
+CUATRO MINEROS — RECORRIDO Y VISOR
 
-ENTRADA
-Abrir index.html o ejecutar node checks/preview.cjs; PORT opcional.
-La vista activa sigue en http://127.0.0.1:8768/.
-No se publicó el sitio. Three/GLTF y el módulo Blender se conservan sin cargar.
+Abrir index.html para la versión estática o ejecutar node checks/preview.cjs
+para servir la página por HTTP. PORT permite elegir el puerto de la vista previa.
 
-CAMBIOS
-styles.css se reescribió como un único sistema, retirando reglas acumuladas.
-Plano de fondo: imágenes y velos 0–1, contornos 2. Movimiento lento.
-Plano principal: titulares, lectura, enlaces y composición de producto 10.
-Plano cercano: corredores .edge-plane con z-index 6, recorte fijo, pointer-events
-none y anchura limitada a gutter menos 6px. Sólo se transforma la imagen interior.
-Los PNG nunca entran en el área de lectura, aunque su recorrido vertical sea mayor.
+RECORRIDO
+Apertura en las dunas de Ica, memoria minera, silencio de la roca, terruño,
+cultivo orgánico, fuego, oficio reservado, botella y estuche, coctelería peruana
+anticipo de Mosto Verde y cierre institucional. El Archivo de marca queda
+preparado antes del envase.
 
-Se retiraron de la experiencia los dos SVG de primer plano, incluidos los polígonos
-minerales. Se usan assets/hojas/hoja1.png y hoja3.png. Originales intactos, con
-transparencia; tamaños máximos 280px y blur CSS pequeño, estático y no animado.
-No hay desenfoques grandes, partículas ni WebGL activo.
+REFERENCIA DE VIDEO
+Grabación local: ../skills/sakari-ref.mp4 (44.12 s, 1920 × 1080, ~60 fps).
+7–15 s: los elementos cercanos se desplazan mientras las ondas conectan papel,
+historia oscura y paisaje. En Cuatro Mineros, el salto de historia a profundidad
+usa una onda móvil y la roca pasa a ocupar todo el fondo del capítulo.
+19–25 s: el ambiente oscuro cede a una composición clara. Aquí el fuego da
+paso al oficio reservado, con tres bloques separados por filetes.
+25–33 s: las piezas aisladas y las hojas tienen recorridos distintos. Aquí el
+alambique con alfa, los artes del envase y las cuatro copas tienen una curva
+suave del 12 % al 92 % de su tramo. El fondo y el primer plano abarcan el tramo
+completo. En coctelería, cada copa se sincroniza con su propio bloque para que
+el siguiente encuadre responda al gesto cuando entra en pantalla.
+Los segundos describen la grabación. El recorrido de la landing depende del
+scroll de cada visitante.
 
-La uva pasó a .vine-editorial: texto e imagen en columnas propias, sin un velo o
-un degradado que atraviese la fotografía. En móvil, texto y luego imagen, con
-40px de separación. El fondo claro y ondas más bajas continúan hacia el producto.
-El mineral y el fuego se enlazan sobre un mismo ambiente oscuro sin otro corte
-ondulado entre ambos. Los pies tienen su propio espacio y no cruzan el relato.
+COREOGRAFÍA
+El escritorio mantiene la apertura y el fuego en pantalla durante 44% y 27%
+adicionales de la altura de la ventana, respectivamente. La fijación requiere
+960 px de ancho y 660 px de alto. El desplazamiento del fondo y el de las hojas
+comparten la posición del scroll y pueden recorrerse en ambos sentidos.
+El paso de la roca a los surcos usa opacidad y desplazamiento en sentido inverso
+al volver. En la escena botánica, una hoja de fondo, otra intermedia y una hoja
+cercana con desenfoque fijo acompañan el acercamiento al racimo.
+La lectura se revela con un barrido lateral reversible entre el 99 % y el
+77 % de la altura de la ventana, con opacidad completa al entrar por teclado.
+En el oficio, el encabezado acompaña a los tres
+bloques de lectura en escritorio. El titular inicial es visible desde el primer frame.
+El primer plano se recorta en los bordes y queda debajo de la superficie de
+lectura. En móvil, el fondo conserva el 54 % de su recorrido, los objetos el
+72 % y las hojas el 64 %. El seguimiento de las capas usa un ajuste breve
+de 0.22 s y se asienta al salir del encuadre. El desplazamiento táctil es nativo.
+El header táctil conserva el borde y el contraste con un fondo más opaco.
+Lenis suaviza la rueda. ScrollTrigger ajusta transform y opacity según la posición.
+La preferencia de movimiento reducido deja todo el texto completo y omite la
+fijación, el paralaje, la barra de progreso y el suavizado.
 
-Footer: Instagram y TikTok exactos, iconos SVG discretos, enlaces de 44px de alto,
-noopener noreferrer y foco visible. Facebook sólo existe como comentario de código.
-El controlador GSAP consulta exclusivamente los enlaces del header, por lo que
-las redes externas no se interpretan como anclas de escenas.
+ARCHIVO DE MARCA
+En index.html, completar las tres ranuras data-archive-slot (medallon, greca,
+territorio) con una imagen propia, texto alternativo y dimensiones. El espacio
+usa recortes 4:5 en escritorio y 4:3 en móvil. Retirar hidden cuando la sección
+esté lista. El Archivo y el visor son independientes.
 
-HILO CONSERVADO
-Ica y memoria de la tierra → oficio y profundidad → fuego como metáfora → vid →
-aparición del envase y estuche → contacto. Frases y datos suministrados por la marca
-se conservan; no se inventaron biografías ni métodos de elaboración.
-
-REVISIÓN Y MEDICIÓN
-Screen Ruler disponible y usado en la pestaña activada de Sakari (1878x954),
-para inspeccionar estructura y medir elementos de la referencia. No estaba
-activado en la landing local; ésta se midió con DOM y capturas del navegador.
-No se añadieron cambios temporales con Screen Ruler ni se alteró Sakari.
-
-Landing escritorio: imagen y texto de uva de unos 420px, separados por 83px
-con viewport de 1067px; corredores de borde de 58px.
-Móvil 390x844 (clientWidth 375px): márgenes 22.4px y 40px entre texto e imagen.
-Corredores de 16.4px, separación mínima 6px a la lectura y cero intersecciones
-horizontales medidas con los contenedores principales.
-Footer revisado a 320x740; enlaces de 44px, sin overflow.
-Escritorio ancho/bajo 1920x720: se detectó y corrigió un solapamiento de lectura
-con pies en hero/origen. Tipografía hero limitada por altura de viewport y
-ajuste de título de origen en pantallas bajas. Separación final 65.4px/37.9px.
-Consola sin errores ni avisos. Todos los recursos cargaron.
-node checks/verify.cjs: contenido, ARIA, anclas, rutas, PNG, fuentes y HTTP; redes
-exactas, ausencia de Facebook falso y retirada de los SVG poligonales verificadas.
-No se midieron FPS. Reduced motion está implementado y comprobado por código;
-no se emuló la preferencia del sistema durante esta revisión.
+BLENDER
+Exportar un GLB con texturas incorporadas, sin compresión Draco ni KTX2.
+Ejemplo de ruta dentro de la carpeta assets: assets/modelos/cuatro-mineros.glb.
+En index.html, asignar la ruta al atributo data-model-src del figure
+data-product-viewer. Abrir por HTTP para cargar el modelo.
+Three.js, GLTFLoader y product-3d.js se cargan cuando el producto se aproxima a
+la ventana y el atributo incluye una ruta. El modelo se renderiza al entrar en
+pantalla. Los artes se mantienen visibles hasta el primer frame y se recuperan si
+falla la carga o el contexto WebGL.

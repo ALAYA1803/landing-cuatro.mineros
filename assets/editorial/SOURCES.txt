@@ -1,58 +1,69 @@
-FOTOGRAFÍAS TEMPORALES — SOLO REFERENCIAS VISUALES
-Sustituir por fotografías y renders autorizados de Cuatro Mineros.
-No documentan integrantes, territorio de origen, cultivo ni producción propios.
+CUATRO MINEROS — IMÁGENES DE REFERENCIA
 
-andes-reference.jpg — Max (@sonicfire3000), Unsplash
-https://unsplash.com/photos/a-rocky-mountainous-area-8RHirNqEWm8
-Uso: fondo de apertura. Descarga 1920 px.
+Las imágenes temporales se identifican con comentarios TEMPORAL en index.html.
+Los encuadres referenciales ilustran el relato de marca. No documentan sus
+fundadores, viñedos, certificación, destilería ni proceso.
 
-cumbre-reference.jpg — Kenneth Schipper, Unsplash
-https://unsplash.com/photos/green-and-brown-mountain-under-white-clouds-and-blue-sky-during-daytime-uFAuLxxn5-4
-Uso: capítulo del paisaje. Descarga 1600 px.
-
-uva-reference.jpg — Heimo Runggaldier, Unsplash
-https://unsplash.com/photos/a-bunch-of-grapes-hanging-from-a-vine-in-a-vineyard-lZRGaDsBUZ4
-Uso: transición de materia e identidad. Descarga 1000 px.
-
-oficio-reference.jpg — fotografía del Musée de la poterie, Provence Tourisme
-https://provence-alpes-cotedazur.com/provence/que-faire/culture-et-patrimoine/top-5-des-musees-dartisanat-dart-en-provence/
-Uso: metáfora referencial del trabajo manual; NO es oficio ni proceso documentado
- de Cuatro Mineros. Referencia local temporal. Sustituir antes de publicación;
-la autorización de reutilización pública de esta foto no ha sido verificada.
-
-Localizadas mediante búsqueda web de imágenes. Google no es el propietario de
-las fotografías; las fuentes y autores se registran arriba. No se ha publicado.
-
-ACTUALIZACIÓN NARRATIVA MINERAL
-ica-reference.jpg — Ze Paulo Galveias, Unsplash GeReAnOMiZ8
+ica-reference.jpg / ica-mobile.webp
+Dunas de Huacachina · Ze Paulo Galveias · Unsplash.
 https://unsplash.com/photos/brown-sand-dunes-under-white-sky-during-daytime-GeReAnOMiZ8
-Dunas de Huacachina como paisaje referencial. No representan terreno propio.
+Apertura. ica-mobile.webp es el recorte vertical optimizado de la misma foto.
 
-mineral-reference.jpg — Bernd Dittrich, Unsplash 23Kp93AizKU
+mineral-reference.jpg
+Superficie de roca · Bernd Dittrich · Unsplash.
 https://unsplash.com/photos/a-close-up-of-a-rock-surface-with-small-rocks-23Kp93AizKU
-Detalle de roca; referencia atmosférica, no una mina de la marca.
+Mística minera. Se muestra en un encuadre editorial y se reutiliza como
+superficie ambiental a pantalla completa en El silencio de la roca.
 
-fuego-reference.jpg — Alina Sofronova, Unsplash zPcyn4WIM-o
+surcos-valle.webp / surcos-valle-movil.webp
+Ilustración generada de un viñedo en un valle desértico con relieve andino. Corte
+vertical alternativo para pantallas pequeñas. Sustituir por paisaje propio.
+
+quebranta-racimo.webp
+Ilustración referencial generada de un racimo oscuro. Recorte con canal alfa.
+
+andes-reference.jpg (archivo de la versión anterior)
+Relieve de montaña · Max (@sonicfire3000) · Unsplash.
+https://unsplash.com/photos/a-rocky-mountainous-area-8RHirNqEWm8
+Relieve referencial para el capítulo de terruño.
+
+uva-reference.jpg (archivo de la versión anterior)
+Racimos en el viñedo · Heimo Runggaldier · Unsplash.
+https://unsplash.com/photos/a-bunch-of-grapes-hanging-from-a-vine-in-a-vineyard-lZRGaDsBUZ4
+Fotografía referencial. La variedad y el método de cultivo de la foto no se han
+confirmado. El dato de producción 100% orgánica corresponde al relato entregado
+por Cuatro Mineros.
+
+fuego-reference.jpg
+Brasas · Alina Sofronova · Unsplash.
 https://unsplash.com/photos/red-fire-in-close-up-photography-zPcyn4WIM-o
-Brasas como metáfora de revelación; no prueba de un proceso productivo.
+Fondo atmosférico del capítulo de transformación.
 
-mineral-foreground.svg / vine-foreground.svg: dibujos vectoriales ambientales
-creados para esta composición. Desenfoque estático incorporado al SVG; no son
-fotografías de mineral propio ni ilustración botánica de la variedad Quebranta.
-wave-mask.svg: máscara vectorial orgánica de enlace entre ambientes.
+alambique-transparente.webp
+Ilustración generada para la escena del fuego. WebP con canal alfa, 944 × 1180.
+Representa un alambique tradicional de forma referencial.
 
-WhatsApp Image 2026-12-01 at 10.54.51 AM.jpeg: referencia aportada por el usuario,
-mostrada completa en producto. No se presenta como modelo Blender final.
+cobre-reference.webp (archivo de la versión anterior)
+Alambique de cobre.jpg · Rjcastillo · Wikimedia Commons · CC BY-SA 4.0.
+https://commons.wikimedia.org/wiki/File:Alambique_de_cobre.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+Foto tomada en Chile; se usa como referencia del objeto. Conversión a WebP desde
+la vista de 960 px y encuadre CSS. La imagen derivada conserva CC BY-SA 4.0.
 
-Los antiguos recursos de cerámica y cordillera se conservan, pero ya no están
-cargados. La foto de uva sigue siendo referencial: su variedad no está verificada.
-Los datos de producto mostrados provienen de la confirmación explícita del usuario
-en este encargo; la fotografía de uva no es su fuente de verificación.
+cocteleria-reference.webp (archivo de la versión anterior)
+Pisco Sour Cocktail.jpg · Bart Everson · Wikimedia Commons · CC BY 2.0.
+https://commons.wikimedia.org/wiki/File:Pisco_Sour_Cocktail.jpg
+https://creativecommons.org/licenses/by/2.0/
+Conversión a WebP desde la vista de 500 px y encuadre CSS.
 
-CORRECCIÓN DE COMPOSICIÓN Y PROFUNDIDAD
-Los SVG mineral-foreground.svg y vine-foreground.svg se conservan como legado,
-pero ya no se cargan. Se usan hoja1.png y hoja3.png de assets/hojas sin editar.
-Se inspeccionaron sus dimensiones y transparencia: 1260x980 y 1000x850.
-hoja2.webp también existe (720x733); no fue necesario incorporarla.
-Los PNG son decoración de borde, sin atribuir variedad botánica a la marca.
-Blur CSS estático de 0.8–2 px, tamaño de presentación menor al original.
+pisco-sour.webp / chilcano.webp / capitan.webp / algarrobina.webp
+Ilustraciones referenciales generadas para Coctelería peruana. Cuatro recortes
+individuales de 480 × 540, optimizados en WebP con canal alfa.
+
+etiqueta-envase.webp / arte-estuche.webp
+Artes planos de Cuatro Mineros, derivados de Etiqueta parte delantera.jpg
+y DISEÑO CILINDRO.jpg en reference/. Se muestran en dos planos hasta conectar el GLB.
+
+assets/hojas/vid-fondo.webp, vid-media.webp y vid-cercana.webp
+Recortes botánicos generados con canal alfa. El desenfoque CSS se aplica a las
+hojas cercanas. Las ondas entre escenas usan una máscara integrada en styles.css.

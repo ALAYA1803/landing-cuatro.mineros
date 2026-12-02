@@ -17,7 +17,7 @@ const types = {
   '.webp': 'image/webp',
   '.avif': 'image/avif'
 };
-const allowed = /^\/(?:index\.html|styles\.css|js\/(?:viewer|product-3d)\.js|js\/vendor\/[a-zA-Z0-9_.-]+\.(?:js|css)|assets\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_.-]+\.(?:woff2|css|svg|png|jpe?g|webp|avif|glb|gltf|bin)|reference\/[^/\\\0]+\.jpe?g)$/i;
+const allowed = /^\/(?:index\.html|styles\.css|js\/(?:viewer|product-3d)\.js|js\/vendor\/[a-zA-Z0-9_.-]+\.(?:js|css)|assets\/(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_.\s\u00C0-\u017F-]+\.(?:woff2|css|svg|png|jpe?g|webp|avif|glb|gltf|bin)|reference\/[^/\\\0]+\.jpe?g)$/i;
 function respond(req, res) {
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     res.writeHead(405, { Allow: 'GET, HEAD' });

@@ -64,7 +64,11 @@ const visibleText = content(body);
 assert.doesNotMatch(visibleText, /aqu[ií]\s+va|lorem\s+ipsum|\bpendientes?\b|maqueta\s+geom[eé]trica|datos\s+por\s+verificar/i, 'La experiencia visible no debe contener anotaciones de desarrollo');
 assert.doesNotMatch(visibleText, /jugo\s+de\s+uva|\b0[,.]0\s*%/i, 'No conservar denominaciones o graduaciones de los recursos provisionales');
 assert.ok(content(main).length > 250, 'El contenido esencial debe existir sin inicializar JavaScript');
-const chapterIds = ['inicio', 'historia', 'origen', 'producto', 'contacto'];
+const chapterIds = ['inicio', 'historia', 'profundidad', 'origen', 'tierra', 'fuego', 'oficio', 'producto', 'cocteleria', 'mosto-verde', 'contacto'];
+const archive = byId.get('archivo-marca');
+assert.ok(archive && 'hidden' in archive.attrs, 'El archivo se reserva hasta recibir imágenes propias');
+assert.deepEqual(descendants(archive).map(node => node.attrs['data-archive-slot']).filter(Boolean),
+  ['medallon', 'greca', 'territorio']);
 const mainNodes = descendants(main);
 let lastChapter = -1;
 for (const id of chapterIds) {
@@ -137,11 +141,13 @@ for (const script of scripts) {
 }
 // Contrato de la integraci�n solicitada, sin imponer geometr�as concretas.
 assert.doesNotMatch(html, /motion-toggle|Pausar movimiento/, 'No reintroducir el control de pausa');
+assert.doesNotMatch(html, /cuatro_mineros-letrasgrandes\.svg/i, 'No usar el arte de letras grandes');
+assert.ok(nodes.some(node => 'data-product-viewer' in node.attrs && 'data-model-src' in node.attrs), 'Debe existir el contenedor configurable para el GLB');
+assert.equal(spawnSync(process.execPath, ['--check', path.join(root, 'js/product-3d.js')]).status, 0, 'El visor GLB diferido debe tener sintaxis válida');
 const scriptPaths = scripts.map(node => node.attrs.src);
 for (const filename of ['js/vendor/gsap.min.js','js/vendor/ScrollTrigger.min.js','js/vendor/lenis.min.js','js/viewer.js']) assert.ok(scriptPaths.includes(filename), `Falta dependencia local ${filename}`);
 assert.ok(scriptPaths.indexOf('js/vendor/gsap.min.js') < scriptPaths.indexOf('js/viewer.js'), 'GSAP debe estar disponible antes del controlador');
 assert.ok(!scriptPaths.some(path => /three|gltf|product-3d/.test(path)), 'No activar WebGL antes del modelo definitivo');
-assert.ok(nodes.some(node => node.attrs.id === 'fuego'), 'Falta el capitulo del fuego');
 assert.ok(nodes.some(node => /scene-wave/.test(node.attrs.class || '')), 'Faltan enlaces organicos entre escenas');
 for(const phrase of ['100% UVA QUEBRANTA','HECHO EN PERÚ','IDEAL PARA COCTELERÍA','40% Vol. Alc.','750 ml']) assert.ok(visibleText.includes(phrase), `Falta identidad confirmada: ${phrase}`);
 // Navegacion social exacta y planos decorativos fuera de la lectura.
@@ -152,12 +158,23 @@ for (const url of ['https://www.instagram.com/cuatromineros.peru/','https://www.
 }
 assert.ok(!nodes.some(node => node.tag === 'a' && /facebook/i.test(node.attrs.href || '')), 'Facebook permanece comentado hasta disponer de URL');
 assert.ok(!/mineral-foreground\.svg|vine-foreground\.svg/.test(html), 'Retirar los antiguos primeros planos poligonales');
-for(const name of ['hoja1.png','hoja3.png']) assert.ok(html.includes('assets/hojas/'+name), 'Usar PNG propio: '+name);
+const leaves = [...resources].filter(filename => filename.startsWith('assets/hojas/')).sort();
+assert.deepEqual(leaves, ['assets/hojas/vid-cercana.webp', 'assets/hojas/vid-fondo.webp', 'assets/hojas/vid-media.webp']);
+assert.doesNotMatch(html + css + fs.readFileSync(path.join(root, 'js/viewer.js'), 'utf8'), /hoja[123]\.(?:png|webp)/i);
 assert.ok(nodes.filter(node => /edge-plane/.test(node.attrs.class || '')).every(node => node.attrs['aria-hidden'] === 'true'), 'Las capas ambientales deben ser decorativas');
 const fonts = [...resources].filter(filename => /\.woff2$/i.test(filename));
 assert.ok(fonts.length >= 2, 'Deben estar conectadas las tipografías locales');
 for (const filename of fonts) assert.equal(fs.readFileSync(path.join(root, filename)).subarray(0, 4).toString('ascii'), 'wOF2', `WOFF2 inválido: ${filename}`);
-assert.ok([...resources].some(filename => /^reference\/.*\.jpe?g$/i.test(filename)), 'La composición debe utilizar los artes propios existentes');
+for (const filename of ['etiqueta-envase.webp', 'arte-estuche.webp', 'alambique-transparente.webp']) {
+  assert.ok(resources.has('assets/editorial/' + filename), 'Falta el arte propio del envase: ' + filename);
+}
+const cocktails = descendants(byId.get('cocteleria')).filter(node => node.tag === 'article');
+assert.deepEqual(cocktails.map(article => content(descendants(article).find(node => node.tag === 'h3'))),
+  ['Pisco Sour', 'Chilcano', 'Capitán', 'Cóctel de algarrobina']);
+for (const article of cocktails) {
+  assert.equal(article.attrs['data-scene'], 'cocktail', 'Cada copa tiene su propio tramo de scroll');
+  assert.match(descendants(article).find(node => node.tag === 'img')?.attrs.src || '', /^assets\/editorial\/[^/]+\.webp$/);
+}
 console.log(`OK: contenido final, ${chapterIds.length} capítulos en orden, semántica/anclas y ${resources.size} recursos locales.`);
 console.log('OK: sintaxis JavaScript, fuentes WOFF2, alternativa de movimiento reducido y foco declarados.');
 
@@ -204,4 +221,4 @@ async function verifyServer() {
     console.log('Alcance: estas pruebas no comprueban encuadres, solapamientos, fluidez ni navegación visual en un navegador.');
   } finally { await new Promise(resolve => server.close(resolve)); }
 }
-verifyServer().catch(error => { console.error(error); process.exitCode = 1; });
+if (!process.argv.includes('--static')) verifyServer().catch(error => { console.error(error); process.exitCode = 1; });
