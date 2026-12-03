@@ -24,3 +24,50 @@
   font-display: swap;
   src: url('./bodoni-moda-latin-italic-variable.woff2') format('woff2');
 }
+
+/* Tipografias de marca (Adobe): no se incluyen archivos. Se usan si estan instaladas
+   en el equipo; si no, entran los respaldos declarados en --brand y --legal (styles.css).
+   Con licencia web, guarda los .woff2 en esta carpeta y antepon cada uno en el src
+   de su bloque, delante de los local(). */
+@font-face {
+  font-family: 'CM Marca';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: local('Minion Pro'), local('MinionPro-Regular');
+}
+@font-face {
+  font-family: 'CM Marca';
+  font-style: italic;
+  font-weight: 400 500;
+  font-display: swap;
+  src: local('Minion Pro Italic'), local('MinionPro-It');
+}
+@font-face {
+  font-family: 'CM Marca';
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: local('Minion Pro Bold'), local('MinionPro-Bold');
+}
+@font-face {
+  font-family: 'CM Marca';
+  font-style: italic;
+  font-weight: 600 700;
+  font-display: swap;
+  src: local('Minion Pro Bold Italic'), local('MinionPro-BoldIt');
+}
+@font-face {
+  font-family: 'CM Legal';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: local('Acumin Pro Condensed'), local('AcuminProCondensed-Regular'), local('AcuminProCond-Regular');
+}
+@font-face {
+  font-family: 'CM Legal';
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: local('Acumin Pro Condensed Semibold'), local('AcuminProCondensed-Semibold'), local('AcuminProCond-Semibold'), local('Acumin Pro Condensed Bold'), local('AcuminProCond-Bold');
+}

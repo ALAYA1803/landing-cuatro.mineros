@@ -8,43 +8,68 @@
   }
 
   const root = document.documentElement;
+  const menu = document.querySelector('.site-menu');
+  const opener = document.querySelector('.menu-open');
   const header = document.querySelector('.site-header');
-  const progress = header.querySelector('.reading-progress span');
+  const controls = [header.querySelector('.brand-mark'), opener];
+  const darkAreas = Array.from(document.querySelectorAll('[data-tone="dark"]'));
+  const stops = Array.from(menu.querySelectorAll('.menu-stop'));
+  const art = Array.from(menu.querySelectorAll('.menu-preview img'));
+  const vein = menu.querySelector('.menu-vein span');
+  let currentStop = 0;
+  let lastY = window.scrollY;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const nav = Array.from(header.querySelectorAll('nav a'), link => ({
+  const nav = Array.from(menu.querySelectorAll('nav a'), link => ({
     link,
     target: document.getElementById(link.hash.slice(1))
   }));
 
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    const glint = header.querySelector('.glass-glint');
-    header.addEventListener('pointermove', event => {
-      if (reduced.matches || !glint) return;
-      const box = header.getBoundingClientRect();
-      glint.style.setProperty('--glint-x', event.clientX - box.left + 'px');
-      glint.style.setProperty('--glint-y', event.clientY - box.top + 'px');
-    }, { passive: true });
+  // Menú a pantalla completa: <dialog> retiene el foco y se cierra con Escape.
+  function closeMenu() {
+    if (menu.open) menu.close();
+    opener.setAttribute('aria-expanded', 'false');
+    lenis?.start();
   }
+  const showArt = stop => art.forEach(image => image.toggleAttribute('data-shown', image.dataset.art === stop.dataset.art));
 
-  // Menú de celular: se cierra al elegir, al pulsar fuera, con Escape o al ensanchar la ventana.
-  const toggle = header.querySelector('.menu-toggle');
-  const phone = matchMedia('(max-width: 760px)');
-  function setMenu(open) {
-    header.toggleAttribute('data-open', open);
-    toggle.setAttribute('aria-expanded', String(open));
+  // La veta se llena hasta el capítulo que se está leyendo.
+  function markJourney() {
+    currentStop = Math.max(0, stops.findIndex(stop => stop.querySelector('a[aria-current]')));
+    stops.forEach((stop, index) => {
+      stop.toggleAttribute('data-read', index < currentStop);
+      stop.toggleAttribute('data-current', index === currentStop);
+    });
+    showArt(stops[currentStop]);
+    const line = vein.parentElement;
+    const depth = stops[currentStop].offsetTop + stops[currentStop].querySelector('a').offsetHeight / 2 - line.offsetTop;
+    vein.style.transform = 'scaleY(' + Math.min(1, Math.max(0, depth / line.offsetHeight)) + ')';
   }
-  toggle.addEventListener('click', () => setMenu(!header.hasAttribute('data-open')));
-  header.addEventListener('click', event => { if (event.target.closest('a')) setMenu(false); });
-  document.addEventListener('pointerdown', event => { if (!header.contains(event.target)) setMenu(false); });
-  document.addEventListener('keydown', event => {
-    if (event.key !== 'Escape' || !header.hasAttribute('data-open')) return;
-    setMenu(false);
-    toggle.focus();
+  stops.forEach(stop => ['pointerenter', 'focusin'].forEach(type => stop.addEventListener(type, () => showArt(stop))));
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const glint = menu.querySelector('.menu-glint');
+    menu.addEventListener('pointermove', event => {
+      if (reduced.matches) return;
+      const box = menu.getBoundingClientRect();
+      glint.style.transform = 'translate(' + (event.clientX - box.left) + 'px, ' + (event.clientY - box.top) + 'px)';
+      menu.setAttribute('data-glint', '');
+    });
+    menu.addEventListener('pointerleave', () => menu.removeAttribute('data-glint'));
+  }
+  opener.addEventListener('click', () => {
+    vein.style.transform = '';
+    menu.showModal();
+    menu.querySelector('.menu-shell').scrollTop = 0;
+    markJourney();
+    opener.setAttribute('aria-expanded', 'true');
+    lenis?.stop();
+    menu.querySelector('.menu-close').focus();
   });
-  header.addEventListener('focusout', event => {
-    if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenu(false);
+  menu.querySelector('.menu-close').addEventListener('click', closeMenu);
+  menu.addEventListener('close', closeMenu);
+  // Se cierra antes de que el enlace inicie el desplazamiento.
+  menu.addEventListener('click', event => {
+    if (event.target.closest('a[href^="#"]')) closeMenu();
   });
-  phone.addEventListener('change', () => setMenu(false));
 
   const product = document.querySelector('[data-product-viewer][data-model-src]');
   if (product?.dataset.modelSrc.trim()) {
@@ -69,6 +94,7 @@
 
   let lenis;
   let activeLink;
+  let controlPoints = [];
   let navOffsets = [];
   let viewportHeight = window.innerHeight;
   let scrollLimit = 0;
@@ -77,16 +103,32 @@
   function measureNavigation() {
     const y = window.scrollY;
     viewportHeight = window.innerHeight;
-    navOffsets = nav.map(({ link, target }) => ({ link, top: target.getBoundingClientRect().top + y }));
+    navOffsets = nav.map(({ link, target }) => ({ link, top: target.getBoundingClientRect().top + y }))
+      .sort((a, b) => a.top - b.top);
     scrollLimit = Math.max(0, root.scrollHeight - viewportHeight);
+    // Centro fijo de cada control (la cabecera no se mueve con el scroll).
+    const bar = header.getBoundingClientRect();
+    controlPoints = controls.map(control => ({
+      control,
+      x: bar.left + control.offsetLeft + control.offsetWidth / 2,
+      y: bar.top + control.offsetTop + control.offsetHeight / 2
+    }));
     updateNavigation();
   }
 
   function updateNavigation() {
     pendingFrame = 0;
     const y = window.scrollY;
-    header.toggleAttribute('data-glass', y > 40);
-    if (!reduced.matches && scrollLimit) progress.style.transform = 'scaleX(' + Math.min(1, Math.max(0, y / scrollLimit)) + ')';
+
+    // Se leen en vivo: hay escenas fijas (sticky) que no siguen al documento.
+    const darkRects = darkAreas.map(area => area.getBoundingClientRect());
+    controlPoints.forEach(point => {
+      const dark = darkRects.some(area => point.x >= area.left && point.x <= area.right && point.y >= area.top && point.y < area.bottom);
+      point.control.dataset.tone = dark ? 'light' : 'dark';
+    });
+    if (y < 120 || y < lastY - 4) header.removeAttribute('data-tucked');
+    else if (y > lastY + 4) header.setAttribute('data-tucked', '');
+    if (Math.abs(y - lastY) > 4) lastY = y;
 
     const probe = y + Math.min(viewportHeight * .29, 220);
     let nextLink;
@@ -94,7 +136,7 @@
       if (top > probe) break;
       nextLink = link;
     }
-    if (scrollLimit > 0 && y >= scrollLimit - 2) nextLink = nav.at(-1).link;
+    if (scrollLimit > 0 && y >= scrollLimit - 2) nextLink = navOffsets.at(-1).link;
     if (activeLink === nextLink) return;
     activeLink?.removeAttribute('aria-current');
     nextLink?.setAttribute('aria-current', 'location');
@@ -113,6 +155,8 @@
   window.addEventListener('pageshow', measureNavigation);
   window.addEventListener('load', measureNavigation, { once: true });
   document.fonts?.ready.then(measureNavigation);
+  // Otro idioma cambia la altura de los textos.
+  document.addEventListener('mineros:language', () => window.MinerosScroll?.refresh());
 
   const { gsap, ScrollTrigger, Lenis } = window;
   root.dataset.motion = reduced.matches ? 'reduced' : 'native';
@@ -135,7 +179,6 @@
     root.dataset.motion = motion ? 'enabled' : 'reduced';
     root.dataset.lenis = 'disabled';
     if (!motion) {
-      progress.style.removeProperty('transform');
       return;
     }
 

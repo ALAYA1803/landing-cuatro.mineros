@@ -6,12 +6,13 @@
   <meta name="description" content="Cuatro Mineros, Pisco Quebranta de Ica, Perú. Una historia de territorio, memoria minera y oficio.">
   <meta name="theme-color" content="#262924">
   <title>Cuatro Mineros — El espíritu de la tierra</title>
-  <link rel="icon" href="assets/images/logo%20CUATRO%20MINEROS.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/images/logo-tab-cuatromineros_blanco.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/bodoni-moda-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="js/vendor/lenis.css">
   <link rel="stylesheet" href="styles.css">
   <script defer src="js/access.js"></script>
+  <script defer src="js/i18n.js"></script>
   <script defer src="js/vendor/gsap.min.js"></script>
   <script defer src="js/vendor/ScrollTrigger.min.js"></script>
   <script defer src="js/vendor/lenis.min.js"></script>
@@ -45,7 +46,7 @@
         <img class="access-vessel" src="assets/editorial/acceso-vortice.png" alt="" width="724" height="2172" decoding="async" fetchpriority="high">
       </div>
       <div class="access-brand">
-        <img src="assets/images/logo%20CUATRO%20MINEROS.svg" alt="" width="600" height="600">
+        <img src="assets/images/logo-tab-cuatromineros.svg" alt="" width="600" height="600">
         <p>Cuatro Mineros</p>
         <span>Ica, Perú</span>
       </div>
@@ -54,25 +55,82 @@
   <div data-landing hidden>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
-    <span class="glass-glint" aria-hidden="true"></span>
-    <div class="header-inner">
-      <a class="wordmark" href="#inicio" aria-label="Cuatro Mineros, inicio">
-        <img src="assets/images/logo%20CUATRO%20MINEROS.svg" alt="" width="600" height="600">
-        <span>Cuatro<br>Mineros</span>
-      </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Menú">
-        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
-      </button>
-      <nav id="menu-principal" aria-label="Navegación principal">
-        <a href="#historia">Historia</a>
-        <a href="#origen">Origen</a>
-        <a href="#oficio">Oficio</a>
-        <a href="#producto">El pisco</a>
-        <a href="#contacto">Contacto</a>
-      </nav>
-      <div class="reading-progress" aria-hidden="true"><span></span></div>
-    </div>
+    <a class="brand-mark" href="#inicio" aria-label="Cuatro Mineros, inicio">
+      <img src="assets/images/logo-tab-cuatromineros_blanco.svg" alt="" width="600" height="600">
+    </a>
+    <button class="menu-button menu-open" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </button>
   </header>
+
+  <dialog class="site-menu" id="menu-principal" aria-label="Menú" data-lenis-prevent>
+    <span class="menu-glint" aria-hidden="true"></span>
+    <div class="menu-shell">
+      <div class="menu-head">
+        <a class="menu-title" href="#inicio"><img src="assets/images/logo-tab-cuatromineros_blanco.svg" alt="" width="600" height="600"><span>Cuatro Mineros</span></a>
+        <button class="menu-button menu-close" type="button" aria-label="Cerrar menú">
+          <span aria-hidden="true"></span><span aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="menu-body">
+        <nav class="menu-nav" aria-label="Navegación principal">
+          <span class="menu-vein" aria-hidden="true"><span></span></span>
+          <ol class="menu-chapters">
+            <li class="menu-stop" style="--i:0" data-art="historia">
+              <a class="menu-chapter" href="#historia"><span>Historia</span><small>La memoria de la piedra</small></a>
+              <ul class="menu-sub">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#profundidad">El descenso</a></li>
+              </ul>
+            </li>
+            <li class="menu-stop" style="--i:1" data-art="origen">
+              <a class="menu-chapter" href="#origen"><span>Origen</span><small>Del subsuelo al valle</small></a>
+              <ul class="menu-sub">
+                <li><a href="#mapa-ica">Mapa de Ica</a></li>
+                <li><a href="#tierra">La vid</a></li>
+                <li><a href="#fuego">El fuego</a></li>
+              </ul>
+            </li>
+            <li class="menu-stop" style="--i:2" data-art="oficio">
+              <a class="menu-chapter" href="#oficio"><span>Oficio</span><small>El oficio reservado</small></a>
+            </li>
+            <li class="menu-stop" style="--i:3" data-art="producto">
+              <a class="menu-chapter" href="#producto"><span>El pisco</span><small>Diseño de botella y estuche</small></a>
+              <ul class="menu-sub">
+                <li><a href="#cocteleria">Coctelería</a></li>
+                <li><a href="#mosto-verde">Mosto Verde</a></li>
+              </ul>
+            </li>
+            <li class="menu-stop" style="--i:4" data-art="contacto">
+              <a class="menu-chapter" href="#contacto"><span>Contacto</span><small>Ica, costa sur del Perú</small></a>
+            </li>
+          </ol>
+        </nav>
+        <div class="menu-aside">
+          <div class="menu-preview" aria-hidden="true">
+            <img data-art="historia" src="assets/editorial/mineral-reference.jpg" alt="" loading="lazy" decoding="async">
+            <img data-art="origen" src="assets/editorial/surcos-valle.webp" alt="" loading="lazy" decoding="async">
+            <img data-art="oficio" src="assets/editorial/fuego-reference.jpg" alt="" loading="lazy" decoding="async">
+            <img data-art="producto" src="assets/editorial/vista-diseño-4mineros.webp" alt="" loading="lazy" decoding="async">
+            <img data-art="contacto" src="assets/editorial/ica-reference.jpg" alt="" loading="lazy" decoding="async">
+          </div>
+          <div class="menu-glass">
+            <p class="menu-label">Redes sociales</p>
+            <ul class="menu-social">
+              <li><a href="https://www.instagram.com/cuatromineros.peru/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://www.tiktok.com/@cuatro_mineros?lang=es" target="_blank" rel="noopener noreferrer">TikTok <span aria-hidden="true">↗</span></a></li>
+              <li><a href="mailto:cuatromineros.peru@gmail.com">Correo</a></li>
+            </ul>
+            <p class="menu-label">Idioma</p>
+            <div class="menu-language" role="group" aria-label="Idioma">
+              <button type="button" data-lang="es" lang="es" aria-pressed="true" aria-label="ESP, español">ESP</button>
+              <button type="button" data-lang="en" lang="en" aria-pressed="false" aria-label="ENG, English">ENG</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
 
   <main id="contenido" tabindex="-1">
     <section class="hero scene" id="inicio" aria-labelledby="hero-title" data-scene="hero">
@@ -85,6 +143,9 @@
           </picture>
         </div>
         <div class="hero-shade" aria-hidden="true"></div>
+        <span class="tone-zone tone-zone--left" data-tone="dark" aria-hidden="true"></span>
+        <span class="tone-zone tone-zone--foot" data-tone="dark" aria-hidden="true"></span>
+        <span class="tone-zone tone-zone--low" data-tone="dark" aria-hidden="true"></span>
         <div class="hero-copy page-width">
           <p class="eyebrow hero-location"><span aria-hidden="true"></span> Valle de Ica, Perú</p>
           <h1 id="hero-title">El espíritu <br>de la <em>tierra.</em></h1>
@@ -116,7 +177,7 @@
         </div>
         <!-- TEMPORAL: Bernd Dittrich, Unsplash. Detalle mineral referencial. -->
         <figure class="history-figure media-figure">
-          <div class="photo-window">
+          <div data-tone="dark" class="photo-window">
             <img src="assets/editorial/mineral-reference.jpg" alt="Estratos y vetas en una superficie de piedra." width="1400" height="933" loading="lazy" decoding="async" data-layer="back" data-y="-54" data-scale="1.08">
           </div>
           <figcaption>La memoria de la piedra</figcaption>
@@ -129,7 +190,7 @@
       <div class="scene-wave" aria-hidden="true"><i data-layer="back" data-x="54"></i></div>
     </section>
 
-    <section class="depth scene" id="profundidad" aria-labelledby="depth-title" data-scene="depth">
+    <section data-tone="dark" class="depth scene" id="profundidad" aria-labelledby="depth-title" data-scene="depth">
       <!-- TEMPORAL: Bernd Dittrich, Unsplash. Textura de roca para la atmósfera del descenso. -->
       <div class="backdrop depth-landscape" aria-hidden="true">
         <div class="depth-rock" data-layer="back" data-x="18" data-y="-86" data-scale="1.14">
@@ -161,7 +222,7 @@
       <div class="scene-wave" aria-hidden="true"><i data-layer="back" data-x="-70"></i></div>
     </section>
 
-    <section class="origin scene" id="origen" aria-labelledby="origin-title" data-scene="origin">
+    <section data-tone="dark" class="origin scene" id="origen" aria-labelledby="origin-title" data-scene="origin">
       <div class="valley-stage" data-scene="valley">
         <div class="valley-planes" aria-hidden="true">
           <!-- TEMPORAL: paisaje referencial generado a partir de los surcos y el relieve del valle de Ica. -->
@@ -248,7 +309,7 @@
       <div class="scene-wave" aria-hidden="true"><i data-layer="back" data-x="68"></i></div>
     </section>
 
-    <section class="fire scene" id="fuego" aria-labelledby="fire-title" data-scene="fire">
+    <section data-tone="dark" class="fire scene" id="fuego" aria-labelledby="fire-title" data-scene="fire">
       <div class="scene-stage fire-stage">
         <!-- TEMPORAL: Alina Sofronova, Unsplash. Brasas como imagen atmosférica de la transformación. -->
         <div class="backdrop fire-landscape" aria-hidden="true">
@@ -514,7 +575,7 @@
       <div class="scene-wave" aria-hidden="true"><i data-layer="back" data-x="-64"></i></div>
     </section>
 
-    <section class="mosto scene" id="mosto-verde" aria-labelledby="mosto-title" data-scene="mosto">
+    <section data-tone="dark" class="mosto scene" id="mosto-verde" aria-labelledby="mosto-title" data-scene="mosto">
       <div class="page-width mosto-grid">
         <div class="mosto-heading" data-enter>
           <p class="eyebrow"><span aria-hidden="true"></span> Próximamente en Cuatro Mineros</p>
@@ -539,7 +600,7 @@
       <div class="scene-wave" aria-hidden="true"><i data-layer="back" data-x="-55"></i></div>
     </section>
 
-    <section class="contact scene" id="contacto" aria-labelledby="contact-title">
+    <section data-tone="dark" class="contact scene" id="contacto" aria-labelledby="contact-title">
       <div class="page-width">
         <div class="contact-grid">
           <div data-enter>
@@ -556,7 +617,7 @@
           </div>
         </div>
         <footer class="site-footer">
-          <p>Tomar bebidas alcohólicas en exceso es dañino. Prohibida la venta a menores de 18 años.</p>
+          <p class="legal-warning">Tomar bebidas alcohólicas en exceso es dañino. Prohibida la venta a menores de 18 años.</p>
           <a href="#inicio">Volver al inicio <span aria-hidden="true">↑</span></a>
         </footer>
       </div>

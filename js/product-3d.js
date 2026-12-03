@@ -307,15 +307,18 @@
       }
 
       const slider = controls.querySelector('input[type="range"]');
+      const describe = degrees => slider.setAttribute('aria-valuetext',
+        degrees + (document.documentElement.lang === 'en' ? ' degrees' : ' grados'));
+      document.addEventListener('mineros:language', () => describe(slider.value));
       // El deslizador y el arrastre comparten el mismo giro.
       function syncSlider() {
         const degrees = Math.round(((turn * 180 / Math.PI + 180) % 360 + 360) % 360 - 180);
         slider.value = degrees;
-        slider.setAttribute('aria-valuetext', degrees + ' grados');
+        describe(degrees);
       }
       slider.addEventListener('input', () => {
         turn = Number(slider.value) * Math.PI / 180;
-        slider.setAttribute('aria-valuetext', slider.value + ' grados');
+        describe(slider.value);
         request();
       });
       mount.addEventListener('pointerdown', event => {
