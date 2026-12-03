@@ -10,6 +10,7 @@
   const stage = host.querySelector('.product-view-stage');
   const mount = host.querySelector('.product-canvas');
   const controls = host.querySelector('.product-controls');
+  const inspectButton = host.querySelector('.inspect-open');
   const modelDirectory = new URL('assets/modelos/', document.baseURI);
   const safePath = /^(?:[\w-]+\/)*[\w-]+\.(?:glb|gltf|bin|png|jpe?g|webp)$/i;
 
@@ -22,6 +23,7 @@
     }
     return request.href;
   }
+  const inspector = document.getElementById('inspector');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const journey = host.closest('[data-journey]');
   const steps = journey ? journey.querySelectorAll('[data-step]').length : 0;
@@ -84,6 +86,7 @@
 
   function restoreArtwork() {
     failed = true;
+    if (inspector?.open) inspector.close();
     journey?.setAttribute('data-static', '');
     window.MinerosScroll?.refresh();
     host.removeAttribute('data-model-ready');
@@ -262,7 +265,7 @@
       }
 
       function draw() {
-        if (!visible || document.hidden || failed) return;
+        if (!visible || document.hidden || failed || inspector?.open) return;
         compose();
         renderer.render(scene, camera);
         host.setAttribute('data-model-ready', '');
@@ -273,6 +276,7 @@
       let previous = 0;
       function step(time) {
         frame = 0;
+        if (inspector?.open) { previous = 0; return; }
         const elapsed = Math.min(.05, previous ? (time - previous) / 1000 : 1 / 60);
         previous = time;
         target = measure();
@@ -289,7 +293,7 @@
 
       function layout() {
         const { clientWidth: width, clientHeight: height } = stage;
-        if (!width || !height) return;
+        if (!width || !height || inspector?.open) return;
         camera.aspect = width / height;
         camera.updateProjectionMatrix();
         view.height = 2 * camera.position.length() * Math.tan(camera.fov * Math.PI / 360);
@@ -322,7 +326,7 @@
         request();
       });
       mount.addEventListener('pointerdown', event => {
-        if (!event.isPrimary || event.button !== 0 || failed) return;
+        if (inspector?.open || !event.isPrimary || event.button !== 0 || failed) return;
         mount.setPointerCapture(event.pointerId);
         pointer = { id: event.pointerId, x: event.clientX, turn };
       });
@@ -333,6 +337,199 @@
         request();
       });
       mount.addEventListener('lostpointercapture', () => { pointer = undefined; });
+
+      // ---------- Inspección: el mismo lienzo pasa a un diálogo y el recorrido se detiene. ----------
+      const opener = inspectButton;
+      if (inspector && opener) {
+        const bench = inspector.querySelector('.inspector-stage');
+        const pieceButtons = Array.from(inspector.querySelectorAll('[data-piece]'));
+        const limits = { zoom: [.8, 3.6], pitch: [-.55, .9] };
+        const home = () => ({ yaw: 0, pitch: 0, zoom: 1, x: 0, y: 0 });
+        let goal = home();
+        let shown = home();
+        let chosen = 'both';
+        let loop = 0;
+        let last = 0;
+        let savedScroll = 0;
+        const fingers = new Map();
+        let tapped = 0;
+
+        const bound = (value, [low, high]) => Math.min(high, Math.max(low, value));
+        // El desplazamiento nunca saca las piezas del encuadre.
+        function settle() {
+          goal.zoom = bound(goal.zoom, limits.zoom);
+          goal.pitch = bound(goal.pitch, limits.pitch);
+          const reach = Math.max(0, (goal.zoom - 1) / 2);
+          goal.x = bound(goal.x, [-reach, reach]);
+          goal.y = bound(goal.y, [-reach, reach]);
+          inspector.dataset.zoom = goal.zoom.toFixed(2);
+          animate();
+        }
+        function renderBench() {
+          const { clientWidth: width, clientHeight: height } = bench;
+          if (!width || !height || failed) return;
+          const size = Math.min(.68, width / height * (chosen === 'both' ? 1.35 : 2.2));
+          [[bottle, 'bottle', -.17], [tube, 'tube', .18]].forEach(([piece, name, offset]) => {
+            if (!piece) return;
+            piece.pivot.visible = chosen === 'both' || chosen === name;
+            const x = chosen === 'both' ? offset * Math.min(1, size / .68 * 1.15) : 0;
+            place(piece, x, 0, size, 0, 0);
+            piece.pivot.rotation.set(shown.pitch, shown.yaw, 0);
+          });
+          camera.zoom = shown.zoom;
+          camera.setViewOffset(width, height, shown.x * width, shown.y * height, width, height);
+          renderer.render(scene, camera);
+        }
+        function tickBench(time) {
+          loop = 0;
+          if (!inspector.open) return;
+          const elapsed = Math.min(1 / 30, last ? (time - last) / 1000 : 1 / 60);
+          last = time;
+          const k = reduced.matches ? 1 : 1 - Math.exp(-elapsed * 11);
+          let moving = false;
+          Object.keys(goal).forEach(key => {
+            shown[key] += (goal[key] - shown[key]) * k;
+            if (Math.abs(goal[key] - shown[key]) < .0006) shown[key] = goal[key];
+            else moving = true;
+          });
+          renderBench();
+          if (moving) loop = requestAnimationFrame(tickBench);
+          else last = 0;
+        }
+        function animate() { if (!loop && inspector.open) loop = requestAnimationFrame(tickBench); }
+        function resizeBench() {
+          const { clientWidth: width, clientHeight: height } = bench;
+          if (!inspector.open || !width || !height) return;
+          camera.aspect = width / height;
+          camera.updateProjectionMatrix();
+          view.height = 2 * camera.position.length() * Math.tan(camera.fov * Math.PI / 360);
+          view.width = view.height * camera.aspect;
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          renderer.setSize(width, height, false);
+          renderBench();
+        }
+        // Acerca manteniendo quieto el punto indicado (-0,5 a 0,5 desde el centro).
+        function zoomBy(factor, cx = 0, cy = 0) {
+          const next = bound(goal.zoom * factor, limits.zoom);
+          const ratio = next / goal.zoom;
+          goal.x = (cx + goal.x) * ratio - cx;
+          goal.y = (cy + goal.y) * ratio - cy;
+          goal.zoom = next;
+          settle();
+        }
+        function reset() { goal = home(); settle(); }
+        function choose(name) {
+          chosen = name;
+          pieceButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.piece === name)));
+          reset();
+          shown = { ...goal };
+          renderBench();
+        }
+        function enter() {
+          if (failed || inspector.open) return;
+          savedScroll = window.scrollY;
+          window.MinerosScroll?.pause();
+          inspector.showModal();
+          bench.append(renderer.domElement);
+          chosen = 'both';
+          goal = home();
+          shown = home();
+          choose('both');
+          resizeBench();
+          inspector.querySelector('.inspector-close').focus();
+        }
+        function leave() {
+          cancelAnimationFrame(loop);
+          loop = 0;
+          last = 0;
+          fingers.clear();
+          camera.zoom = 1;
+          camera.clearViewOffset();
+          pieces.forEach(piece => { piece.pivot.visible = true; piece.pivot.rotation.set(0, 0, 0); });
+          mount.append(renderer.domElement);
+          // Vuelve al mismo punto del recorrido.
+          window.scrollTo({ top: savedScroll, behavior: 'instant' });
+          window.MinerosScroll?.resume();
+          layout();
+          request();
+          opener.focus({ preventScroll: true });
+        }
+
+        const spot = event => {
+          const box = bench.getBoundingClientRect();
+          return [(event.clientX - box.left) / box.width - .5, (event.clientY - box.top) / box.height - .5];
+        };
+        const spread = () => {
+          const [a, b] = [...fingers.values()];
+          return { distance: Math.hypot(a.x - b.x, a.y - b.y), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+        };
+        bench.addEventListener('pointerdown', event => {
+          if (event.button !== 0 && event.button !== 2) return;
+          bench.setPointerCapture(event.pointerId);
+          fingers.set(event.pointerId, { x: event.clientX, y: event.clientY, pan: event.button === 2 || event.shiftKey });
+        });
+        bench.addEventListener('pointermove', event => {
+          const finger = fingers.get(event.pointerId);
+          if (!finger) return;
+          const dx = event.clientX - finger.x;
+          const dy = event.clientY - finger.y;
+          const before = fingers.size === 2 ? spread() : null;
+          finger.x = event.clientX;
+          finger.y = event.clientY;
+          if (before) {
+            const after = spread();
+            goal.x -= (after.x - before.x) / bench.clientWidth;
+            goal.y -= (after.y - before.y) / bench.clientHeight;
+            const box = bench.getBoundingClientRect();
+            zoomBy(after.distance / Math.max(1, before.distance), (after.x - box.left) / box.width - .5, (after.y - box.top) / box.height - .5);
+          } else if (fingers.size === 1) {
+            if (finger.pan) {
+              goal.x -= dx / bench.clientWidth;
+              goal.y -= dy / bench.clientHeight;
+            } else {
+              goal.yaw += dx * .0095;
+              goal.pitch += dy * .006;
+              // Con acercamiento, el arrastre vertical recorre la pieza de arriba abajo.
+              if (goal.zoom > 1.25) { goal.pitch -= dy * .006; goal.y -= dy / bench.clientHeight; }
+            }
+            settle();
+          }
+        });
+        ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(type =>
+          bench.addEventListener(type, event => fingers.delete(event.pointerId)));
+        bench.addEventListener('contextmenu', event => event.preventDefault());
+        bench.addEventListener('dblclick', event => {
+          if (goal.zoom > 1.3) reset();
+          else zoomBy(2.4 / goal.zoom, ...spot(event));
+        });
+        bench.addEventListener('wheel', event => {
+          event.preventDefault();
+          zoomBy(Math.exp(-event.deltaY * .0014), ...spot(event));
+        }, { passive: false });
+        inspector.addEventListener('keydown', event => {
+          if (event.ctrlKey || event.metaKey || event.altKey) return;
+          const arrow = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];
+          if (arrow && event.shiftKey) { goal.x += arrow[0] * .08; goal.y += arrow[1] * .08; settle(); }
+          else if (arrow) { goal.yaw += arrow[0] * .22; goal.pitch += arrow[1] * .14; settle(); }
+          else if (event.key === '+' || event.key === '=') zoomBy(1.2);
+          else if (event.key === '-') zoomBy(1 / 1.2);
+          else if (event.key === '0') reset();
+          else return;
+          event.preventDefault();
+        });
+        inspector.addEventListener('click', event => {
+          const button = event.target.closest('button');
+          if (!button) return;
+          if (button.classList.contains('inspector-close')) inspector.close();
+          else if (button.dataset.piece) choose(button.dataset.piece);
+          else if (button.dataset.zoom === 'reset') reset();
+          else if (button.dataset.zoom) zoomBy(button.dataset.zoom === 'in' ? 1.35 : 1 / 1.35);
+        });
+        opener.addEventListener('click', enter);
+        inspector.addEventListener('close', leave);
+        new ResizeObserver(resizeBench).observe(bench);
+        if (!tube) inspector.querySelector('[data-piece="tube"]').hidden = true;
+      }
 
       resizeObserver = new ResizeObserver(layout);
       resizeObserver.observe(stage);

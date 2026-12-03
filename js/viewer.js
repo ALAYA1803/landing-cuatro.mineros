@@ -11,13 +11,12 @@
   const menu = document.querySelector('.site-menu');
   const opener = document.querySelector('.menu-open');
   const header = document.querySelector('.site-header');
-  const controls = [header.querySelector('.brand-mark'), opener];
+  const marks = [header.querySelector('.brand-mark'), opener];
   const darkAreas = Array.from(document.querySelectorAll('[data-tone="dark"]'));
   const stops = Array.from(menu.querySelectorAll('.menu-stop'));
   const art = Array.from(menu.querySelectorAll('.menu-preview img'));
   const vein = menu.querySelector('.menu-vein span');
   let currentStop = 0;
-  let lastY = window.scrollY;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const nav = Array.from(menu.querySelectorAll('nav a'), link => ({
     link,
@@ -108,7 +107,7 @@
     scrollLimit = Math.max(0, root.scrollHeight - viewportHeight);
     // Centro fijo de cada control (la cabecera no se mueve con el scroll).
     const bar = header.getBoundingClientRect();
-    controlPoints = controls.map(control => ({
+    controlPoints = marks.map(control => ({
       control,
       x: bar.left + control.offsetLeft + control.offsetWidth / 2,
       y: bar.top + control.offsetTop + control.offsetHeight / 2
@@ -122,13 +121,13 @@
 
     // Se leen en vivo: hay escenas fijas (sticky) que no siguen al documento.
     const darkRects = darkAreas.map(area => area.getBoundingClientRect());
-    controlPoints.forEach(point => {
-      const dark = darkRects.some(area => point.x >= area.left && point.x <= area.right && point.y >= area.top && point.y < area.bottom);
-      point.control.dataset.tone = dark ? 'light' : 'dark';
-    });
-    if (y < 120 || y < lastY - 4) header.removeAttribute('data-tucked');
-    else if (y > lastY + 4) header.setAttribute('data-tucked', '');
-    if (Math.abs(y - lastY) > 4) lastY = y;
+    const onDark = controlPoints.map(point => darkRects.some(area =>
+      point.x >= area.left && point.x <= area.right && point.y >= area.top && point.y < area.bottom));
+    // Un solo color para ambos: marfil si alguno cae sobre oscuro. El que quede sobre
+    // claro se apoya en una sombra difusa en vez de un contorno.
+    const anyDark = onDark.includes(true);
+    header.dataset.tone = anyDark ? 'light' : 'dark';
+    controlPoints.forEach((point, index) => point.control.toggleAttribute('data-veil', anyDark && !onDark[index]));
 
     const probe = y + Math.min(viewportHeight * .29, 220);
     let nextLink;
@@ -281,6 +280,10 @@
       timeline.fromTo(card, { opacity: index ? 0 : 1, y: index ? 36 : 0 }, { opacity: 1, y: 0, duration: .26, ease: 'sine.out' });
       timeline.to(card, { opacity: 1, duration: .48 });
       if (index < all.length - 1) timeline.to(card, { opacity: 0, y: -26, duration: .26, ease: 'sine.in' });
+      // Una tarjeta ya desvanecida no debe interceptar toques (p. ej. sobre «Inspeccionar 3D»).
+      const release = () => { card.style.pointerEvents = card.style.opacity !== '' && Number(card.style.opacity) < .15 ? 'none' : ''; };
+      timeline.eventCallback('onUpdate', release);
+      release();
     });
 
     document.querySelectorAll('[data-enter]').forEach((block, index) => {
@@ -342,6 +345,8 @@
       lenis?.resize();
       ScrollTrigger.refresh();
     },
+    pause() { lenis?.stop(); },
+    resume() { lenis?.start(); },
     scrollTo: scrollToTarget,
     get state() {
       return {

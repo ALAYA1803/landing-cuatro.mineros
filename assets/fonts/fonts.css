@@ -1,12 +1,18 @@
-/* Fuentes locales: sin solicitudes de red, compatibles con file://.
-   Subconjunto latin: incluye las vocales acentuadas, la n con tilde y puntuacion.
-   Archivos variables con pesos declarados 400-600. Licencias OFL adjuntas. */
+/* Fuentes locales: sin solicitudes de red. Licencias OFL adjuntas.
+   Crimson Pro: titulos y marca (variable, 200-900). Source Sans 3: texto. */
 @font-face {
-  font-family: 'Bodoni Moda';
+  font-family: 'Crimson Pro';
   font-style: normal;
-  font-weight: 400 600;
+  font-weight: 200 900;
   font-display: swap;
-  src: url('./bodoni-moda-latin-variable.woff2') format('woff2');
+  src: url('./crimson-pro-variable.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Crimson Pro';
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('./crimson-pro-italic-variable.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Source Sans 3';
@@ -16,47 +22,8 @@
   src: url('./source-sans-3-latin-variable.woff2') format('woff2');
 }
 
-/* Cursiva real para los fragmentos destacados de los titulares. */
-@font-face {
-  font-family: 'Bodoni Moda';
-  font-style: italic;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url('./bodoni-moda-latin-italic-variable.woff2') format('woff2');
-}
-
-/* Tipografias de marca (Adobe): no se incluyen archivos. Se usan si estan instaladas
-   en el equipo; si no, entran los respaldos declarados en --brand y --legal (styles.css).
-   Con licencia web, guarda los .woff2 en esta carpeta y antepon cada uno en el src
-   de su bloque, delante de los local(). */
-@font-face {
-  font-family: 'CM Marca';
-  font-style: normal;
-  font-weight: 400 500;
-  font-display: swap;
-  src: local('Minion Pro'), local('MinionPro-Regular');
-}
-@font-face {
-  font-family: 'CM Marca';
-  font-style: italic;
-  font-weight: 400 500;
-  font-display: swap;
-  src: local('Minion Pro Italic'), local('MinionPro-It');
-}
-@font-face {
-  font-family: 'CM Marca';
-  font-style: normal;
-  font-weight: 600 700;
-  font-display: swap;
-  src: local('Minion Pro Bold'), local('MinionPro-Bold');
-}
-@font-face {
-  font-family: 'CM Marca';
-  font-style: italic;
-  font-weight: 600 700;
-  font-display: swap;
-  src: local('Minion Pro Bold Italic'), local('MinionPro-BoldIt');
-}
+/* Acumin Pro Condensed (Adobe) para la advertencia legal: no se incluye archivo.
+   Se usa si esta instalada; si no, entran los respaldos de --legal (styles.css). */
 @font-face {
   font-family: 'CM Legal';
   font-style: normal;

@@ -3,6 +3,39 @@
 (function () {
   'use strict';
   const en = {
+    "Inspeccionar 3D": "Inspect in 3D",
+    "Arrastra para girar · Rueda o pellizco para acercar": "Drag to rotate · Scroll or pinch to zoom",
+    "Salir de la inspección": "Exit inspection",
+    "Pieza a examinar": "Piece to examine",
+    "Ambos": "Both",
+    "Botella": "Bottle",
+    "Estuche": "Tube",
+    "Acercamiento": "Zoom",
+    "Alejar": "Zoom out",
+    "Acercar": "Zoom in",
+    "Restablecer": "Reset",
+    "Vista 3D de la botella y el estuche": "3D view of the bottle and tube",
+    "Con el teclado: flechas para girar, Mayúsculas con flechas para desplazar, más y menos para acercar, cero para restablecer.": "Keyboard: arrows to rotate, Shift with arrows to pan, plus and minus to zoom, zero to reset.",
+    "Cuéntanos tu consulta y te responderemos a tu correo.": "Tell us what you need and we will reply to your email.",
+    "Contáctanos.": "Contact us.",
+    "Nombre": "Name",
+    "Mensaje": "Message",
+    "No completar": "Leave empty",
+    "Acepto que Cuatro Mineros use mi nombre, correo y mensaje para responder mi consulta; puedo pedir que los corrijan o eliminen escribiendo al correo de contacto.": "I agree that Cuatro Mineros may use my name, email and message to answer my enquiry; I can ask for them to be corrected or deleted by writing to the contact email.",
+    "Enviar mensaje": "Send message",
+    "Enviando…": "Sending…",
+    "Escribe tu nombre.": "Enter your name.",
+    "Escribe tu correo.": "Enter your email.",
+    "Revisa el formato del correo, por ejemplo nombre@dominio.com.": "Check the email format, for example name@domain.com.",
+    "Escribe un mensaje de al menos 10 caracteres.": "Write a message of at least 10 characters.",
+    "Marca la casilla para poder enviar.": "Tick the box to send.",
+    "Revisa los campos marcados.": "Check the highlighted fields.",
+    "Mensaje enviado. Gracias por escribirnos.": "Message sent. Thank you for writing to us.",
+    "El formulario aún no está conectado. Escríbenos a cuatromineros.peru@gmail.com.": "The form is not connected yet. Write to us at cuatromineros.peru@gmail.com.",
+    "No pudimos confirmar el envío. Inténtalo de nuevo o escríbenos a cuatromineros.peru@gmail.com.": "We could not confirm delivery. Try again or write to us at cuatromineros.peru@gmail.com.",
+    "Cuatro Mineros, Pisco Premium": "Cuatro Mineros, Premium Pisco",
+    "Prohibido para menores de 18 años": "Not for anyone under 18",
+    "Tomar bebidas alcohólicas en exceso es dañino": "Excessive alcohol consumption is harmful",
     "Cuatro Mineros — El espíritu de la tierra": "Cuatro Mineros — The spirit of the earth",
     "La tierra guarda": "The earth keeps",
     "su historia.": "its story.",
@@ -195,6 +228,9 @@
     });
     document.dispatchEvent(new Event('mineros:language'));
   }
+
+  // Para textos que se escriben desde otros archivos (formulario).
+  window.MinerosI18n = { t: text => document.documentElement.lang === 'en' && Object.hasOwn(en, text) ? en[text] : text };
 
   document.addEventListener('click', event => {
     const button = event.target.closest('button[data-lang]');

@@ -31,3 +31,8 @@ https://raw.githubusercontent.com/google/fonts/main/ofl/sourcesans3/OFL.txt
 Bodoni Moda italic real, variable 400-600, subset latin.
 bodoni-moda-latin-italic-variable.woff2
 https://fonts.gstatic.com/s/bodonimoda/v28/aFTB7PxzY382XsXX63LUYJSPUqb0pL6OQqxrZLnVbtxSXgM.woff2
+
+CRIMSON PRO (titulos y marca, 2026-12-03)
+crimson-pro-variable.woff2 y crimson-pro-italic-variable.woff2: convertidos a WOFF2 desde
+los TTF variables de Crimson_Pro.zip (Google Fonts), sin recortar glifos.
+Licencia SIL OFL 1.1: Crimson-Pro-OFL.txt. Bodoni Moda ya no se usa en la pagina.

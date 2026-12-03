@@ -6,8 +6,9 @@
   <meta name="description" content="Cuatro Mineros, Pisco Quebranta de Ica, Perú. Una historia de territorio, memoria minera y oficio.">
   <meta name="theme-color" content="#262924">
   <title>Cuatro Mineros — El espíritu de la tierra</title>
-  <link rel="icon" href="assets/images/logo-tab-cuatromineros_blanco.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/bodoni-moda-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="assets/images/logo-tab-cuatromineros.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="assets/images/logo-tab-cuatromineros_blanco.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+  <link rel="preload" href="assets/fonts/crimson-pro-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="js/vendor/lenis.css">
   <link rel="stylesheet" href="styles.css">
@@ -17,6 +18,7 @@
   <script defer src="js/vendor/ScrollTrigger.min.js"></script>
   <script defer src="js/vendor/lenis.min.js"></script>
   <script defer src="js/viewer.js"></script>
+  <script defer src="js/contact.js"></script>
 </head>
 <body>
   <section class="access-gate" data-access-gate aria-labelledby="access-title">
@@ -56,7 +58,7 @@
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
     <a class="brand-mark" href="#inicio" aria-label="Cuatro Mineros, inicio">
-      <img src="assets/images/logo-tab-cuatromineros_blanco.svg" alt="" width="600" height="600">
+      <span class="brand-glyph" aria-hidden="true"></span>
     </a>
     <button class="menu-button menu-open" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú">
       <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
@@ -117,8 +119,8 @@
           <div class="menu-glass">
             <p class="menu-label">Redes sociales</p>
             <ul class="menu-social">
-              <li><a href="https://www.instagram.com/cuatromineros.peru/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a></li>
-              <li><a href="https://www.tiktok.com/@cuatro_mineros?lang=es" target="_blank" rel="noopener noreferrer">TikTok <span aria-hidden="true">↗</span></a></li>
+              <li><a href="https://www.instagram.com/cuatromineros.peru/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+              <li><a href="https://www.tiktok.com/@cuatro_mineros?lang=es" target="_blank" rel="noopener noreferrer">TikTok</a></li>
               <li><a href="mailto:cuatromineros.peru@gmail.com">Correo</a></li>
             </ul>
             <p class="menu-label">Idioma</p>
@@ -130,6 +132,30 @@
         </div>
       </div>
     </div>
+  </dialog>
+
+  <dialog class="inspector" id="inspector" aria-labelledby="inspector-title" data-lenis-prevent>
+    <div class="inspector-stage" tabindex="0" role="application" aria-label="Vista 3D de la botella y el estuche" aria-describedby="inspector-keys"></div>
+    <div class="inspector-head">
+      <div class="inspector-glass">
+        <p id="inspector-title">Inspeccionar 3D</p>
+        <p class="inspector-hint">Arrastra para girar · Rueda o pellizco para acercar</p>
+      </div>
+      <button class="inspector-glass inspector-close" type="button">Salir de la inspección</button>
+    </div>
+    <div class="inspector-tools">
+      <div class="inspector-glass inspector-group" role="group" aria-label="Pieza a examinar">
+        <button type="button" data-piece="both" aria-pressed="true">Ambos</button>
+        <button type="button" data-piece="bottle" aria-pressed="false">Botella</button>
+        <button type="button" data-piece="tube" aria-pressed="false">Estuche</button>
+      </div>
+      <div class="inspector-glass inspector-group" role="group" aria-label="Acercamiento">
+        <button type="button" data-zoom="out" aria-label="Alejar">−</button>
+        <button type="button" data-zoom="in" aria-label="Acercar">+</button>
+        <button type="button" data-zoom="reset">Restablecer</button>
+      </div>
+    </div>
+    <p class="visually-hidden" id="inspector-keys">Con el teclado: flechas para girar, Mayúsculas con flechas para desplazar, más y menos para acercar, cero para restablecer.</p>
   </dialog>
 
   <main id="contenido" tabindex="-1">
@@ -155,7 +181,7 @@
           <img src="assets/hojas/vid-cercana.webp" alt="" width="560" height="560" data-layer="front" data-y="-200" data-x="-34" data-rotate="10" data-scale="1.08">
         </div>
         <div class="hero-foot page-width">
-          <a class="chapter-link" href="#historia"><span class="chapter-arrow" aria-hidden="true">↓</span> Descubrir la historia</a>
+          <a class="chapter-link" href="#historia">Descubrir la historia</a>
         </div>
       </div>
       <div class="scene-wave" aria-hidden="true"><i data-layer="back" data-x="-64"></i></div>
@@ -395,6 +421,7 @@
             <label for="product-turn">Interactúa · Arrastra para girar</label>
             <input id="product-turn" type="range" min="-180" max="180" step="1" value="0" aria-valuetext="0 grados">
           </div>
+          <button class="inspect-open" type="button" aria-haspopup="dialog" aria-controls="inspector">Inspeccionar 3D</button>
           <figcaption>Diseño de botella y estuche</figcaption>
         </figure>
         <ol class="pisco-steps">
@@ -493,7 +520,7 @@
               <p class="eyebrow"><span aria-hidden="true"></span> Botella y estuche</p>
               <h3>Vidrio claro, plata y negro.</h3>
               <p>Botella de 30,3 cm con sello plateado; estuche de 32 cm con tapas de lata negra brillante.</p>
-              <a class="product-cocktails" href="#cocteleria">Ver los cuatro clásicos <span aria-hidden="true">↓</span></a>
+              <a class="product-cocktails" href="#cocteleria">Ver los cuatro clásicos</a>
             </article>
           </div>
         </li>
@@ -601,26 +628,67 @@
     </section>
 
     <section data-tone="dark" class="contact scene" id="contacto" aria-labelledby="contact-title">
-      <div class="page-width">
-        <div class="contact-grid">
-          <div data-enter>
+      <div class="contact-body">
+        <div class="page-width contact-grid">
+          <div class="contact-intro" data-enter>
             <p class="eyebrow"><span aria-hidden="true"></span> Ica, Perú</p>
-            <h2 id="contact-title">Cuatro <em>Mineros.</em></h2>
+            <h2 id="contact-title"><em>Contáctanos.</em></h2>
+            <p class="contact-lead">Cuéntanos tu consulta y te responderemos a tu correo.</p>
+            <div class="contact-details">
+              <p class="eyebrow">Contacto</p>
+              <a href="mailto:cuatromineros.peru@gmail.com">cuatromineros.peru@gmail.com</a>
+              <nav class="social-links" aria-label="Redes sociales">
+                <a href="https://www.instagram.com/cuatromineros.peru/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="https://www.tiktok.com/@cuatro_mineros?lang=es" target="_blank" rel="noopener noreferrer">TikTok</a>
+              </nav>
+            </div>
           </div>
-          <div class="contact-details" data-enter>
-            <p class="eyebrow">Contacto</p>
-            <a href="mailto:cuatromineros.peru@gmail.com">cuatromineros.peru@gmail.com</a>
-            <nav class="social-links" aria-label="Redes sociales">
-              <a href="https://www.instagram.com/cuatromineros.peru/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
-              <a href="https://www.tiktok.com/@cuatro_mineros?lang=es" target="_blank" rel="noopener noreferrer">TikTok <span aria-hidden="true">↗</span></a>
-            </nav>
+          <form class="contact-form" method="post" novalidate data-contact-form>
+            <div class="field">
+              <label for="contact-name">Nombre</label>
+              <input id="contact-name" name="nombre" type="text" autocomplete="name" maxlength="80" required aria-describedby="contact-name-error">
+              <p class="field-error" id="contact-name-error"></p>
+            </div>
+            <div class="field">
+              <label for="contact-email">Correo</label>
+              <input id="contact-email" name="correo" type="email" autocomplete="email" inputmode="email" maxlength="120" required aria-describedby="contact-email-error">
+              <p class="field-error" id="contact-email-error"></p>
+            </div>
+            <div class="field">
+              <label for="contact-message">Mensaje</label>
+              <textarea id="contact-message" name="mensaje" rows="4" maxlength="2000" required aria-describedby="contact-message-error"></textarea>
+              <p class="field-error" id="contact-message-error"></p>
+            </div>
+            <div class="form-trap" aria-hidden="true">
+              <label for="contact-extra">No completar</label>
+              <input id="contact-extra" name="cm_extra" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="field field--consent">
+              <label for="contact-consent">
+                <input id="contact-consent" name="consentimiento" type="checkbox" value="si" required aria-describedby="contact-consent-error">
+                <span>Acepto que Cuatro Mineros use mi nombre, correo y mensaje para responder mi consulta; puedo pedir que los corrijan o eliminen escribiendo al correo de contacto.</span>
+              </label>
+              <p class="field-error" id="contact-consent-error"></p>
+            </div>
+            <button class="form-send" type="submit">Enviar mensaje</button>
+            <p class="form-status" role="status" data-form-status></p>
+          </form>
+        </div>
+      </div>
+      <footer class="site-footer">
+        <div class="page-width">
+          <div class="footer-brand">
+            <img class="footer-mark" src="assets/images/logo-cuatromineros.webp" alt="" width="356" height="356" loading="lazy" decoding="async">
+            <img class="footer-lockup" src="assets/images/TEXTO-CUATRO-MINEROS.svg" alt="Cuatro Mineros" width="603" height="228" loading="lazy" decoding="async">
+            <a class="footer-top" href="#inicio">Volver al inicio</a>
+          </div>
+          <div class="footer-legal">
+            <img src="assets/images/logo-prohibidomenoresde18.svg" alt="Prohibido para menores de 18 años" width="77" height="77" loading="lazy">
+            <p class="legal-warning">Tomar bebidas alcohólicas en exceso es dañino. Prohibida la venta a menores de 18 años.</p>
+            <img src="assets/images/logo-tomarbebidasalcoholicasesdanino.svg" alt="Tomar bebidas alcohólicas en exceso es dañino" width="77" height="77" loading="lazy">
           </div>
         </div>
-        <footer class="site-footer">
-          <p class="legal-warning">Tomar bebidas alcohólicas en exceso es dañino. Prohibida la venta a menores de 18 años.</p>
-          <a href="#inicio">Volver al inicio <span aria-hidden="true">↑</span></a>
-        </footer>
-      </div>
+      </footer>
     </section>
   </main>
   </div>
