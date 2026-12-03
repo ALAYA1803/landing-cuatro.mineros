@@ -26,6 +26,10 @@ mosto-verde-anticipo.webp
 Silueta referencial generada de un envase sin etiqueta. WebP con canal alfa.
 Sustituir por el render definitivo de Mosto Verde.
 
+acceso-vortice.png
+Versión transparente del vórtice aportada por el usuario. El PNG conserva el
+vertido desde su borde superior. La sombra de apoyo se dibuja con CSS.
+
 andes-reference.jpg (archivo de la versión anterior)
 Relieve de montaña · Max (@sonicfire3000) · Unsplash.
 https://unsplash.com/photos/a-rocky-mountainous-area-8RHirNqEWm8

@@ -11,12 +11,47 @@
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="js/vendor/lenis.css">
   <link rel="stylesheet" href="styles.css">
+  <script defer src="js/access.js"></script>
   <script defer src="js/vendor/gsap.min.js"></script>
   <script defer src="js/vendor/ScrollTrigger.min.js"></script>
   <script defer src="js/vendor/lenis.min.js"></script>
   <script defer src="js/viewer.js"></script>
 </head>
 <body>
+  <section class="access-gate" data-access-gate aria-labelledby="access-title">
+    <div class="access-atmosphere" aria-hidden="true">
+      <img class="access-leaf access-leaf--near" src="assets/hojas/vid-cercana.webp" alt="" width="560" height="560" decoding="async">
+      <img class="access-leaf access-leaf--far" src="assets/hojas/vid-fondo.webp" alt="" width="560" height="560" decoding="async">
+      <img class="access-leaf access-leaf--upper" src="assets/hojas/vid-media.webp" alt="" width="560" height="560" decoding="async">
+      <img class="access-leaf access-leaf--lower" src="assets/hojas/vid-cercana.webp" alt="" width="560" height="560" decoding="async">
+    </div>
+    <div class="access-grid">
+      <div class="access-copy">
+        <h2 id="access-title" tabindex="-1">La tierra guarda <em>su historia.</em></h2>
+        <div data-access-question>
+          <p id="access-question" tabindex="-1">¿Cumple con la edad legal para consumir bebidas con alcohol en su país?</p>
+          <div class="access-actions" role="group" aria-labelledby="access-question">
+            <button type="button" data-access-answer="yes">Sí</button>
+            <button type="button" data-access-answer="no">No</button>
+          </div>
+        </div>
+        <div data-access-denied hidden>
+          <p tabindex="-1">Este contenido está reservado para personas con la edad legal requerida.</p>
+          <div class="access-actions"><button type="button" data-access-retry>Volver a la pregunta</button></div>
+        </div>
+        <noscript><p>La pantalla de acceso requiere JavaScript.</p></noscript>
+      </div>
+      <div class="access-art" aria-hidden="true">
+        <img class="access-vessel" src="assets/editorial/acceso-vortice.png" alt="" width="724" height="2172" decoding="async" fetchpriority="high">
+      </div>
+      <div class="access-brand">
+        <img src="assets/images/logo%20CUATRO%20MINEROS.svg" alt="" width="600" height="600">
+        <p>Cuatro Mineros</p>
+        <span>Ica, Perú</span>
+      </div>
+    </div>
+  </section>
+  <div data-landing hidden>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
     <div class="header-inner">
@@ -146,6 +181,25 @@
       <div class="scene-wave" aria-hidden="true"><i data-layer="back" data-x="-52"></i></div>
     </section>
 
+    <section class="territory scene" id="mapa-ica" aria-labelledby="territory-title" data-scene="territory">
+      <div class="page-width territory-inner">
+        <div class="territory-heading" data-enter>
+          <div>
+            <p class="eyebrow"><span aria-hidden="true"></span> El mapa del origen</p>
+            <h2 id="territory-title">Ica, <em>entre relieves.</em></h2>
+          </div>
+          <p>El mapa abre el encuadre. Entre el Pacífico y las estribaciones andinas, el valle de Ica dibuja el paisaje donde crece la Quebranta.</p>
+        </div>
+        <figure class="territory-figure media-figure">
+          <div class="territory-window">
+            <img src="assets/editorial/mapa-ica.webp" alt="Mapa ilustrado del relieve de Ica. Un marcador coral señala Ica y el encuadre amplio incluye Pisco, Chincha Alta y Palpa." width="1916" height="821" loading="lazy" decoding="async" data-layer="back" data-scale="1.11">
+          </div>
+          <figcaption>Ica, costa sur del Perú <span>Cartografía ilustrada</span></figcaption>
+        </figure>
+      </div>
+      <div class="scene-wave" aria-hidden="true"><i data-layer="back" data-x="48"></i></div>
+    </section>
+
     <section class="cultivation scene" id="tierra" aria-labelledby="cultivation-title" data-scene="cultivation">
       <div class="page-width cultivation-grid">
         <div class="cultivation-reading">
@@ -263,7 +317,12 @@
               <img src="assets/editorial/etiqueta-envase.webp" alt="Arte de la etiqueta delantera de la botella Cuatro Mineros." width="667" height="1050" loading="lazy" decoding="async" data-layer="object" data-y="-55" data-rotate="-3">
               <img src="assets/editorial/arte-estuche.webp" alt="Arte extendido del estuche cilíndrico, con grecas y el emblema de Cuatro Mineros." width="850" height="1008" loading="lazy" decoding="async" data-layer="object" data-y="34" data-rotate="2">
             </div>
-            <div class="product-canvas" aria-hidden="true"></div>
+            <div class="product-canvas" aria-hidden="true" data-lenis-prevent></div>
+          </div>
+          <div class="product-controls" role="group" aria-label="Girar el modelo" hidden>
+            <button type="button" data-turn="-1" aria-label="Girar a la izquierda">←</button>
+            <button type="button" data-turn="0">Centrar</button>
+            <button type="button" data-turn="1" aria-label="Girar a la derecha">→</button>
           </div>
           <figcaption>Diseño de botella y estuche</figcaption>
         </figure>
@@ -376,5 +435,6 @@
       </div>
     </section>
   </main>
+  </div>
 </body>
 </html>

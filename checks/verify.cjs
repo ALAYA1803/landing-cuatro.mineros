@@ -60,11 +60,25 @@ assert.ok(content(nodes.find(node => node.tag === 'title') || { tag: '', attrs: 
 assert.ok(nodes.some(node => node.tag === 'meta' && node.attrs.name === 'description' && node.attrs.content?.length > 30), 'Falta descripción de página');
 const body = nodes.find(node => node.tag === 'body');
 const main = nodes.find(node => node.tag === 'main');
-const visibleText = content(body);
+const landing = nodes.find(node => 'data-landing' in node.attrs);
+const gate = nodes.find(node => 'data-access-gate' in node.attrs);
+assert.ok(landing && 'hidden' in landing.attrs && descendants(landing).includes(main));
+assert.ok(gate && !('hidden' in gate.attrs));
+const gateButtons = descendants(gate).filter(node => node.tag === 'button');
+assert.deepEqual(gateButtons.filter(node => 'data-access-answer' in node.attrs).map(node => node.attrs['data-access-answer']), ['yes', 'no']);
+assert.equal(gateButtons.filter(node => 'data-access-retry' in node.attrs).length, 1);
+const visibleText = content(body) + ' ' + content(main);
+for (const node of nodes) {
+  assert.ok(Object.keys(node.attrs).every(attr => !/^on/i.test(attr)), 'Los eventos se registran desde archivos JS');
+  if (node.attrs.target === '_blank') {
+    const rel = (node.attrs.rel || '').split(/\s+/);
+    assert.ok(rel.includes('noopener') && rel.includes('noreferrer'));
+  }
+}
 assert.doesNotMatch(visibleText, /aqu[ií]\s+va|lorem\s+ipsum|\bpendientes?\b|maqueta\s+geom[eé]trica|datos\s+por\s+verificar/i, 'La experiencia visible no debe contener anotaciones de desarrollo');
 assert.doesNotMatch(visibleText, /jugo\s+de\s+uva|\b0[,.]0\s*%/i, 'No conservar denominaciones o graduaciones de los recursos provisionales');
 assert.ok(content(main).length > 250, 'El contenido esencial debe existir sin inicializar JavaScript');
-const chapterIds = ['inicio', 'historia', 'profundidad', 'origen', 'tierra', 'fuego', 'oficio', 'producto', 'cocteleria', 'mosto-verde', 'contacto'];
+const chapterIds = ['inicio', 'historia', 'profundidad', 'origen', 'mapa-ica', 'tierra', 'fuego', 'oficio', 'producto', 'cocteleria', 'mosto-verde', 'contacto'];
 const archive = byId.get('archivo-marca');
 assert.ok(archive && 'hidden' in archive.attrs, 'El archivo se reserva hasta recibir imágenes propias');
 assert.deepEqual(descendants(archive).map(node => node.attrs['data-archive-slot']).filter(Boolean),
@@ -96,7 +110,7 @@ function localResource(value, fromFile, resource = true) {
   if (/^(?:mailto|tel):/i.test(value)) return;
   if (/^data:/i.test(value)) { assert.match(value, /^data:image\//i, 'Solo se permiten imágenes embebidas'); return; }
   if (/^(?:[a-z][\w+.-]*:|\/\/)/i.test(value)) {
-    assert.ok(!resource, `La experiencia debe cargar sus recursos localmente: ${value}`);
+    assert.ok(!resource && /^https:\/\//i.test(value), `Solo se permiten enlaces externos HTTPS: ${value}`);
     return;
   }
   assert.ok(!value.startsWith('/'), `Usar rutas relativas compatibles con apertura local: ${value}`);
@@ -146,6 +160,7 @@ assert.ok(nodes.some(node => 'data-product-viewer' in node.attrs && 'data-model-
 assert.equal(spawnSync(process.execPath, ['--check', path.join(root, 'js/product-3d.js')]).status, 0, 'El visor GLB diferido debe tener sintaxis válida');
 const scriptPaths = scripts.map(node => node.attrs.src);
 for (const filename of ['js/vendor/gsap.min.js','js/vendor/ScrollTrigger.min.js','js/vendor/lenis.min.js','js/viewer.js']) assert.ok(scriptPaths.includes(filename), `Falta dependencia local ${filename}`);
+assert.ok(scriptPaths.includes('js/access.js') && scriptPaths.indexOf('js/access.js') < scriptPaths.indexOf('js/viewer.js'));
 assert.ok(scriptPaths.indexOf('js/vendor/gsap.min.js') < scriptPaths.indexOf('js/viewer.js'), 'GSAP debe estar disponible antes del controlador');
 assert.ok(!scriptPaths.some(path => /three|gltf|product-3d/.test(path)), 'No activar WebGL antes del modelo definitivo');
 assert.ok(nodes.some(node => /scene-wave/.test(node.attrs.class || '')), 'Faltan enlaces organicos entre escenas');
@@ -178,13 +193,25 @@ for (const article of cocktails) {
 console.log(`OK: contenido final, ${chapterIds.length} capítulos en orden, semántica/anclas y ${resources.size} recursos locales.`);
 console.log('OK: sintaxis JavaScript, fuentes WOFF2, alternativa de movimiento reducido y foco declarados.');
 
-async function verifyServer() {
+async function verifyServer(handlerOnly = false) {
   const { respond } = require('./preview.cjs');
-  const server = http.createServer(respond);
-  await new Promise((resolve, reject) => { server.once('error', reject); server.listen(0, '127.0.0.1', resolve); });
-  const port = server.address().port;
-  const request = (url, method = 'GET') => new Promise((resolve, reject) => {
-    const req = http.request({ host: '127.0.0.1', port, path: url, method }, res => {
+  const server = handlerOnly ? null : http.createServer(respond);
+  if (server) await new Promise((resolve, reject) => { server.once('error', reject); server.listen(0, '127.0.0.1', resolve); });
+  const request = (url, method = 'GET', host = 'localhost') => new Promise((resolve, reject) => {
+    if (!server) {
+      const headers = {};
+      let status;
+      respond({ url, method, headers: { host } }, {
+        setHeader(name, value) { headers[name.toLowerCase()] = String(value); },
+        writeHead(code, fields = {}) {
+          status = code;
+          for (const [name, value] of Object.entries(fields)) this.setHeader(name, value);
+        },
+        end(body) { resolve({ status, headers, body: body || Buffer.alloc(0) }); }
+      });
+      return;
+    }
+    const req = http.request({ host: '127.0.0.1', port: server.address().port, path: url, method, headers: { Host: host } }, res => {
       const chunks = [];
       res.on('data', chunk => chunks.push(chunk));
       res.on('end', () => resolve({ status: res.statusCode, headers: res.headers, body: Buffer.concat(chunks) }));
@@ -201,7 +228,12 @@ async function verifyServer() {
       assert.ok(response.headers['content-type'].startsWith(mime[path.extname(filename).toLowerCase()]), `MIME incorrecto: ${filename}`);
       assert.equal(response.headers['x-content-type-options'], 'nosniff');
     }
-    assert.equal((await request('/')).status, 200);
+    const home = await request('/');
+    assert.equal(home.status, 200);
+    assert.match(home.headers['content-security-policy'], /script-src 'self'/);
+    assert.match(home.headers['content-security-policy'], /frame-ancestors 'none'/);
+    assert.equal(home.headers['x-frame-options'], 'DENY');
+    assert.equal((await request('/', 'GET', 'example.invalid')).status, 403);
     assert.equal((await request('/index.html?preview=1')).status, 200);
     const head = await request('/styles.css', 'HEAD');
     assert.equal(head.status, 200);
@@ -210,7 +242,9 @@ async function verifyServer() {
     const rejectedPaths = [
       '/checks/verify.cjs', '/assets/MOTION.txt', '/archivo-de-formas/index.html', '/.git/config', '/reference/no-existe.jpg',
       '/../index.html', '/assets/../index.html', '/%2e%2e/index.html', '/assets/%2e%2e/index.html',
-      '/assets%5c..%5cindex.html', '/reference/%2e%2e%2findex.html', '/%252e%252e/index.html', '/assets/fonts/%00.woff2'
+      '/assets%5c..%5cindex.html', '/reference/%2e%2e%2findex.html', '/%252e%252e/index.html', '/assets/fonts/%00.woff2',
+      '/.env', '/archivo-de-formas.zip', '/reference/Etiqueta%20parte%20delantera.jpg', '/js/vendor/GLTFLoader.source.js',
+      '/assets//images/logo.svg', '/assets/modelos/con.glb', '/assets/editorial/mineral-reference.jpg%3Astream'
     ];
     for (const url of rejectedPaths) assert.equal((await request(url)).status, 404, `No exponer rutas privadas o traversal: ${url}`);
     assert.equal((await request('/%ZZ')).status, 400, 'Rechazar escapes malformados');
@@ -219,6 +253,6 @@ async function verifyServer() {
     assert.equal(post.headers.allow, 'GET, HEAD');
     console.log('OK: HTTP de JPG/CSS/JS/fuentes, HEAD, MIME, rutas privadas y protección contra traversal.');
     console.log('Alcance: estas pruebas no comprueban encuadres, solapamientos, fluidez ni navegación visual en un navegador.');
-  } finally { await new Promise(resolve => server.close(resolve)); }
+  } finally { if (server) await new Promise(resolve => server.close(resolve)); }
 }
-if (!process.argv.includes('--static')) verifyServer().catch(error => { console.error(error); process.exitCode = 1; });
+if (!process.argv.includes('--static')) verifyServer(process.argv.includes('--handler')).catch(error => { console.error(error); process.exitCode = 1; });

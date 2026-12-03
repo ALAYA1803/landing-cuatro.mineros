@@ -49,6 +49,15 @@ Lenis suaviza la rueda. ScrollTrigger ajusta transform y opacity según la posic
 La preferencia de movimiento reducido deja todo el texto completo y omite la
 fijación, el paralaje, la barra de progreso y el suavizado.
 
+ACCESO
+La pantalla blanca escalona la entrada del titular, la pregunta, los botones
+y la composición del vórtice de agua con hojas periféricas. El acabado translúcido se concentra en los
+controles. Con movimiento reducido, todos aparecen de inmediato.
+En la confirmación afirmativa, la pantalla sube sobre la landing. Una máscara
+suaviza su borde inferior durante el ascenso. El foco pasa al contenido principal.
+Una respuesta negativa mantiene la landing oculta y permite volver a la
+pregunta. Cada recarga inicia una nueva autodeclaración, sin persistencia.
+
 ARCHIVO DE MARCA
 En index.html, completar las tres ranuras data-archive-slot (medallon, greca,
 territorio) con una imagen propia, texto alternativo y dimensiones. El espacio
@@ -56,11 +65,20 @@ usa recortes 4:5 en escritorio y 4:3 en móvil. Retirar hidden cuando la secció
 esté lista. El Archivo y el visor son independientes.
 
 BLENDER
-Exportar un GLB con texturas incorporadas, sin compresión Draco ni KTX2.
+Exportar GLB con texturas incorporadas, sin compresión Draco ni KTX2.
+También se admite glTF con su BIN y texturas locales bajo assets/modelos/.
+Usar nombres ASCII con letras, números, guion o guion bajo para el modelo
+y sus recursos. Se admiten texturas PNG, JPEG y WebP.
 Ejemplo de ruta dentro de la carpeta assets: assets/modelos/cuatro-mineros.glb.
 En index.html, asignar la ruta al atributo data-model-src del figure
 data-product-viewer. Abrir por HTTP para cargar el modelo.
 Three.js, GLTFLoader y product-3d.js se cargan cuando el producto se aproxima a
 la ventana y el atributo incluye una ruta. El modelo se renderiza al entrar en
 pantalla. Los artes se mantienen visibles hasta el primer frame y se recuperan si
-falla la carga o el contexto WebGL.
+falla la carga o el contexto WebGL. El modelo admite arrastre horizontal,
+botones de giro y centrado. El scroll vertical táctil sigue siendo nativo.
+
+VISTA PREVIA Y PUBLICACIÓN
+El servidor local solo escucha en 127.0.0.1. En otro alojamiento se deben
+configurar sus propias cabeceras de seguridad y publicar los recursos de la
+landing, excluyendo borradores, originales y herramientas del proyecto.

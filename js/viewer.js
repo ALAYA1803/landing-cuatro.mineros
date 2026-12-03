@@ -1,6 +1,11 @@
 /* El scroll gobierna la profundidad. El texto se asienta al entrar en lectura. */
-(function () {
+(function initialize() {
   'use strict';
+
+  if (document.querySelector('[data-landing]').hidden) {
+    document.addEventListener('mineros:access-granted', initialize, { once: true });
+    return;
+  }
 
   const root = document.documentElement;
   const header = document.querySelector('.site-header');
@@ -13,7 +18,7 @@
 
   const product = document.querySelector('[data-product-viewer][data-model-src]');
   if (product?.dataset.modelSrc.trim()) {
-    const scriptBase = document.currentScript.src;
+    const scriptBase = new URL('js/viewer.js', document.baseURI);
     const loadScript = path => new Promise((resolve, reject) => {
       const script = document.createElement('script');
       script.src = new URL(path, scriptBase).href;
@@ -248,4 +253,5 @@
       };
     }
   };
+  ScrollTrigger.refresh();
 }());
