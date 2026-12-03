@@ -1,1 +1,35 @@
+# Herramientas locales de IA y editores
 .agents/
+.claude/
+.vscode/
+.idea/
+
+# Archivos del sistema, temporales y registros
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+node_modules/
+
+# Credenciales y variables de entorno
+.env
+.env.*
+
+# Respaldos
+respaldo_*/
+*.bak
+*.tgz
+
+# Blender: se versiona solo CuatroMineros.blend
+*.blend[0-9]*
+CuatroMineros_*.blend
+
+# Renders de prueba y copia duplicada de los modelos
+# (la página usa assets/modelos/, que sí debe subirse)
+renders_v2/
+/assets/models/
+
+# Prototipo anterior
+/archivo-de-formas/
+/archivo-de-formas.zip

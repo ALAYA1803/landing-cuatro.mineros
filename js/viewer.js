@@ -16,6 +16,36 @@
     target: document.getElementById(link.hash.slice(1))
   }));
 
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const glint = header.querySelector('.glass-glint');
+    header.addEventListener('pointermove', event => {
+      if (reduced.matches || !glint) return;
+      const box = header.getBoundingClientRect();
+      glint.style.setProperty('--glint-x', event.clientX - box.left + 'px');
+      glint.style.setProperty('--glint-y', event.clientY - box.top + 'px');
+    }, { passive: true });
+  }
+
+  // Menú de celular: se cierra al elegir, al pulsar fuera, con Escape o al ensanchar la ventana.
+  const toggle = header.querySelector('.menu-toggle');
+  const phone = matchMedia('(max-width: 760px)');
+  function setMenu(open) {
+    header.toggleAttribute('data-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+  toggle.addEventListener('click', () => setMenu(!header.hasAttribute('data-open')));
+  header.addEventListener('click', event => { if (event.target.closest('a')) setMenu(false); });
+  document.addEventListener('pointerdown', event => { if (!header.contains(event.target)) setMenu(false); });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !header.hasAttribute('data-open')) return;
+    setMenu(false);
+    toggle.focus();
+  });
+  header.addEventListener('focusout', event => {
+    if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenu(false);
+  });
+  phone.addEventListener('change', () => setMenu(false));
+
   const product = document.querySelector('[data-product-viewer][data-model-src]');
   if (product?.dataset.modelSrc.trim()) {
     const scriptBase = new URL('js/viewer.js', document.baseURI);
@@ -33,7 +63,7 @@
         .then(() => loadScript('vendor/gltf-loader.min.js'))
         .then(() => loadScript('product-3d.js'))
         .catch(() => console.warn('Cuatro Mineros: se conservan los artes porque el visor 3D no está disponible.'));
-    }, { rootMargin: '200px 0px' });
+    }, { rootMargin: '900px 0px' });
     loadOnApproach.observe(product);
   }
 
@@ -55,7 +85,7 @@
   function updateNavigation() {
     pendingFrame = 0;
     const y = window.scrollY;
-    header.toggleAttribute('data-glass', y > 26);
+    header.toggleAttribute('data-glass', y > 40);
     if (!reduced.matches && scrollLimit) progress.style.transform = 'scaleX(' + Math.min(1, Math.max(0, y / scrollLimit)) + ')';
 
     const probe = y + Math.min(viewportHeight * .29, 220);
@@ -183,6 +213,32 @@
         scrollTrigger: { trigger: vein.closest('.scene'), start: 'top 94%', end: 'center 50%', scrub: true }
       });
     }
+
+    // Cada hoja sube a su ritmo; las delanteras crecen, cruzan y se desenfocan.
+    document.querySelectorAll('[data-leaf]').forEach(leaf => {
+      if (!leaf.offsetWidth) return;
+      const front = leaf.dataset.leaf === 'front';
+      const travel = (front ? 190 : 70) * (compact ? .6 : 1);
+      const inward = leaf.classList.contains('leaf--left') ? 1 : -1;
+      const timeline = gsap.timeline({
+        defaults: { ease: 'none', duration: 1 },
+        scrollTrigger: { trigger: leaf, start: 'top bottom', end: 'bottom top', scrub: compact ? .2 : .6 }
+      });
+      timeline.fromTo(leaf.querySelector('.leaf-move'),
+        { y: travel, x: 0, rotation: -8 * inward, scale: front ? .9 : 1.04 },
+        { y: -travel, x: inward * (front ? 28 : 10), rotation: 12 * inward, scale: front ? 1.22 : .94, force3D: true }, 0);
+      timeline.fromTo(leaf.querySelector('.leaf-soft'), { opacity: front ? 0 : .15 }, { opacity: 1, ease: 'power1.in' }, 0);
+      timeline.fromTo(leaf.querySelector('.leaf-sharp'), { opacity: front ? 1 : .85 }, { opacity: 0, ease: 'power2.in' }, 0);
+    });
+
+    // Cada tarjeta se asienta al entrar en su tramo y cede el paso al salir.
+    document.querySelectorAll('[data-journey] [data-step]').forEach((step, index, all) => {
+      const card = step.querySelector('.pisco-card');
+      const timeline = gsap.timeline({ scrollTrigger: { trigger: step, start: compact ? 'top 68%' : 'top 90%', end: compact ? 'bottom 32%' : 'bottom 10%', scrub: compact ? .2 : .6 } });
+      timeline.fromTo(card, { opacity: index ? 0 : 1, y: index ? 36 : 0 }, { opacity: 1, y: 0, duration: .26, ease: 'sine.out' });
+      timeline.to(card, { opacity: 1, duration: .48 });
+      if (index < all.length - 1) timeline.to(card, { opacity: 0, y: -26, duration: .26, ease: 'sine.in' });
+    });
 
     document.querySelectorAll('[data-enter]').forEach((block, index) => {
       const fromRight = index % 2 === 0;

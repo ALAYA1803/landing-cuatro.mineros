@@ -54,12 +54,16 @@
   <div data-landing hidden>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
+    <span class="glass-glint" aria-hidden="true"></span>
     <div class="header-inner">
       <a class="wordmark" href="#inicio" aria-label="Cuatro Mineros, inicio">
         <img src="assets/images/logo%20CUATRO%20MINEROS.svg" alt="" width="600" height="600">
         <span>Cuatro<br>Mineros</span>
       </a>
-      <nav aria-label="Navegación principal">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Menú">
+        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+      </button>
+      <nav id="menu-principal" aria-label="Navegación principal">
         <a href="#historia">Historia</a>
         <a href="#origen">Origen</a>
         <a href="#oficio">Oficio</a>
@@ -118,6 +122,10 @@
           <figcaption>La memoria de la piedra</figcaption>
         </figure>
       </div>
+      <div class="foliage" aria-hidden="true">
+        <span class="leaf leaf--back leaf--left" data-leaf="back" style="top:58%;--size:12rem;--rot:-24deg"><span class="leaf-move"><img class="leaf-sharp" src="assets/hojas/vid-fondo.webp" alt="" width="560" height="560" loading="lazy" decoding="async"><img class="leaf-soft" src="assets/hojas/vid-fondo.webp" alt="" width="560" height="560" loading="lazy" decoding="async"></span></span>
+        <span class="leaf leaf--front leaf--right leaf--extra" data-leaf="front" style="top:9%;--size:15rem;--rot:38deg"><span class="leaf-move"><img class="leaf-sharp" src="assets/hojas/vid-cercana.webp" alt="" width="560" height="560" loading="lazy" decoding="async"><img class="leaf-soft" src="assets/hojas/vid-cercana.webp" alt="" width="560" height="560" loading="lazy" decoding="async"></span></span>
+      </div>
       <div class="scene-wave" aria-hidden="true"><i data-layer="back" data-x="54"></i></div>
     </section>
 
@@ -145,6 +153,10 @@
           <p>Antes del primer golpe, el oficio pide detenerse: ajustar la lámpara, mirar al compañero y reconocer el terreno. Son gestos de cuidado que se aprenden con otros y se transmiten con los años.</p>
           <p>Ese respeto por lo que la tierra guarda da sentido al nombre Cuatro Mineros. Del silencio de la roca volvemos al valle, donde la paciencia toma otra forma: esperar a que madure la vid.</p>
         </div>
+      </div>
+      <div class="foliage" aria-hidden="true">
+        <span class="leaf leaf--back leaf--right" data-leaf="back" style="top:14%;--size:14rem;--rot:28deg"><span class="leaf-move"><img class="leaf-sharp" src="assets/hojas/vid-media.webp" alt="" width="560" height="560" loading="lazy" decoding="async"><img class="leaf-soft" src="assets/hojas/vid-media.webp" alt="" width="560" height="560" loading="lazy" decoding="async"></span></span>
+        <span class="leaf leaf--front leaf--left" data-leaf="front" style="top:68%;--size:16rem;--rot:-42deg"><span class="leaf-move"><img class="leaf-sharp" src="assets/hojas/vid-cercana.webp" alt="" width="560" height="560" loading="lazy" decoding="async"><img class="leaf-soft" src="assets/hojas/vid-cercana.webp" alt="" width="560" height="560" loading="lazy" decoding="async"></span></span>
       </div>
       <div class="scene-wave" aria-hidden="true"><i data-layer="back" data-x="-70"></i></div>
     </section>
@@ -197,6 +209,10 @@
           <figcaption>Ica, costa sur del Perú <span>Cartografía ilustrada</span></figcaption>
         </figure>
       </div>
+      <div class="foliage" aria-hidden="true">
+        <span class="leaf leaf--front leaf--right" data-leaf="front" style="top:52%;--size:13rem;--rot:24deg"><span class="leaf-move"><img class="leaf-sharp" src="assets/hojas/vid-media.webp" alt="" width="560" height="560" loading="lazy" decoding="async"><img class="leaf-soft" src="assets/hojas/vid-media.webp" alt="" width="560" height="560" loading="lazy" decoding="async"></span></span>
+        <span class="leaf leaf--back leaf--left leaf--extra" data-leaf="back" style="top:8%;--size:10rem;--rot:-16deg"><span class="leaf-move"><img class="leaf-sharp" src="assets/hojas/vid-fondo.webp" alt="" width="560" height="560" loading="lazy" decoding="async"><img class="leaf-soft" src="assets/hojas/vid-fondo.webp" alt="" width="560" height="560" loading="lazy" decoding="async"></span></span>
+      </div>
       <div class="scene-wave" aria-hidden="true"><i data-layer="back" data-x="48"></i></div>
     </section>
 
@@ -224,6 +240,10 @@
           </div>
           <figcaption>La Quebranta <span>Ilustración referencial</span></figcaption>
         </figure>
+      </div>
+      <div class="foliage" aria-hidden="true">
+        <span class="leaf leaf--back leaf--right" data-leaf="back" style="top:7%;--size:13rem;--rot:18deg"><span class="leaf-move"><img class="leaf-sharp" src="assets/hojas/vid-cercana.webp" alt="" width="560" height="560" loading="lazy" decoding="async"><img class="leaf-soft" src="assets/hojas/vid-cercana.webp" alt="" width="560" height="560" loading="lazy" decoding="async"></span></span>
+        <span class="leaf leaf--front leaf--left" data-leaf="front" style="top:66%;--size:15rem;--rot:-34deg"><span class="leaf-move"><img class="leaf-sharp" src="assets/hojas/vid-fondo.webp" alt="" width="560" height="560" loading="lazy" decoding="async"><img class="leaf-soft" src="assets/hojas/vid-fondo.webp" alt="" width="560" height="560" loading="lazy" decoding="async"></span></span>
       </div>
       <div class="scene-wave" aria-hidden="true"><i data-layer="back" data-x="68"></i></div>
     </section>
@@ -279,6 +299,10 @@
       <div class="edge-plane edge-plane--left craft-leaf" aria-hidden="true">
         <img src="assets/hojas/vid-fondo.webp" alt="" width="560" height="560" loading="lazy" decoding="async" data-layer="back" data-y="-80" data-x="12" data-rotate="-5">
       </div>
+      <div class="foliage" aria-hidden="true">
+        <span class="leaf leaf--back leaf--right leaf--extra" data-leaf="back" style="top:56%;--size:15rem;--rot:-20deg"><span class="leaf-move"><img class="leaf-sharp" src="assets/hojas/vid-media.webp" alt="" width="560" height="560" loading="lazy" decoding="async"><img class="leaf-soft" src="assets/hojas/vid-media.webp" alt="" width="560" height="560" loading="lazy" decoding="async"></span></span>
+        <span class="leaf leaf--front leaf--right" data-leaf="front" style="top:8%;--size:13rem;--rot:46deg"><span class="leaf-move"><img class="leaf-sharp" src="assets/hojas/vid-cercana.webp" alt="" width="560" height="560" loading="lazy" decoding="async"><img class="leaf-soft" src="assets/hojas/vid-cercana.webp" alt="" width="560" height="560" loading="lazy" decoding="async"></span></span>
+      </div>
       <div class="scene-wave" aria-hidden="true"><i data-layer="back" data-x="57"></i></div>
     </section>
 
@@ -295,37 +319,132 @@
     </section>
 
     <section class="product scene" id="producto" aria-labelledby="product-title" data-scene="product">
-      <div class="page-width product-grid">
-        <div class="product-story" data-enter>
-          <p class="eyebrow"><span aria-hidden="true"></span> Cuatro Mineros</p>
-          <h2 id="product-title">Pisco <em>Premium.</em></h2>
-          <p>Una botella transparente con medallón metálico y un estuche cilíndrico recogen la identidad de Cuatro Mineros en su forma final.</p>
-          <dl class="product-specs">
-            <div><dt>Variedad</dt><dd>100% UVA QUEBRANTA</dd></div>
-            <div><dt>Origen</dt><dd>HECHO EN PERÚ</dd></div>
-            <div><dt>Graduación</dt><dd>40% Vol. Alc.</dd></div>
-            <div><dt>Contenido</dt><dd>750 ml</dd></div>
-            <div><dt>Perfil</dt><dd>IDEAL PARA COCTELERÍA</dd></div>
-          </dl>
-          <a class="product-cocktails" href="#cocteleria">Coctelería peruana <span aria-hidden="true">↓</span></a>
-        </div>
-        <figure class="product-figure media-figure" data-product-viewer data-model-src="">
-          <!-- TEMPORAL: cuando llegue el archivo de Blender, indicar su ruta relativa en data-model-src. -->
+      <div class="pisco-journey" data-journey>
+        <figure class="product-figure media-figure" data-product-viewer data-model-src="assets/modelos/Botella_CuatroMineros.glb" data-model-extra="assets/modelos/Tubo_CuatroMineros.glb">
+          <!-- Modelos exportados desde CuatroMineros.blend: botella y estuche comparten escena. -->
           <div class="product-view-stage">
             <!-- TEMPORAL: artes planos de la etiqueta y del estuche aportados por Cuatro Mineros. -->
             <div class="product-artwork">
-              <img src="assets/editorial/etiqueta-envase.webp" alt="Arte de la etiqueta delantera de la botella Cuatro Mineros." width="667" height="1050" loading="lazy" decoding="async" data-layer="object" data-y="-55" data-rotate="-3">
-              <img src="assets/editorial/arte-estuche.webp" alt="Arte extendido del estuche cilíndrico, con grecas y el emblema de Cuatro Mineros." width="850" height="1008" loading="lazy" decoding="async" data-layer="object" data-y="34" data-rotate="2">
+              <img src="assets/editorial/etiqueta-envase.webp" alt="Arte de la etiqueta delantera de la botella Cuatro Mineros." width="667" height="1050" loading="lazy" decoding="async">
+              <img src="assets/editorial/arte-estuche.webp" alt="Arte extendido del estuche cilíndrico, con grecas y el emblema de Cuatro Mineros." width="850" height="1008" loading="lazy" decoding="async">
             </div>
-            <div class="product-canvas" aria-hidden="true" data-lenis-prevent></div>
+            <div class="product-canvas" aria-hidden="true"></div>
           </div>
-          <div class="product-controls" role="group" aria-label="Girar el modelo" hidden>
-            <button type="button" data-turn="-1" aria-label="Girar a la izquierda">←</button>
-            <button type="button" data-turn="0">Centrar</button>
-            <button type="button" data-turn="1" aria-label="Girar a la derecha">→</button>
+          <div class="product-controls" hidden>
+            <label for="product-turn">Interactúa · Arrastra para girar</label>
+            <input id="product-turn" type="range" min="-180" max="180" step="1" value="0" aria-valuetext="0 grados">
           </div>
           <figcaption>Diseño de botella y estuche</figcaption>
         </figure>
+        <ol class="pisco-steps">
+        <li class="pisco-step pisco-step--left" data-step>
+          <div class="page-width">
+            <article class="pisco-card">
+              <p class="eyebrow"><span aria-hidden="true"></span> Cuatro Mineros</p>
+              <h2 id="product-title">Pisco <em>Premium.</em></h2>
+              <p>Una botella transparente con medallón metálico y un estuche cilíndrico recogen la identidad de Cuatro Mineros en su forma final.</p>
+              <dl class="product-specs">
+                <div><dt>Variedad</dt><dd>100% UVA QUEBRANTA</dd></div>
+                <div><dt>Origen</dt><dd>HECHO EN PERÚ</dd></div>
+                <div><dt>Graduación</dt><dd>40% Vol. Alc.</dd></div>
+                <div><dt>Contenido</dt><dd>750 ml</dd></div>
+                <div><dt>Perfil</dt><dd>IDEAL PARA COCTELERÍA</dd></div>
+              </dl>
+            </article>
+          </div>
+        </li>
+        <li class="pisco-step pisco-step--right" data-step>
+          <div class="page-width">
+            <article class="pisco-card">
+              <p class="eyebrow"><span aria-hidden="true"></span> La uva</p>
+              <h3>Estructura antes que perfume.</h3>
+              <p>La Quebranta pertenece a las uvas pisqueras no aromáticas. Su personalidad no depende de un perfume floral: se reconoce en el cuerpo y en capas de fruta que aparecen con calma.</p>
+              <p>Al partir de una sola variedad, corresponde a la familia del pisco puro.</p>
+            </article>
+          </div>
+        </li>
+        <li class="pisco-step pisco-step--left" data-step>
+          <div class="page-width">
+            <article class="pisco-card">
+              <p class="eyebrow"><span aria-hidden="true"></span> Reglas del pisco</p>
+              <h3>Nada que añadir.</h3>
+              <p>La Denominación de Origen pide condiciones precisas a todo pisco peruano.</p>
+              <dl class="pisco-notes">
+                <div><dt>Destilación</dt><dd>Directa y discontinua, desde mostos recién fermentados.</dd></div>
+                <div><dt>Agua</dt><dd>No se añade para ajustar la graduación.</dd></div>
+                <div><dt>Reposo</dt><dd>Tres meses como mínimo, en depósitos que no alteren el destilado.</dd></div>
+              </dl>
+            </article>
+          </div>
+        </li>
+        <li class="pisco-step pisco-step--right" data-step>
+          <div class="page-width">
+            <article class="pisco-card">
+              <p class="eyebrow"><span aria-hidden="true"></span> En nariz y en copa</p>
+              <h3>Cómo reconocerla.</h3>
+              <dl class="pisco-notes">
+                <div><dt>Aromas</dt><dd>Plátano maduro, frutos secos, cáscara de manzana y melocotón.</dd></div>
+                <div><dt>Copa</dt><dd>Pequeña y de boca cerrada, para concentrar el aroma.</dd></div>
+                <div><dt>Servicio</dt><dd>Solo, sin hielo y a temperatura ambiente fresca.</dd></div>
+                <div><dt>Ritmo</dt><dd>Oler primero; después, un sorbo corto.</dd></div>
+              </dl>
+              <p class="pisco-footnote">Aromas de referencia de la variedad Quebranta.</p>
+            </article>
+          </div>
+        </li>
+        <li class="pisco-step pisco-step--left" data-step>
+          <div class="page-width">
+            <article class="pisco-card pisco-card--recipes">
+              <p class="eyebrow"><span aria-hidden="true"></span> Recetas · frescas</p>
+              <section class="recipe">
+                <h4>Pisco Sour</h4>
+                <ul><li><b>90 ml</b> de pisco</li><li><b>30 ml</b> de limón</li><li><b>30 ml</b> de jarabe de goma</li><li><b>1</b> clara de huevo</li></ul>
+                <p>Batir con hielo, colar y terminar con tres gotas de amargo.</p>
+              </section>
+              <section class="recipe">
+                <h4>Chilcano</h4>
+                <ul><li><b>60 ml</b> de pisco</li><li><b>15 ml</b> de limón</li><li><b>120 ml</b> de ginger ale</li><li><b>3</b> gotas de amargo</li></ul>
+                <p>Armar en vaso alto con hielo y remover una vez.</p>
+              </section>
+            </article>
+          </div>
+        </li>
+        <li class="pisco-step pisco-step--right" data-step>
+          <div class="page-width">
+            <article class="pisco-card pisco-card--recipes">
+              <p class="eyebrow"><span aria-hidden="true"></span> Recetas · de sobremesa</p>
+              <section class="recipe">
+                <h4>Capitán</h4>
+                <ul><li><b>45 ml</b> de pisco</li><li><b>45 ml</b> de vermut rojo</li><li><b>1</b> aceituna</li></ul>
+                <p>Remover con hielo y colar en copa corta bien fría.</p>
+              </section>
+              <section class="recipe">
+                <h4>Cóctel de algarrobina</h4>
+                <ul><li><b>45 ml</b> de pisco</li><li><b>30 ml</b> de algarrobina</li><li><b>60 ml</b> de leche evaporada</li><li><b>15 ml</b> de jarabe de goma</li><li><b>1</b> yema</li></ul>
+                <p>Licuar con hielo y espolvorear canela.</p>
+              </section>
+            </article>
+          </div>
+        </li>
+        <li class="pisco-step pisco-step--end" data-step>
+          <div class="page-width">
+            <article class="pisco-card">
+              <p class="eyebrow"><span aria-hidden="true"></span> Botella y estuche</p>
+              <h3>Vidrio claro, plata y negro.</h3>
+              <p>Botella de 30,3 cm con sello plateado; estuche de 32 cm con tapas de lata negra brillante.</p>
+              <a class="product-cocktails" href="#cocteleria">Ver los cuatro clásicos <span aria-hidden="true">↓</span></a>
+            </article>
+          </div>
+        </li>
+        </ol>
+      </div>
+      <div class="foliage" aria-hidden="true">
+        <span class="leaf leaf--back leaf--left" data-leaf="back" style="top:4%;--size:15rem;--rot:-30deg"><span class="leaf-move"><img class="leaf-sharp" src="assets/hojas/vid-fondo.webp" alt="" width="560" height="560" loading="lazy" decoding="async"><img class="leaf-soft" src="assets/hojas/vid-fondo.webp" alt="" width="560" height="560" loading="lazy" decoding="async"></span></span>
+        <span class="leaf leaf--front leaf--right" data-leaf="front" style="top:19%;--size:16rem;--rot:34deg"><span class="leaf-move"><img class="leaf-sharp" src="assets/hojas/vid-media.webp" alt="" width="560" height="560" loading="lazy" decoding="async"><img class="leaf-soft" src="assets/hojas/vid-media.webp" alt="" width="560" height="560" loading="lazy" decoding="async"></span></span>
+        <span class="leaf leaf--back leaf--right leaf--extra" data-leaf="back" style="top:37%;--size:13rem;--rot:12deg"><span class="leaf-move"><img class="leaf-sharp" src="assets/hojas/vid-cercana.webp" alt="" width="560" height="560" loading="lazy" decoding="async"><img class="leaf-soft" src="assets/hojas/vid-cercana.webp" alt="" width="560" height="560" loading="lazy" decoding="async"></span></span>
+        <span class="leaf leaf--front leaf--left" data-leaf="front" style="top:52%;--size:17rem;--rot:-48deg"><span class="leaf-move"><img class="leaf-sharp" src="assets/hojas/vid-cercana.webp" alt="" width="560" height="560" loading="lazy" decoding="async"><img class="leaf-soft" src="assets/hojas/vid-cercana.webp" alt="" width="560" height="560" loading="lazy" decoding="async"></span></span>
+        <span class="leaf leaf--back leaf--left leaf--extra" data-leaf="back" style="top:68%;--size:14rem;--rot:22deg"><span class="leaf-move"><img class="leaf-sharp" src="assets/hojas/vid-media.webp" alt="" width="560" height="560" loading="lazy" decoding="async"><img class="leaf-soft" src="assets/hojas/vid-media.webp" alt="" width="560" height="560" loading="lazy" decoding="async"></span></span>
+        <span class="leaf leaf--front leaf--right" data-leaf="front" style="top:83%;--size:15rem;--rot:40deg"><span class="leaf-move"><img class="leaf-sharp" src="assets/hojas/vid-fondo.webp" alt="" width="560" height="560" loading="lazy" decoding="async"><img class="leaf-soft" src="assets/hojas/vid-fondo.webp" alt="" width="560" height="560" loading="lazy" decoding="async"></span></span>
       </div>
       <div class="scene-wave" aria-hidden="true"><i data-layer="back" data-x="52"></i></div>
     </section>
@@ -388,6 +507,10 @@
       <div class="edge-plane edge-plane--right cocktail-leaf" aria-hidden="true">
         <img src="assets/hojas/vid-media.webp" alt="" width="560" height="560" loading="lazy" decoding="async" data-layer="object" data-y="-100" data-x="-18" data-rotate="7">
       </div>
+      <div class="foliage" aria-hidden="true">
+        <span class="leaf leaf--back leaf--left" data-leaf="back" style="top:27%;--size:13rem;--rot:-18deg"><span class="leaf-move"><img class="leaf-sharp" src="assets/hojas/vid-fondo.webp" alt="" width="560" height="560" loading="lazy" decoding="async"><img class="leaf-soft" src="assets/hojas/vid-fondo.webp" alt="" width="560" height="560" loading="lazy" decoding="async"></span></span>
+        <span class="leaf leaf--front leaf--left leaf--extra" data-leaf="front" style="top:73%;--size:14rem;--rot:-40deg"><span class="leaf-move"><img class="leaf-sharp" src="assets/hojas/vid-cercana.webp" alt="" width="560" height="560" loading="lazy" decoding="async"><img class="leaf-soft" src="assets/hojas/vid-cercana.webp" alt="" width="560" height="560" loading="lazy" decoding="async"></span></span>
+      </div>
       <div class="scene-wave" aria-hidden="true"><i data-layer="back" data-x="-64"></i></div>
     </section>
 
@@ -408,6 +531,10 @@
           <p>Un nuevo pisco exclusivo de la casa. Se obtiene al destilar mostos de uva cuya fermentación se interrumpe antes de concluir. El proceso suele requerir más uva por litro y exige precisión para elegir el momento de la destilación.</p>
           <p>La casa busca una expresión sofisticada, de textura untuosa y carácter delicado.</p>
         </div>
+      </div>
+      <div class="foliage" aria-hidden="true">
+        <span class="leaf leaf--back leaf--left" data-leaf="back" style="top:12%;--size:13rem;--rot:-26deg"><span class="leaf-move"><img class="leaf-sharp" src="assets/hojas/vid-cercana.webp" alt="" width="560" height="560" loading="lazy" decoding="async"><img class="leaf-soft" src="assets/hojas/vid-cercana.webp" alt="" width="560" height="560" loading="lazy" decoding="async"></span></span>
+        <span class="leaf leaf--front leaf--right" data-leaf="front" style="top:64%;--size:14rem;--rot:30deg"><span class="leaf-move"><img class="leaf-sharp" src="assets/hojas/vid-media.webp" alt="" width="560" height="560" loading="lazy" decoding="async"><img class="leaf-soft" src="assets/hojas/vid-media.webp" alt="" width="560" height="560" loading="lazy" decoding="async"></span></span>
       </div>
       <div class="scene-wave" aria-hidden="true"><i data-layer="back" data-x="-55"></i></div>
     </section>
