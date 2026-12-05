@@ -102,6 +102,7 @@
     try {
       await deliver();
       form.reset();
+      document.dispatchEvent(new Event('mineros:contact-sent'));
       notice = ['success', 'Mensaje enviado. Gracias por escribirnos.'];
     } catch (error) {
       notice = ['error', 'No pudimos confirmar el envío. Inténtalo de nuevo o escríbenos a cuatromineros.peru@gmail.com.'];

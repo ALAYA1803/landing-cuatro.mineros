@@ -72,6 +72,10 @@ etiqueta-envase.webp / arte-estuche.webp
 Artes planos de Cuatro Mineros, derivados de Etiqueta parte delantera.jpg
 y DISEÑO CILINDRO.jpg en reference/. Se muestran en dos planos hasta conectar el GLB.
 
+assets/minerales/*.png
+Menas generadas por código con textura derivada de mineral-reference.jpg.
+Detalle en assets/minerales/LEEME.txt.
+
 assets/hojas/vid-fondo.webp, vid-media.webp y vid-cercana.webp
 Recortes botánicos generados con canal alfa. El desenfoque CSS se aplica a las
 hojas cercanas. Las ondas entre escenas usan una máscara integrada en styles.css.

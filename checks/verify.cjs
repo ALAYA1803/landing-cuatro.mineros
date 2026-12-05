@@ -136,7 +136,7 @@ for (const node of nodes) {
   for (const attr of ['aria-labelledby', 'aria-describedby', 'aria-controls']) {
     if (node.attrs[attr]) for (const id of node.attrs[attr].split(/\s+/)) assert.ok(byId.has(id), `${attr} apunta a un ID inexistente: ${id}`);
   }
-  for (const attr of ['href', 'src', 'poster']) if (node.attrs[attr]) localResource(node.attrs[attr], 'index.html', node.tag !== 'a');
+  for (const attr of ['href', 'src', 'poster']) if (node.attrs[attr]) localResource(node.attrs[attr], 'index.html', node.tag !== 'a' && !(node.tag === 'link' && node.attrs.rel === 'canonical'));
   if (node.attrs.srcset) for (const candidate of node.attrs.srcset.split(',')) localResource(candidate.trim().split(/\s+/)[0], 'index.html');
   if (node.attrs.style) cssResources(node.attrs.style, 'index.html');
   if (node.tag === 'style') cssResources(node.children.join(''), 'index.html');

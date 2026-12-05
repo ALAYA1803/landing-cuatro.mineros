@@ -3,9 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Cuatro Mineros, Pisco Quebranta de Ica, Perú. Una historia de territorio, memoria minera y oficio.">
+  <meta name="description" content="Cuatro Mineros: pisco peruano 100% uva Quebranta, elaborado en Ica. Conoce la historia minera, el valle, el oficio y cuatro cócteles clásicos con pisco.">
+  <meta name="keywords" content="pisco quebranta, pisco peruano, pisco artesanal peruano, pisco de Ica, Cuatro Mineros, uva quebranta, coctelería con pisco">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://cuatromineros.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cuatro Mineros">
+  <meta property="og:locale" content="es_PE">
+  <meta property="og:url" content="https://cuatromineros.com/">
+  <meta property="og:title" content="Cuatro Mineros | Pisco Quebranta artesanal de Ica, Perú">
+  <meta property="og:description" content="Pisco peruano 100% uva Quebranta de Ica. Una historia de territorio, memoria minera y oficio.">
+  <meta property="og:image" content="https://cuatromineros.com/assets/images/og-cuatro-mineros.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cuatro Mineros, pisco Quebranta de Ica">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#262924">
-  <title>Cuatro Mineros — El espíritu de la tierra</title>
+  <title>Cuatro Mineros | Pisco Quebranta artesanal de Ica, Perú</title>
   <link rel="icon" href="assets/images/logo-tab-cuatromineros.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
   <link rel="icon" href="assets/images/logo-tab-cuatromineros_blanco.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
   <link rel="preload" href="assets/fonts/crimson-pro-variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -19,6 +33,9 @@
   <script defer src="js/vendor/lenis.min.js"></script>
   <script defer src="js/viewer.js"></script>
   <script defer src="js/contact.js"></script>
+  <script defer src="js/ores.js"></script>
+  <script defer src="js/analytics.js"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://cuatromineros.com/#marca", "name": "Cuatro Mineros", "url": "https://cuatromineros.com/", "logo": "https://cuatromineros.com/assets/images/logo-cuatromineros.webp", "email": "cuatromineros.peru@gmail.com", "sameAs": ["https://www.instagram.com/cuatromineros.peru/", "https://www.tiktok.com/@cuatro_mineros"], "address": {"@type": "PostalAddress", "addressRegion": "Ica", "addressCountry": "PE"}}, {"@type": "WebSite", "url": "https://cuatromineros.com/", "name": "Cuatro Mineros", "inLanguage": "es-PE", "publisher": {"@id": "https://cuatromineros.com/#marca"}}]}</script>
 </head>
 <body>
   <section class="access-gate" data-access-gate aria-labelledby="access-title">
@@ -175,7 +192,7 @@
         <div class="hero-copy page-width">
           <p class="eyebrow hero-location"><span aria-hidden="true"></span> Valle de Ica, Perú</p>
           <h1 id="hero-title">El espíritu <br>de la <em>tierra.</em></h1>
-          <p class="hero-brand">Cuatro Mineros</p>
+          <p class="hero-brand">Cuatro Mineros <span class="hero-kind">Pisco Quebranta de Ica</span></p>
         </div>
         <div class="edge-plane edge-plane--right hero-leaf" aria-hidden="true">
           <img src="assets/hojas/vid-cercana.webp" alt="" width="560" height="560" data-layer="front" data-y="-200" data-x="-34" data-rotate="10" data-scale="1.08">
@@ -416,6 +433,14 @@
               <img src="assets/editorial/arte-estuche.webp" alt="Arte extendido del estuche cilíndrico, con grecas y el emblema de Cuatro Mineros." width="850" height="1008" loading="lazy" decoding="async">
             </div>
             <div class="product-canvas" aria-hidden="true"></div>
+            <!-- Menas minerales: orbitan botella y estuche (js/ores.js). Sin 3D quedan fijas. -->
+            <div class="ores" aria-hidden="true">
+              <img class="ore ore--1" src="assets/minerales/mena-cobre-01.png" alt="" width="350" height="452" loading="lazy" decoding="async">
+              <img class="ore ore--2" src="assets/minerales/roca-cuarzo-02.png" alt="" width="418" height="452" loading="lazy" decoding="async">
+              <img class="ore ore--3" src="assets/minerales/mena-cobre-cuarzo-03.png" alt="" width="333" height="452" loading="lazy" decoding="async">
+              <img class="ore ore--4" src="assets/minerales/roca-cristales-04.png" alt="" width="452" height="383" loading="lazy" decoding="async">
+              <img class="ore ore--5" src="assets/minerales/esquirla-cobre-05.png" alt="" width="298" height="452" loading="lazy" decoding="async">
+            </div>
           </div>
           <div class="product-controls" hidden>
             <label for="product-turn">Interactúa · Arrastra para girar</label>
@@ -527,12 +552,6 @@
         </ol>
       </div>
       <div class="foliage" aria-hidden="true">
-        <span class="leaf leaf--back leaf--left" data-leaf="back" style="top:4%;--size:15rem;--rot:-30deg"><span class="leaf-move"><img class="leaf-sharp" src="assets/hojas/vid-fondo.webp" alt="" width="560" height="560" loading="lazy" decoding="async"><img class="leaf-soft" src="assets/hojas/vid-fondo.webp" alt="" width="560" height="560" loading="lazy" decoding="async"></span></span>
-        <span class="leaf leaf--front leaf--right" data-leaf="front" style="top:19%;--size:16rem;--rot:34deg"><span class="leaf-move"><img class="leaf-sharp" src="assets/hojas/vid-media.webp" alt="" width="560" height="560" loading="lazy" decoding="async"><img class="leaf-soft" src="assets/hojas/vid-media.webp" alt="" width="560" height="560" loading="lazy" decoding="async"></span></span>
-        <span class="leaf leaf--back leaf--right leaf--extra" data-leaf="back" style="top:37%;--size:13rem;--rot:12deg"><span class="leaf-move"><img class="leaf-sharp" src="assets/hojas/vid-cercana.webp" alt="" width="560" height="560" loading="lazy" decoding="async"><img class="leaf-soft" src="assets/hojas/vid-cercana.webp" alt="" width="560" height="560" loading="lazy" decoding="async"></span></span>
-        <span class="leaf leaf--front leaf--left" data-leaf="front" style="top:52%;--size:17rem;--rot:-48deg"><span class="leaf-move"><img class="leaf-sharp" src="assets/hojas/vid-cercana.webp" alt="" width="560" height="560" loading="lazy" decoding="async"><img class="leaf-soft" src="assets/hojas/vid-cercana.webp" alt="" width="560" height="560" loading="lazy" decoding="async"></span></span>
-        <span class="leaf leaf--back leaf--left leaf--extra" data-leaf="back" style="top:68%;--size:14rem;--rot:22deg"><span class="leaf-move"><img class="leaf-sharp" src="assets/hojas/vid-media.webp" alt="" width="560" height="560" loading="lazy" decoding="async"><img class="leaf-soft" src="assets/hojas/vid-media.webp" alt="" width="560" height="560" loading="lazy" decoding="async"></span></span>
-        <span class="leaf leaf--front leaf--right" data-leaf="front" style="top:83%;--size:15rem;--rot:40deg"><span class="leaf-move"><img class="leaf-sharp" src="assets/hojas/vid-fondo.webp" alt="" width="560" height="560" loading="lazy" decoding="async"><img class="leaf-soft" src="assets/hojas/vid-fondo.webp" alt="" width="560" height="560" loading="lazy" decoding="async"></span></span>
       </div>
       <div class="scene-wave" aria-hidden="true"><i data-layer="back" data-x="52"></i></div>
     </section>

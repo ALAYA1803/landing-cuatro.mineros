@@ -580,13 +580,37 @@ html[data-motion='enabled'] .pisco-journey:not([data-static]) .pisco-step--end .
   .contact-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
-  .footer-brand { grid-template-columns: auto auto; justify-content: center; gap: .4rem 1.2rem; }
-  .footer-mark { width: 3.8rem; }
+  .footer-brand { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: .7rem; }
+  .footer-mark { justify-self: center; width: 4.2rem; }
   .footer-lockup { width: 10.5rem; }
-  .footer-top { grid-column: 1 / -1; justify-self: center; }
+  .footer-top { justify-self: center; margin-top: .2rem; }
   .footer-legal { grid-template-columns: auto minmax(0, 1fr) auto; gap: .7rem; margin-top: .6rem; padding-top: .9rem; }
   .footer-legal img { width: 2.7rem; }
   .site-footer .legal-warning { font-size: .92rem; letter-spacing: .02em; }
+}
+
+.hero-kind { display: block; margin-top: .35rem; font: 600 .78rem/1.4 var(--sans); letter-spacing: .18em; text-transform: uppercase; }
+
+/* Menas minerales (PNG con alfa). Capas: fondo 1, botella y estuche 2, frente 3. */
+.product-view-stage { isolation: isolate; }
+.product-artwork, .product-canvas { z-index: 2; }
+.ores { display: contents; }
+.ore { position: absolute; z-index: 1; width: clamp(2.8rem, 9%, 6.5rem); height: auto; pointer-events: none; user-select: none; filter: drop-shadow(0 10px 12px rgb(20 14 8 / .28)); }
+/* Las menas pertenecen solo a la landing: en Inspeccionar 3D no se muestran. */
+html:has(#inspector[open]) .ore { visibility: hidden; }
+/* Composición fija: sin WebGL, con movimiento reducido o antes de cargar el 3D. */
+.ore--1 { left: 2%; bottom: 7%; }
+.ore--2 { right: 2%; bottom: 5%; }
+.ore--3 { right: 5%; top: 17%; width: clamp(2.2rem, 6%, 4.4rem); }
+.ore--4 { left: 5%; top: 24%; width: clamp(2.6rem, 7%, 5rem); }
+.ore--5 { left: 15%; bottom: 3%; width: clamp(1.8rem, 5%, 3.4rem); }
+.ores[data-orbit] .ore { left: 0; top: 0; right: auto; bottom: auto; width: var(--ore); will-change: transform, opacity; filter: drop-shadow(0 10px 12px rgb(20 14 8 / .28)); }
+@media (max-width: 760px) {
+  .ore--4, .ore--5 { display: none; }
+  .ore { width: clamp(2.4rem, 14%, 4rem); }
+  .ore--1 { left: 1%; bottom: auto; top: 52%; }
+  .ore--2 { right: 1%; bottom: auto; top: 50%; }
+  .ore--3 { right: 2%; top: 20%; }
 }
 
 /* Inspección 3D: estudio claro a pantalla completa con controles de vidrio. */

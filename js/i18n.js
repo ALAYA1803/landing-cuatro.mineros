@@ -3,6 +3,11 @@
 (function () {
   'use strict';
   const en = {
+    "Cuatro Mineros | Pisco Quebranta artesanal de Ica, Perú": "Cuatro Mineros | Craft Quebranta pisco from Ica, Peru",
+    "Cuatro Mineros: pisco peruano 100% uva Quebranta, elaborado en Ica. Conoce la historia minera, el valle, el oficio y cuatro cócteles clásicos con pisco.": "Cuatro Mineros: Peruvian pisco made from 100% Quebranta grapes in Ica. Discover the mining story, the valley, the craft and four classic pisco cocktails.",
+    "Pisco peruano 100% uva Quebranta de Ica. Una historia de territorio, memoria minera y oficio.": "Peruvian pisco from 100% Quebranta grapes grown in Ica. A story of land, mining memory and craft.",
+    "Pisco Quebranta de Ica": "Quebranta pisco from Ica",
+    "Cuatro Mineros, pisco Quebranta de Ica": "Cuatro Mineros, Quebranta pisco from Ica",
     "Inspeccionar 3D": "Inspect in 3D",
     "Arrastra para girar · Rueda o pellizco para acercar": "Drag to rotate · Scroll or pinch to zoom",
     "Salir de la inspección": "Exit inspection",

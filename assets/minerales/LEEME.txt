@@ -1,0 +1,10 @@
+MENAS MINERALES — PNG con fondo transparente (canal alfa)
+
+mena-cobre-01.png, roca-cuarzo-02.png, mena-cobre-cuarzo-03.png  (escritorio y móvil)
+roca-cristales-04.png, esquirla-cobre-05.png                     (solo escritorio)
+
+Ilustraciones propias generadas por código (geometría, vetas y cristales), con textura
+derivada de assets/editorial/mineral-reference.jpg (Bernd Dittrich, Unsplash).
+Son referenciales: no representan muestras reales de una mina. Para sustituirlas por
+fotografías propias, conserva el nombre, el fondo transparente y el recorte ajustado,
+y actualiza width/height en index.html.

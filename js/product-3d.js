@@ -86,6 +86,7 @@
 
   function restoreArtwork() {
     failed = true;
+    window.MinerosOres?.reset();
     if (inspector?.open) inspector.close();
     journey?.setAttribute('data-static', '');
     window.MinerosScroll?.refresh();
@@ -172,7 +173,7 @@
         gltf.scene.position.sub(bounds.getCenter(new THREE.Vector3()));
         const pivot = new THREE.Group();
         pivot.add(gltf.scene);
-        return { pivot, height: size.y };
+        return { pivot, height: size.y, width: Math.max(size.x, size.z) };
       });
       const reference = Math.max(...pieces.map(piece => piece.height));
       const [bottle, tube] = pieces;
@@ -252,6 +253,7 @@
           const size = Math.min(.82, view.width / view.height * 1.5);
           place(bottle, -.17, 0, size, 0, 0);
           if (tube) place(tube, .18, 0, size, 0, 0);
+          window.MinerosOres?.reset();
           return;
         }
         const entry = current < 0 ? ease(1 + current) : 1;
@@ -262,6 +264,17 @@
         const fit = compact.matches ? 1 : Math.min(1, view.width / view.height / 1.45);
         place(bottle, state.bx + (1 - entry) * .5, state.by + sway, state.bs * fit, (state.br - (1 - entry) * .35) * Math.PI * 2, .15);
         if (tube) place(tube, state.tx + (1 - entry) * .85, state.ty - sway, state.ts * fit, state.tr * Math.PI * 2, -.35);
+
+        // Siluetas en píxeles para que las menas rodeen las piezas sin taparlas.
+        const width = stage.clientWidth;
+        const height = stage.clientHeight;
+        const outline = (piece, x, y, scale) => {
+          const tall = scale * fit * height * piece.height / reference;
+          return { x: (.5 + x) * width, y: (.5 - y) * height, w: tall * piece.width / piece.height, h: tall };
+        };
+        const outlines = [outline(bottle, state.bx + (1 - entry) * .5, state.by + sway, state.bs)];
+        if (tube) outlines.push(outline(tube, state.tx + (1 - entry) * .85, state.ty - sway, state.ts));
+        window.MinerosOres?.update({ width, height, position: Math.max(0, current), entry, last: steps - 1, pieces: outlines });
       }
 
       function draw() {
