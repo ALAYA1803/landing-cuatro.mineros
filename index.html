@@ -34,8 +34,9 @@
   <script defer src="js/viewer.js"></script>
   <script defer src="js/contact.js"></script>
   <script defer src="js/ores.js"></script>
+  <script defer src="js/mosto.js"></script>
   <script defer src="js/analytics.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://cuatromineros.com/#marca", "name": "Cuatro Mineros", "url": "https://cuatromineros.com/", "logo": "https://cuatromineros.com/assets/images/logo-cuatromineros.webp", "email": "cuatromineros.peru@gmail.com", "sameAs": ["https://www.instagram.com/cuatromineros.peru/", "https://www.tiktok.com/@cuatro_mineros"], "address": {"@type": "PostalAddress", "addressRegion": "Ica", "addressCountry": "PE"}}, {"@type": "WebSite", "url": "https://cuatromineros.com/", "name": "Cuatro Mineros", "inLanguage": "es-PE", "publisher": {"@id": "https://cuatromineros.com/#marca"}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://cuatromineros.com/#marca", "name": "Cuatro Mineros", "url": "https://cuatromineros.com/", "logo": "https://cuatromineros.com/assets/images/logo-cuatromineros.webp", "email": "cuatromineros.peru@gmail.com", "sameAs": ["https://www.facebook.com/profile.php?id=61597134755263", "https://www.instagram.com/cuatromineros.peru/", "https://www.tiktok.com/@cuatro_mineros"], "address": {"@type": "PostalAddress", "addressRegion": "Ica", "addressCountry": "PE"}}, {"@type": "WebSite", "url": "https://cuatromineros.com/", "name": "Cuatro Mineros", "inLanguage": "es-PE", "publisher": {"@id": "https://cuatromineros.com/#marca"}}]}</script>
 </head>
 <body>
   <section class="access-gate" data-access-gate aria-labelledby="access-title">
@@ -138,6 +139,7 @@
             <ul class="menu-social">
               <li><a href="https://www.instagram.com/cuatromineros.peru/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
               <li><a href="https://www.tiktok.com/@cuatro_mineros?lang=es" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+              <li><a href="https://www.facebook.com/profile.php?id=61597134755263" target="_blank" rel="noopener noreferrer">Facebook</a></li>
               <li><a href="mailto:cuatromineros.peru@gmail.com">Correo</a></li>
             </ul>
             <p class="menu-label">Idioma</p>
@@ -427,11 +429,13 @@
         <figure class="product-figure media-figure" data-product-viewer data-model-src="assets/modelos/Botella_CuatroMineros.glb" data-model-extra="assets/modelos/Tubo_CuatroMineros.glb">
           <!-- Modelos exportados desde CuatroMineros.blend: botella y estuche comparten escena. -->
           <div class="product-view-stage">
-            <!-- TEMPORAL: artes planos de la etiqueta y del estuche aportados por Cuatro Mineros. -->
-            <div class="product-artwork">
-              <img src="assets/editorial/etiqueta-envase.webp" alt="Arte de la etiqueta delantera de la botella Cuatro Mineros." width="667" height="1050" loading="lazy" decoding="async">
-              <img src="assets/editorial/arte-estuche.webp" alt="Arte extendido del estuche cilíndrico, con grecas y el emblema de Cuatro Mineros." width="850" height="1008" loading="lazy" decoding="async">
+            <!-- Espera del visor 3D (skeleton) y render fijo si no hay JavaScript o WebGL. -->
+            <div class="product-placeholder">
+              <div class="product-skeleton" aria-hidden="true"><span class="sk sk--bottle"></span><span class="sk sk--tube"></span></div>
+              <img class="product-poster" src="assets/editorial/envases-render.webp" alt="Botella de pisco Cuatro Mineros junto a su estuche cilíndrico." width="815" height="980" loading="lazy" decoding="async">
+              <p class="product-loading" role="status"><span>Cargando la vista 3D</span></p>
             </div>
+            <!-- La mina y la vid se modelan en la misma escena 3D (js/props-3d.js). -->
             <div class="product-canvas" aria-hidden="true"></div>
             <!-- Menas minerales: orbitan botella y estuche (js/ores.js). Sin 3D quedan fijas. -->
             <div class="ores" aria-hidden="true">
@@ -551,7 +555,16 @@
         </li>
         </ol>
       </div>
-      <div class="foliage" aria-hidden="true">
+      <!-- Follaje de la vid en las tarjetas centrales, donde no hay mina ni parra 3D. -->
+      <div class="foliage" aria-hidden="true">        <span class="leaf leaf--back leaf--left" data-leaf="back" style="top:13%;--size:13rem;--rot:-20deg"><span class="leaf-move"><img class="leaf-sharp" src="assets/hojas/vid-media.webp" alt="" width="560" height="560" loading="lazy" decoding="async"><img class="leaf-soft" src="assets/hojas/vid-media.webp" alt="" width="560" height="560" loading="lazy" decoding="async"></span></span>
+        <span class="leaf leaf--front leaf--right leaf--extra" data-leaf="front" style="top:19%;--size:15rem;--rot:36deg"><span class="leaf-move"><img class="leaf-sharp" src="assets/hojas/vid-cercana.webp" alt="" width="560" height="560" loading="lazy" decoding="async"><img class="leaf-soft" src="assets/hojas/vid-cercana.webp" alt="" width="560" height="560" loading="lazy" decoding="async"></span></span>
+        <span class="leaf leaf--back leaf--right" data-leaf="back" style="top:30%;--size:13rem;--rot:24deg"><span class="leaf-move"><img class="leaf-sharp" src="assets/hojas/vid-fondo.webp" alt="" width="560" height="560" loading="lazy" decoding="async"><img class="leaf-soft" src="assets/hojas/vid-fondo.webp" alt="" width="560" height="560" loading="lazy" decoding="async"></span></span>
+        <span class="leaf leaf--front leaf--left" data-leaf="front" style="top:37%;--size:14rem;--rot:-38deg"><span class="leaf-move"><img class="leaf-sharp" src="assets/hojas/vid-cercana.webp" alt="" width="560" height="560" loading="lazy" decoding="async"><img class="leaf-soft" src="assets/hojas/vid-cercana.webp" alt="" width="560" height="560" loading="lazy" decoding="async"></span></span>
+        <span class="leaf leaf--back leaf--left leaf--extra" data-leaf="back" style="top:47%;--size:12rem;--rot:-16deg"><span class="leaf-move"><img class="leaf-sharp" src="assets/hojas/vid-cercana.webp" alt="" width="560" height="560" loading="lazy" decoding="async"><img class="leaf-soft" src="assets/hojas/vid-cercana.webp" alt="" width="560" height="560" loading="lazy" decoding="async"></span></span>
+        <span class="leaf leaf--front leaf--right" data-leaf="front" style="top:53%;--size:15rem;--rot:42deg"><span class="leaf-move"><img class="leaf-sharp" src="assets/hojas/vid-media.webp" alt="" width="560" height="560" loading="lazy" decoding="async"><img class="leaf-soft" src="assets/hojas/vid-media.webp" alt="" width="560" height="560" loading="lazy" decoding="async"></span></span>
+        <span class="leaf leaf--back leaf--right" data-leaf="back" style="top:62%;--size:13rem;--rot:18deg"><span class="leaf-move"><img class="leaf-sharp" src="assets/hojas/vid-media.webp" alt="" width="560" height="560" loading="lazy" decoding="async"><img class="leaf-soft" src="assets/hojas/vid-media.webp" alt="" width="560" height="560" loading="lazy" decoding="async"></span></span>
+        <span class="leaf leaf--front leaf--left leaf--extra" data-leaf="front" style="top:69%;--size:15rem;--rot:-34deg"><span class="leaf-move"><img class="leaf-sharp" src="assets/hojas/vid-fondo.webp" alt="" width="560" height="560" loading="lazy" decoding="async"><img class="leaf-soft" src="assets/hojas/vid-fondo.webp" alt="" width="560" height="560" loading="lazy" decoding="async"></span></span>
+        <span class="leaf leaf--back leaf--left" data-leaf="back" style="top:78%;--size:12rem;--rot:-24deg"><span class="leaf-move"><img class="leaf-sharp" src="assets/hojas/vid-fondo.webp" alt="" width="560" height="560" loading="lazy" decoding="async"><img class="leaf-soft" src="assets/hojas/vid-fondo.webp" alt="" width="560" height="560" loading="lazy" decoding="async"></span></span>
       </div>
       <div class="scene-wave" aria-hidden="true"><i data-layer="back" data-x="52"></i></div>
     </section>
@@ -622,19 +635,23 @@
     </section>
 
     <section data-tone="dark" class="mosto scene" id="mosto-verde" aria-labelledby="mosto-title" data-scene="mosto">
-      <div class="page-width mosto-grid">
-        <div class="mosto-heading" data-enter>
-          <p class="eyebrow"><span aria-hidden="true"></span> Próximamente en Cuatro Mineros</p>
-          <h2 id="mosto-title">Mosto <em>Verde.</em></h2>
+      <div class="page-width mosto-wrap">
+        <p class="eyebrow mosto-eyebrow"><span aria-hidden="true"></span> Próximamente en Cuatro Mineros</p>
+        <!-- Composición editorial sin tarjeta: sobre el lienzo continuo, : tipografía gigante detrás, botella de 500 ml (prototipo confidencial) delante. Render de Blender: blender/botella_mosto_verde_500ml.blend -->
+        <div class="mosto-poster" data-lamp>
+          <div class="mosto-glow" aria-hidden="true"></div>
+          <h2 class="mosto-title" id="mosto-title"><span class="mosto-line">Mosto</span> <span class="mosto-line">Verde</span></h2>
+          <figure class="mosto-bottle" role="img" aria-label="Prototipo confidencial de la botella de 500 ml de Mosto Verde, sin etiqueta ni diseño final.">
+            <img class="mosto-dark" src="assets/editorial/mosto-verde-dark.webp" alt="" width="500" height="1275" loading="lazy" decoding="async">
+            <img class="mosto-lit" src="assets/editorial/mosto-verde-lit.webp" alt="" width="500" height="1275" loading="lazy" decoding="async">
+            <span class="mosto-lamp" aria-hidden="true"></span>
+          </figure>
+          <dl class="mosto-spec mosto-spec--tl"><dt>Próximamente</dt><dd>Edición limitada</dd></dl>
+          <dl class="mosto-spec mosto-spec--tr"><dt>Cosecha</dt><dd>Cuatro Mineros</dd></dl>
+          <dl class="mosto-spec mosto-spec--bl"><dt>Formato</dt><dd>500 ml</dd></dl>
+          <dl class="mosto-spec mosto-spec--br"><dt>Destilación</dt><dd>Mosto Verde</dd></dl>
         </div>
-        <div class="mosto-art" aria-hidden="true">
-          <div class="mosto-light" data-layer="back" data-x="14" data-y="40"></div>
-          <div class="mosto-halo" data-layer="back" data-x="-14" data-y="-36" data-scale="1.09"></div>
-          <!-- TEMPORAL: silueta generada de un envase sin etiqueta. Sustituir por el render definitivo de Mosto Verde. -->
-          <img class="mosto-silhouette" src="assets/editorial/mosto-verde-anticipo.webp" alt="" width="560" height="760" loading="lazy" decoding="async" data-layer="object" data-y="-56" data-scale="1.08">
-          <div class="mosto-haze" data-layer="front" data-x="-36" data-y="-39"></div>
-        </div>
-        <div class="mosto-copy" data-enter>
+        <div class="mosto-copy">
           <p>Un nuevo pisco exclusivo de la casa. Se obtiene al destilar mostos de uva cuya fermentación se interrumpe antes de concluir. El proceso suele requerir más uva por litro y exige precisión para elegir el momento de la destilación.</p>
           <p>La casa busca una expresión sofisticada, de textura untuosa y carácter delicado.</p>
         </div>
@@ -659,6 +676,7 @@
               <nav class="social-links" aria-label="Redes sociales">
                 <a href="https://www.instagram.com/cuatromineros.peru/" target="_blank" rel="noopener noreferrer">Instagram</a>
                 <a href="https://www.tiktok.com/@cuatro_mineros?lang=es" target="_blank" rel="noopener noreferrer">TikTok</a>
+                <a href="https://www.facebook.com/profile.php?id=61597134755263" target="_blank" rel="noopener noreferrer">Facebook</a>
               </nav>
             </div>
           </div>

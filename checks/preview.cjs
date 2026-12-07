@@ -17,7 +17,7 @@ const types = {
   '.webp': 'image/webp',
   '.avif': 'image/avif'
 };
-const allowed = /^\/(?:index\.html|styles\.css|js\/(?:access|i18n|viewer|product-3d|contact|analytics|ores)\.js|js\/vendor\/(?:gsap\.min\.js|ScrollTrigger\.min\.js|lenis\.min\.js|lenis\.css|three\.min\.js|gltf-loader\.min\.js)|assets\/(?:(?:editorial|hojas|images|minerales)\/[\w \u00C0-\u017F.-]+\.(?:svg|png|jpe?g|webp|avif)|fonts\/(?:fonts\.css|[\w-]+\.woff2)|modelos\/(?:[\w-]+\/)*[\w-]+\.(?:glb|gltf|bin|png|jpe?g|webp)))$/i;
+const allowed = /^\/(?:index\.html|styles\.css|js\/(?:access|i18n|viewer|product-3d|contact|analytics|ores|props-3d|mosto)\.js|js\/vendor\/(?:gsap\.min\.js|ScrollTrigger\.min\.js|lenis\.min\.js|lenis\.css|three\.min\.js|gltf-loader\.min\.js)|assets\/(?:(?:editorial|hojas|images|minerales)\/[\w \u00C0-\u017F.-]+\.(?:svg|png|jpe?g|webp|avif)|fonts\/(?:fonts\.css|[\w-]+\.woff2)|modelos\/(?:[\w-]+\/)*[\w-]+\.(?:glb|gltf|bin|png|jpe?g|webp)))$/i;
 const csp = "default-src 'none'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com https://www.googletagmanager.com; font-src 'self'; connect-src 'self' data: blob: https://script.google.com https://script.googleusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
 const securityHeaders = {
   'Cache-Control': 'no-store',

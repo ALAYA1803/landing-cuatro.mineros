@@ -22,9 +22,12 @@ vertical alternativo para pantallas pequeñas. Sustituir por paisaje propio.
 quebranta-racimo.webp
 Ilustración referencial generada de un racimo oscuro. Recorte con canal alfa.
 
-mosto-verde-anticipo.webp
-Silueta referencial generada de un envase sin etiqueta. WebP con canal alfa.
-Sustituir por el render definitivo de Mosto Verde.
+mosto-verde-dark.webp / mosto-verde-lit.webp
+Render en Blender (Cycles) de un prototipo de botella cuadrada de 500 ml, corcho negro mate y
+etiqueta negra sin texto (el diseño final de Mosto Verde aún no está definido). Escena:
+blender/botella_mosto_verde_500ml.blend; PNG originales en blender/render_mosto/. Versión en
+penumbra y versión con luz frontal suave; WebP con canal alfa y silueta interior oscura.
+Sustituir por el render definitivo cuando el envase esté definido.
 
 acceso-vortice.png
 Versión transparente del vórtice aportada por el usuario. El PNG conserva el
@@ -71,6 +74,13 @@ individuales de 480 × 540, optimizados en WebP con canal alfa.
 etiqueta-envase.webp / arte-estuche.webp
 Artes planos de Cuatro Mineros, derivados de Etiqueta parte delantera.jpg
 y DISEÑO CILINDRO.jpg en reference/. Se muestran en dos planos hasta conectar el GLB.
+
+envases-render.webp
+Render fijo de los modelos 3D propios (botella y estuche) para cuando no hay visor.
+
+assets/modelos/Escenografia_CuatroMineros.glb
+Casco con linterna, lámpara de seguridad, pico, roca, parra y racimos de Quebranta
+modelados en Blender con blender/escenografia.py. Originales, sin marcas.
 
 assets/minerales/*.png
 Menas generadas por código con textura derivada de mineral-reference.jpg.

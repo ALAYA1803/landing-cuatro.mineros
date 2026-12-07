@@ -50,7 +50,7 @@
     [0, .13, .56, 1.00, -.64, .16, .35, .82],
     [.20, .18, .42, 1.18, -.19, .18, .42, 1.08],
     [-.20, .18, .42, 1.84, .19, .18, .42, 1.82],
-    [-.19, .115, .48, 2.00, .20, .115, .48, 2.00]
+    [-.19, .157, .48, 2.00, .20, .157, .48, 2.00]
   ]);
   const clamp = value => Math.min(1, Math.max(0, value));
   const ease = value => value * value * (3 - 2 * value);
@@ -87,6 +87,7 @@
   function restoreArtwork() {
     failed = true;
     window.MinerosOres?.reset();
+    host.dataset.viewer = 'error';
     if (inspector?.open) inspector.close();
     journey?.setAttribute('data-static', '');
     window.MinerosScroll?.refresh();
@@ -188,6 +189,8 @@
       const rim = new THREE.DirectionalLight(0xf2f5ff, .9);
       rim.position.set(-4, 2, -4);
       scene.add(key, rim);
+      // Mina y vid comparten escena, cámara, reflejos y luces con los envases.
+      let props;
 
       renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
@@ -247,13 +250,41 @@
         piece.pivot.rotation.y = angle + turn;
       }
 
+      // Zonas que la escenografía no puede invadir, medidas en píxeles del lienzo.
+      const header = Array.from(document.querySelectorAll('.site-header .brand-mark, .site-header .menu-open'));
+      const cards = journey ? Array.from(journey.querySelectorAll('.pisco-card')) : [];
+      function clearances() {
+        const area = stage.getBoundingClientRect();
+        const tops = header.concat(inspectButton || [], compact.matches ? controls : [])
+          .map(node => node.getBoundingClientRect()).filter(r => r.height && r.top < 160 && r.top > -20).map(r => r.bottom);
+        // La cabecera es fija: el límite se expresa respecto del lienzo, aun cuando este se desplaza.
+        const headerBottom = Math.max(...header.map(node => node.getBoundingClientRect().bottom), ...tops, 0);
+        const first = cards[0];
+        const side = first ? first.getBoundingClientRect() : null;
+        const card = side && !compact.matches ? Math.min(side.left, window.innerWidth - side.right) - area.left + side.width : 0;
+        // En teléfono manda la tarjeta más alta: la franja nunca queda debajo de una de ellas.
+        const tallest = Math.max(0, ...cards.map(node => node.offsetHeight));
+        const floor = Math.min(stage.clientHeight * .68, Math.max(stage.clientHeight * .5, stage.clientHeight - tallest - 30));
+        const closing = cards.length ? stage.clientHeight - cards[cards.length - 1].offsetHeight - 76 : stage.clientHeight;
+        // out: cuánto ha salido ya el escenario por arriba (0 a 1), para despedir las piezas al cambiar de sección.
+        const out = Math.min(1, Math.max(0, -area.top / stage.clientHeight));
+        return { safe: headerBottom - area.top, header: headerBottom, card, floor, closing, out };
+      }
+
       function compose() {
         if (!travelling()) {
           // Composición fija: ambas piezas de frente, también con movimiento reducido.
-          const size = Math.min(.82, view.width / view.height * 1.5);
-          place(bottle, -.17, 0, size, 0, 0);
-          if (tube) place(tube, .18, 0, size, 0, 0);
+          const size = Math.min(.62, view.width / view.height * 1.25);
+          place(bottle, -.11, .11, size, 0, 0);
+          if (tube) place(tube, .22, .11, size, 0, 0);
           window.MinerosOres?.reset();
+          const width = stage.clientWidth;
+          const height = stage.clientHeight;
+          const still = (piece, x) => {
+            const tall = size * height * piece.height / reference;
+            return { x: (.5 + x) * width, y: .39 * height, w: tall * piece.width / piece.height, h: tall };
+          };
+          props?.rest({ width, height, pieces: tube ? [still(bottle, -.11), still(tube, .22)] : [still(bottle, -.11)] }, { width, height, view });
           return;
         }
         const entry = current < 0 ? ease(1 + current) : 1;
@@ -261,9 +292,56 @@
         // Un vaivén leve, ligado al recorrido, mantiene vivas las piezas entre tarjetas.
         const sway = Math.sin(Math.max(0, current) * Math.PI * 2) * .012;
         // En pantallas poco apaisadas las piezas se reducen para no invadir la lectura.
-        const fit = compact.matches ? 1 : Math.min(1, view.width / view.height / 1.45);
-        place(bottle, state.bx + (1 - entry) * .5, state.by + sway, state.bs * fit, (state.br - (1 - entry) * .35) * Math.PI * 2, .15);
-        if (tube) place(tube, state.tx + (1 - entry) * .85, state.ty - sway, state.ts * fit, state.tr * Math.PI * 2, -.35);
+        // La mina y la vid solo acompañan la primera y la última tarjeta; en el resto, envases y menas.
+        const near = Math.max(0, current);
+        const span = 1;
+        const quint = t => { const k = Math.min(1, Math.max(0, t)); return k * k * k * (k * (k * 6 - 15) + 10); };
+        const showcase = Math.max(1 - quint(near / span), quint((near - (steps - 1 - span)) / span));
+        const room = clearances();
+        let fit;
+        let dx = 0;
+        let dy = 0;
+        if (compact.matches) {
+          // Las piezas suben y se reducen para dejar una franja libre a la mina y la uva.
+          const base = Math.min(.55, (room.floor - Math.min(130, stage.clientHeight * .15)) / stage.clientHeight);
+          fit = Math.min(.74, Math.max(.5, (base - .14) / .47));
+          dy = .5 - (.14 + .47 * fit / 2) - .15;
+          // La pieza más alta nunca sube hasta los controles de la cabecera.
+          const tallest = (y, scale, piece) => .5 - y - dy - scale * fit * piece.height / reference / 2;
+          const top = Math.min(tallest(state.by, state.bs, bottle), tube ? tallest(state.ty, state.ts, tube) : 1);
+          dy -= Math.max(0, (room.header + 8) / stage.clientHeight + .012 - top);
+          // Sin la franja del bodegón, los envases recuperan su tamaño y lugar.
+          fit = .86 + (fit - .86) * showcase;
+          dy = .035 + (dy - .035) * showcase;
+        } else {
+          fit = .94 * Math.min(1, view.width / view.height / 1.45);
+          // Un leve corrimiento al centro deja aire en el borde para la parra.
+          dx = -.035 * Math.max(-1, Math.min(1, (state.bx + state.tx) / .24));
+        }
+        if (!compact.matches) {
+          // En escritorios medianos las piezas ceden sitio para que la mina quepa junto a la tarjeta.
+          const w = stage.clientWidth;
+          const lean = (state.bx + state.tx) / 2;
+          const side = Math.sign(lean) || 1;
+          const settle = Math.min(1, Math.max(0, current - (steps - 2)));
+          const weight = Math.min(1, Math.abs(lean) / .13) * (1 - settle) * showcase;
+          for (let pass = 0; pass < 2 && weight > 0; pass++) {
+            const spans = [[bottle, state.bx, state.bs], [tube, state.tx, state.ts]].filter(item => item[0]).map(([piece, x, scale]) => {
+              const half = scale * fit * stage.clientHeight * piece.width / reference / 2;
+              const center = (.5 + x + dx) * w;
+              return [center - half, center + half];
+            });
+            const left = Math.min(...spans.map(span => span[0]));
+            const right = Math.max(...spans.map(span => span[1]));
+            const lack = (room.card + 14 + Math.min(190, w * .17) - (side > 0 ? left : w - right) + 52) * weight;
+            if (lack <= 1) break;
+            const move = Math.min(lack, Math.max(0, (side > 0 ? w - right : left) - 118));
+            dx += side * move / w;
+            if (lack - move > 1) fit *= Math.max(.91, 1 - (lack - move) / (right - left));
+          }
+        }
+        place(bottle, state.bx + dx + (1 - entry) * .5, state.by + dy + sway, state.bs * fit, (state.br - (1 - entry) * .35) * Math.PI * 2, .15);
+        if (tube) place(tube, state.tx + dx + (1 - entry) * .85, state.ty + dy - sway, state.ts * fit, state.tr * Math.PI * 2, -.35);
 
         // Siluetas en píxeles para que las menas rodeen las piezas sin taparlas.
         const width = stage.clientWidth;
@@ -272,10 +350,21 @@
           const tall = scale * fit * height * piece.height / reference;
           return { x: (.5 + x) * width, y: (.5 - y) * height, w: tall * piece.width / piece.height, h: tall };
         };
-        const outlines = [outline(bottle, state.bx + (1 - entry) * .5, state.by + sway, state.bs)];
-        if (tube) outlines.push(outline(tube, state.tx + (1 - entry) * .85, state.ty - sway, state.ts));
-        window.MinerosOres?.update({ width, height, position: Math.max(0, current), entry, last: steps - 1, pieces: outlines });
+        const outlines = [outline(bottle, state.bx + dx + (1 - entry) * .5, state.by + dy + sway, state.bs)];
+        if (tube) outlines.push(outline(tube, state.tx + dx + (1 - entry) * .85, state.ty + dy - sway, state.ts));
+        const frameState = { width, height, position: Math.max(0, current), entry, last: steps - 1, pieces: outlines, showcase, ...room };
+        frameState.props = props?.update(frameState, { width, height, view });
+        window.MinerosOres?.update(frameState);
       }
+
+      // La escenografía llega después: si falla, la botella y el estuche siguen igual.
+      loader.loadAsync('assets/modelos/Escenografia_CuatroMineros.glb').then(gltf => {
+        if (failed) return;
+        gltf.scene.traverse(node => { if (node.material?.map) node.material.map.anisotropy = anisotropy; });
+        props = window.MinerosProps?.(THREE, scene, gltf.scene);
+        host.dataset.props = 'ready';
+        request();
+      }).catch(() => console.warn('Cuatro Mineros: la escenografía 3D no está disponible.'));
 
       function draw() {
         if (!visible || document.hidden || failed || inspector?.open) return;
@@ -381,6 +470,7 @@
         function renderBench() {
           const { clientWidth: width, clientHeight: height } = bench;
           if (!width || !height || failed) return;
+          props?.hide();
           const size = Math.min(.68, width / height * (chosen === 'both' ? 1.35 : 2.2));
           [[bottle, 'bottle', -.17], [tube, 'tube', .18]].forEach(([piece, name, offset]) => {
             if (!piece) return;

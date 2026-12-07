@@ -166,12 +166,11 @@ assert.ok(!scriptPaths.some(path => /three|gltf|product-3d/.test(path)), 'No act
 assert.ok(nodes.some(node => /scene-wave/.test(node.attrs.class || '')), 'Faltan enlaces organicos entre escenas');
 for(const phrase of ['100% UVA QUEBRANTA','HECHO EN PERÚ','IDEAL PARA COCTELERÍA','40% Vol. Alc.','750 ml']) assert.ok(visibleText.includes(phrase), `Falta identidad confirmada: ${phrase}`);
 // Navegacion social exacta y planos decorativos fuera de la lectura.
-for (const url of ['https://www.instagram.com/cuatromineros.peru/','https://www.tiktok.com/@cuatro_mineros?lang=es']) {
+for (const url of ['https://www.instagram.com/cuatromineros.peru/','https://www.tiktok.com/@cuatro_mineros?lang=es','https://www.facebook.com/profile.php?id=61597134755263']) {
   const link=nodes.find(node => node.tag === 'a' && node.attrs.href === url);
   assert.ok(link, `Falta la red oficial: ${url}`);
   assert.match(link.attrs.rel || '', /noopener/, 'El enlace externo debe proteger su opener');
 }
-assert.ok(!nodes.some(node => node.tag === 'a' && /facebook/i.test(node.attrs.href || '')), 'Facebook permanece comentado hasta disponer de URL');
 assert.ok(!/mineral-foreground\.svg|vine-foreground\.svg/.test(html), 'Retirar los antiguos primeros planos poligonales');
 const leaves = [...resources].filter(filename => filename.startsWith('assets/hojas/')).sort();
 assert.deepEqual(leaves, ['assets/hojas/vid-cercana.webp', 'assets/hojas/vid-fondo.webp', 'assets/hojas/vid-media.webp']);
@@ -180,7 +179,7 @@ assert.ok(nodes.filter(node => /edge-plane/.test(node.attrs.class || '')).every(
 const fonts = [...resources].filter(filename => /\.woff2$/i.test(filename));
 assert.ok(fonts.length >= 2, 'Deben estar conectadas las tipografías locales');
 for (const filename of fonts) assert.equal(fs.readFileSync(path.join(root, filename)).subarray(0, 4).toString('ascii'), 'wOF2', `WOFF2 inválido: ${filename}`);
-for (const filename of ['etiqueta-envase.webp', 'arte-estuche.webp', 'alambique-transparente.webp']) {
+for (const filename of ['envases-render.webp', 'alambique-transparente.webp']) {
   assert.ok(resources.has('assets/editorial/' + filename), 'Falta el arte propio del envase: ' + filename);
 }
 const cocktails = descendants(byId.get('cocteleria')).filter(node => node.tag === 'article');

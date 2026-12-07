@@ -35,8 +35,8 @@
     if (event.target.closest('.inspect-open')) track('inspeccion_3d');
     else if (event.target.closest('a[href^="mailto:"]')) track('clic_correo');
     else {
-      const social = event.target.closest('a[href*="instagram.com"], a[href*="tiktok.com"]');
-      if (social) track('clic_red_social', { red: social.hostname.includes('tiktok') ? 'tiktok' : 'instagram' });
+      const social = event.target.closest('a[href*="instagram.com"], a[href*="tiktok.com"], a[href*="facebook.com"]');
+      if (social) track('clic_red_social', { red: ['tiktok', 'facebook', 'instagram'].find(name => social.hostname.includes(name)) });
     }
   });
 

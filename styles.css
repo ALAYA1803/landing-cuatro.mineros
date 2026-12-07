@@ -9,7 +9,7 @@
   --bedrock: #181914;
   --craft: #ebe5d6;
   --ember: #201713;
-  --mosto: #303627;
+  --mosto: #0d110e;
   --gutter: clamp(1.45rem, 7.5vw, 8.5rem);
   --nav-space: 6rem;
   --serif: 'Crimson Pro', 'Palatino Linotype', Palatino, Georgia, serif;
@@ -432,11 +432,8 @@ html:lang(en) .menu-language::before { transform: translateX(100%); }
 .product-figure { width: 100%; max-width: 34rem; margin-inline: auto; }
 .product-view-stage { position: relative; isolation: isolate; display: grid; place-items: center; aspect-ratio: 5 / 6; }
 .product-view-stage::before { content: ''; position: absolute; z-index: -1; inset: 0; background: radial-gradient(ellipse at 50% 46%, #f4ead2e6, #e6d9bb80 36%, transparent 70%); pointer-events: none; }
-.product-artwork { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; gap: 7%; width: 91%; max-width: 34rem; }
-.product-artwork img { filter: drop-shadow(.2rem .65rem .9rem #49381d3b); }
 .product-canvas { position: absolute; inset: 0; opacity: 0; transition: opacity .4s ease-out; pointer-events: none; }
 .product-canvas canvas { display: block; width: 100%; height: 100%; }
-.product-figure[data-model-ready] .product-artwork { opacity: 0; }
 .product-figure[data-model-ready] .product-canvas { opacity: 1; pointer-events: auto; touch-action: pan-y; cursor: grab; }
 .product-figure[data-model-ready] .product-canvas:active { cursor: grabbing; }
 .product-controls { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .2rem .9rem; width: fit-content; max-width: calc(100% - 2rem); margin: .85rem auto 0; padding: .35rem 1.1rem; border-radius: 2rem; background: #f9f3e49e; border: 1px solid #fffbedcc; box-shadow: inset 0 1px #fff, 0 10px 26px -16px #40331b99; font-size: .8rem; letter-spacing: .04em; color: #3c4034; }
@@ -448,6 +445,9 @@ html:lang(en) .menu-language::before { transform: translateX(100%); }
 .product-controls input:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 1rem; }
 .pisco-steps { position: relative; z-index: 3; list-style: none; margin: 0; padding: 0; display: grid; gap: 1.2rem; }
 .pisco-card { max-width: 34rem; margin-inline: auto; padding: clamp(1.35rem, 2.4vw, 2.2rem); border-radius: 1.2rem; background: #f8f2e4e0; border: 1px solid #fffbed; box-shadow: inset 0 1px #fff, 0 22px 48px -26px #40331b80; }
+.pisco-card { container-type: inline-size; }
+/* El titular se mide contra la tarjeta, no contra la ventana: a 1920 px o más ya no desborda. */
+.pisco-card h2 { font-size: clamp(2.4rem, 21cqw, 4.6rem); overflow-wrap: break-word; text-wrap: balance; }
 .pisco-card > p:not(.eyebrow) { margin-top: .9rem; color: #484c40; }
 .product-specs { margin-top: 1.2rem; }
 .product-specs div, .pisco-notes div { display: grid; grid-template-columns: minmax(5.8rem, .7fr) minmax(0, 1.3fr); gap: .5rem; padding-block: .48rem; font-size: .9rem; line-height: 1.35; border-top: 1px solid #292a222b; }
@@ -509,19 +509,33 @@ html[data-motion='enabled'] .pisco-journey:not([data-static]) .pisco-step--end .
 .cocktail-leaf { width: min(var(--gutter), 6.5rem); }
 .cocktail-leaf img { top: 49%; left: -.22rem; opacity: .45; }
 
-.mosto { --next: var(--forest); background: var(--mosto); color: var(--paper); padding-block: clamp(6rem, 10vw, 11rem) clamp(7.5rem, 12vw, 13rem); }
-.mosto-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); grid-template-areas: "headline art" "copy art"; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
-.mosto-heading { grid-area: headline; align-self: end; }
-.mosto-heading .eyebrow { color: #e4d098; }
-.mosto-heading h2 { margin-top: .9rem; font-size: clamp(4.5rem, 10.2vw, 11rem); }
-.mosto-heading em { color: #e8ce91; }
-.mosto-copy { grid-area: copy; align-self: start; max-width: 33rem; color: #efe6cd; }
+.mosto { overflow-x: clip; --next: var(--forest); background: var(--mosto); color: #f2efe9; padding-block: clamp(5.5rem, 9vw, 9rem) clamp(7rem, 11vw, 12rem); }
+.mosto-wrap { display: grid; justify-items: center; gap: clamp(1.5rem, 2.6vw, 2.4rem); }
+.mosto .eyebrow { color: #d9c58a; }
+/* Póster: marco, resplandor, tipografía gigante, botella y esquinas. --e/--f/--d/--c los escribe js/mosto.js con el scroll;
+   por defecto (sin JS o con movimiento reducido) todo queda en su estado final. */
+.mosto-poster { --e: 1; --f: 1; --d: 0; --w: 1; --c: 1; --lx: 50%; --ly: 46%; position: relative; isolation: isolate; container-type: inline-size; width: min(100%, 60rem); aspect-ratio: 5 / 6; touch-action: pan-y; }
+/* Tercera capa: bruma delante de la botella que se desplaza con el scroll (texto atrás, botella en medio, luz delante). */
+.mosto-poster::after { content: ''; position: absolute; inset: 52% -18% -6%; z-index: 3; pointer-events: none; opacity: calc(.2 + .8 * var(--f)); translate: calc(var(--d) * -4cqw) calc(var(--d) * 5cqw); background: radial-gradient(ellipse 52% 46% at 50% 56%, rgba(150, 170, 120, .1), transparent 70%); }
+.mosto-glow { position: absolute; inset: -14% -22%; z-index: 0; opacity: calc(.15 + .85 * var(--f)); translate: 0 calc(var(--d) * 3%); background: radial-gradient(ellipse 34% 28% at 50% 54%, rgba(150, 170, 120, .2), transparent 70%), radial-gradient(ellipse 52% 32% at 50% 18%, rgba(224, 204, 146, .12), transparent 66%); }
+.mosto-title { position: absolute; inset: 0; z-index: 1; display: grid; align-content: center; justify-items: center; margin: 0; font-family: var(--serif); font-weight: 900; font-size: 30cqw; line-height: .8; letter-spacing: -.03em; text-transform: uppercase; color: #f2efe9; pointer-events: none; }
+.mosto-line { display: block; white-space: nowrap; transform: scaleX(.86); opacity: calc(.08 + .92 * var(--w)); }
+.mosto-line:first-child { translate: calc((1 - var(--w)) * -86cqw) 0; }
+.mosto-line:last-child { translate: calc((1 - var(--w)) * 86cqw) 0; }
+.mosto-bottle { position: absolute; z-index: 2; left: 50%; top: 19cqw; width: 30cqw; aspect-ratio: 500 / 1275; margin: 0; translate: -50% calc((1 - var(--e)) * 9cqw + var(--d) * -5cqw); opacity: calc(.2 + .8 * var(--e)); filter: drop-shadow(0 2.4cqw 3cqw #000); -webkit-mask-image: linear-gradient(#000 95%, transparent 100%); mask-image: linear-gradient(#000 95%, transparent 100%); }
+.mosto-bottle img { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Solo el haz de luz descubre las aristas de la versión iluminada: el prototipo sigue en penumbra. */
+.mosto-lit { --lr: 12%; -webkit-mask-image: radial-gradient(ellipse 130% 30% at var(--lx) var(--ly), #000 0 var(--lr), transparent calc(var(--lr) + 34%)); mask-image: radial-gradient(ellipse 130% 30% at var(--lx) var(--ly), #000 0 var(--lr), transparent calc(var(--lr) + 34%)); }
+.mosto-lamp { position: absolute; inset: -8% -60%; background: radial-gradient(ellipse 34% 11% at var(--lx) var(--ly), rgba(255, 220, 140, .22), rgba(255, 220, 140, .05) 50%, transparent 72%); mix-blend-mode: screen; pointer-events: none; }
+.mosto-spec { position: absolute; z-index: 3; margin: 0; max-width: 40%; opacity: var(--f); font-size: clamp(.6rem, 1.55cqw, .82rem); line-height: 1.3; }
+.mosto-spec dt { text-transform: uppercase; letter-spacing: .22em; color: rgba(242, 239, 233, .55); }
+.mosto-spec dd { margin: .4em 0 0; font-size: 1.28em; font-weight: 600; letter-spacing: .02em; color: #f2efe9; }
+.mosto-spec--tl { top: 2cqw; left: 1cqw; }
+.mosto-spec--tr { top: 2cqw; right: 1cqw; text-align: right; }
+.mosto-spec--bl { bottom: 2cqw; left: 1cqw; }
+.mosto-spec--br { bottom: 2cqw; right: 1cqw; text-align: right; }
+.mosto-copy { width: min(100%, 40rem); padding-inline: .6rem; text-align: center; color: #d8d2c3; opacity: calc(.1 + .9 * var(--c, 1)); translate: 0 calc((1 - var(--c, 1)) * 1.4rem); }
 .mosto-copy p + p { margin-top: 1rem; }
-.mosto-art { position: relative; isolation: isolate; grid-area: art; aspect-ratio: 4 / 5; display: grid; place-items: center; pointer-events: none; }
-.mosto-light { position: absolute; inset: -9%; background: radial-gradient(ellipse at 52% 48%, #c2a76482, #85864b48 34%, transparent 67%); }
-.mosto-halo { position: absolute; width: 77%; height: 73%; border: 1px solid #e4d09848; border-radius: 52% 52% 46% 46%; }
-.mosto-silhouette { position: relative; width: 83%; filter: blur(.7px) drop-shadow(.5rem 1.05rem .95rem #14180e7a); }
-.mosto-haze { position: absolute; inset: 38% -8% -3%; background: radial-gradient(ellipse at 54% 75%, #a19e5f41, transparent 63%); }
 
 
 @media (min-width: 960px) and (min-height: 660px) {
@@ -593,17 +607,17 @@ html[data-motion='enabled'] .pisco-journey:not([data-static]) .pisco-step--end .
 
 /* Menas minerales (PNG con alfa). Capas: fondo 1, botella y estuche 2, frente 3. */
 .product-view-stage { isolation: isolate; }
-.product-artwork, .product-canvas { z-index: 2; }
+.product-placeholder, .product-canvas { z-index: 2; }
 .ores { display: contents; }
 .ore { position: absolute; z-index: 1; width: clamp(2.8rem, 9%, 6.5rem); height: auto; pointer-events: none; user-select: none; filter: drop-shadow(0 10px 12px rgb(20 14 8 / .28)); }
 /* Las menas pertenecen solo a la landing: en Inspeccionar 3D no se muestran. */
 html:has(#inspector[open]) .ore { visibility: hidden; }
 /* Composición fija: sin WebGL, con movimiento reducido o antes de cargar el 3D. */
-.ore--1 { left: 2%; bottom: 7%; }
+.ore--1 { left: 0; bottom: 33%; }
 .ore--2 { right: 2%; bottom: 5%; }
-.ore--3 { right: 5%; top: 17%; width: clamp(2.2rem, 6%, 4.4rem); }
-.ore--4 { left: 5%; top: 24%; width: clamp(2.6rem, 7%, 5rem); }
-.ore--5 { left: 15%; bottom: 3%; width: clamp(1.8rem, 5%, 3.4rem); }
+.ore--3 { right: 3%; top: 46%; width: clamp(2.2rem, 6%, 4.4rem); }
+.ore--4 { left: 3%; top: 26%; width: clamp(2.6rem, 7%, 5rem); }
+.ore--5 { left: 9%; top: 8%; width: clamp(1.8rem, 5%, 3.4rem); }
 .ores[data-orbit] .ore { left: 0; top: 0; right: auto; bottom: auto; width: var(--ore); will-change: transform, opacity; filter: drop-shadow(0 10px 12px rgb(20 14 8 / .28)); }
 @media (max-width: 760px) {
   .ore--4, .ore--5 { display: none; }
@@ -612,6 +626,34 @@ html:has(#inspector[open]) .ore { visibility: hidden; }
   .ore--2 { right: 1%; bottom: auto; top: 50%; }
   .ore--3 { right: 2%; top: 20%; }
 }
+
+/* Espera del visor 3D: skeleton con la silueta de ambas piezas, en su mismo lugar. */
+.product-placeholder { position: absolute; inset: 0; pointer-events: none; transition: opacity .4s ease-out, visibility 0s linear 0s; }
+.product-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.product-skeleton, .product-loading { display: none; }
+.sk { position: absolute; translate: -50% -50%; overflow: hidden; background: linear-gradient(90deg, #bcad8a66, #d3c6a699 45%, #bcad8a66); }
+.sk--bottle { left: 33%; top: 50%; height: 77%; aspect-ratio: .26; clip-path: polygon(34% 0, 66% 0, 66% 21%, 76% 27%, 97% 33%, 100% 38%, 100% 98%, 92% 100%, 8% 100%, 0 98%, 0 38%, 3% 33%, 24% 27%, 34% 21%); }
+.sk--tube { left: 68%; top: 50%; height: 82%; aspect-ratio: .285; border-radius: 6% / 2%; }
+.sk::before { content: ''; position: absolute; left: 0; right: 0; top: 52%; height: 32%; background: #f8f1de80; }
+.sk--bottle::before { top: 51%; height: 36%; }
+.sk--tube::before { top: 4%; height: 92%; background: #f8f1de59; }
+.sk::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 25%, #fffaebcc 50%, transparent 75%); transform: translateX(-110%); animation: sk-sweep 1.7s ease-in-out infinite; }
+.sk--tube::after { animation-delay: .16s; }
+@keyframes sk-sweep { 60%, 100% { transform: translateX(110%); } }
+.product-figure[data-viewer='loading'] .product-skeleton { display: block; position: absolute; inset: 0; }
+.product-figure[data-viewer='loading'] .product-poster { visibility: hidden; }
+.product-figure[data-viewer='loading'] .product-loading { display: block; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.product-figure[data-model-ready] .product-placeholder { opacity: 0; visibility: hidden; transition: opacity .4s ease-out, visibility 0s linear .4s; }
+.product-figure[data-model-ready] .sk::after { animation: none; }
+html[data-motion='enabled'] .pisco-journey:not([data-static]) .sk--bottle { left: 64%; top: 53.5%; height: 70%; }
+html[data-motion='enabled'] .pisco-journey:not([data-static]) .sk--tube { left: 82.5%; top: 55.5%; height: 62%; }
+@media (max-width: 760px) {
+  html[data-motion='enabled'] .pisco-journey:not([data-static]) .sk--bottle { left: 40%; top: 32%; height: 33%; }
+  html[data-motion='enabled'] .pisco-journey:not([data-static]) .sk--tube { left: 73%; top: 33%; height: 28%; }
+}
+
+/* Mientras carga el visor solo se ve el skeleton; sin recorrido, la penumbra no recorta la caja. */
+.product-figure[data-viewer='loading']:not([data-model-ready]) .ore { visibility: hidden; }
 
 /* Inspección 3D: estudio claro a pantalla completa con controles de vidrio. */
 .inspect-open { display: block; min-height: 40px; margin: .6rem auto 0; padding: .35rem 1rem; border: 0; border-radius: 2rem; background: #2c3124; color: #fbf6e9; font: 600 .8rem var(--sans); letter-spacing: .05em; box-shadow: inset 0 1px 1px #fff6dc66; cursor: pointer; pointer-events: auto; }
@@ -686,7 +728,7 @@ html:has(.inspector[open]) { overflow: hidden; }
   .recipe p { margin-top: .2rem; font-size: .72rem; line-height: 1.3; }
   .pisco-card:has(.pisco-notes) > p:not(.eyebrow) { display: none; }
   .pisco-card > p + p:not(.pisco-footnote) { display: none; }
-  .product h2 { font-size: 2.7rem; }
+  .product h2, .pisco-card h2 { font-size: min(2.7rem, 14.5cqw); }
   .product h3 { font-size: 1.65rem; margin-top: .45rem; }
   .pisco-card { font-size: .95rem; line-height: 1.45; }
   .pisco-card > p:not(.eyebrow) { margin-top: .5rem; }
@@ -701,9 +743,10 @@ html:has(.inspector[open]) { overflow: hidden; }
   .cocktail-visual img { width: min(83%, 20rem); }
   .cocktail-copy h3 { font-size: clamp(2.4rem, 8vw, 4rem); }
   .cocktail-copy p { margin-top: .55rem; }
-  .mosto-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "headline" "art" "copy"; gap: 2.15rem; }
-  .mosto-heading h2 { font-size: clamp(3.5rem, 15vw, 6rem); }
-  .mosto-art { width: min(78%, 21rem); justify-self: center; }
+  .mosto-poster { aspect-ratio: 7 / 10; }
+  .mosto-bottle { top: 24cqw; width: 32cqw; }
+  .mosto-spec--tl, .mosto-spec--bl { left: 0; }
+  .mosto-spec--tr, .mosto-spec--br { right: 0; }
   .history, .cultivation, .craft { padding-block: clamp(4.85rem, 12vw, 7rem) clamp(6rem, 15vw, 9rem); }
 }
 @media (max-width: 350px) {
@@ -715,6 +758,8 @@ html:has(.inspector[open]) { overflow: hidden; }
   .hero-copy { padding-bottom: 6.25rem; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .sk::after { animation: none; display: none; }
+  .product-placeholder { transition: none; }
   :is(.brand-mark, .menu-button)::before { transition: none; }
   .inspector[open] { animation: none; }
   .form-send, .contact-form input, .contact-form textarea { transition: none; }

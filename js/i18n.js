@@ -3,6 +3,8 @@
 (function () {
   'use strict';
   const en = {
+    "Cargando la vista 3D": "Loading the 3D view",
+    "Botella de pisco Cuatro Mineros junto a su estuche cilíndrico.": "Cuatro Mineros pisco bottle beside its cylindrical tube.",
     "Cuatro Mineros | Pisco Quebranta artesanal de Ica, Perú": "Cuatro Mineros | Craft Quebranta pisco from Ica, Peru",
     "Cuatro Mineros: pisco peruano 100% uva Quebranta, elaborado en Ica. Conoce la historia minera, el valle, el oficio y cuatro cócteles clásicos con pisco.": "Cuatro Mineros: Peruvian pisco made from 100% Quebranta grapes in Ica. Discover the mining story, the valley, the craft and four classic pisco cocktails.",
     "Pisco peruano 100% uva Quebranta de Ica. Una historia de territorio, memoria minera y oficio.": "Peruvian pisco from 100% Quebranta grapes grown in Ica. A story of land, mining memory and craft.",
@@ -175,6 +177,11 @@
     "Un clásico de copa corta y tono ámbar, definido por el encuentro del pisco con el carácter herbal del vermut.": "A short amber classic, defined by pisco meeting the herbal character of vermouth.",
     "La algarrobina le da su color tostado. La textura cremosa y las notas dulces lo distinguen entre los clásicos peruanos.": "Algarrobina gives it its toasted color. A creamy texture and sweet notes set it apart among Peruvian classics.",
     "Próximamente en Cuatro Mineros": "Coming soon from Cuatro Mineros",
+    "Próximamente": "Coming soon",
+    "Edición limitada": "Limited edition",
+    "Cosecha": "Harvest",
+    "Formato": "Format",
+    "Prototipo confidencial de la botella de 500 ml de Mosto Verde, sin etiqueta ni diseño final.": "Confidential prototype of the 500 ml Mosto Verde bottle, with no label or final design yet.",
     "Un nuevo pisco exclusivo de la casa. Se obtiene al destilar mostos de uva cuya fermentación se interrumpe antes de concluir. El proceso suele requerir más uva por litro y exige precisión para elegir el momento de la destilación.": "A new pisco exclusive to the house. It is made by distilling grape musts whose fermentation is stopped before it finishes. The process usually needs more grapes per liter and demands precision in choosing when to distill.",
     "La casa busca una expresión sofisticada, de textura untuosa y carácter delicado.": "The house seeks a sophisticated expression with a rich texture and delicate character.",
     "Contacto": "Contact",
@@ -185,8 +192,6 @@
     "Mapa ilustrado del relieve de Ica. Un marcador coral señala Ica y el encuadre amplio incluye Pisco, Chincha Alta y Palpa.": "Illustrated relief map of Ica. A coral marker points to Ica and the wide frame includes Pisco, Chincha Alta and Palpa.",
     "Ilustración referencial de un racimo de uvas oscuras.": "Reference illustration of a bunch of dark grapes.",
     "Ilustración de un alambique tradicional de cobre.": "Illustration of a traditional copper still.",
-    "Arte de la etiqueta delantera de la botella Cuatro Mineros.": "Artwork of the front label of the Cuatro Mineros bottle.",
-    "Arte extendido del estuche cilíndrico, con grecas y el emblema de Cuatro Mineros.": "Flat artwork of the cylindrical tube, with fretwork and the Cuatro Mineros emblem.",
     "Redes sociales": "Social media",
     "Cuatro Mineros, inicio": "Cuatro Mineros, home",
     "Abrir menú": "Open menu",

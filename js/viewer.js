@@ -73,6 +73,8 @@
   const product = document.querySelector('[data-product-viewer][data-model-src]');
   if (product?.dataset.modelSrc.trim()) {
     const scriptBase = new URL('js/viewer.js', document.baseURI);
+    // skeleton mientras llega el visor; 'slow' y 'error' muestran el render fijo.
+    product.dataset.viewer = 'loading';
     const loadScript = path => new Promise((resolve, reject) => {
       const script = document.createElement('script');
       script.src = new URL(path, scriptBase).href;
@@ -83,10 +85,17 @@
     const loadOnApproach = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       loadOnApproach.disconnect();
+      setTimeout(() => {
+        if (product.dataset.viewer === 'loading' && !product.hasAttribute('data-model-ready')) product.dataset.viewer = 'slow';
+      }, 20000);
       loadScript('vendor/three.min.js')
         .then(() => loadScript('vendor/gltf-loader.min.js'))
+        .then(() => loadScript('props-3d.js'))
         .then(() => loadScript('product-3d.js'))
-        .catch(() => console.warn('Cuatro Mineros: se conservan los artes porque el visor 3D no está disponible.'));
+        .catch(() => {
+          product.dataset.viewer = 'error';
+          console.warn('Cuatro Mineros: se muestra el render fijo porque el visor 3D no está disponible.');
+        });
     }, { rootMargin: '900px 0px' });
     loadOnApproach.observe(product);
   }

@@ -15,8 +15,8 @@
   // Tamaño relativo, y encuadre final: lado (-1 izquierda, 1 derecha), separación y altura.
   const size = [1, 1.06, .78, .9, .62];
   const rest = [[-1, .75, .72], [1, .75, .75], [1, 1.9, .46], [-1, 1.1, .27], [-1, 2.05, .56]];
-  // En teléfono dos piezas se asientan bajo la base: [fracción del ancho del conjunto].
-  const baseCompact = [.14, .86];
+  // En teléfono se asientan junto a los bordes: [lado, altura respecto del conjunto].
+  const restCompact = [[-1, .2], [1, .34], [1, .68]];
 
   function reset() {
     layer.removeAttribute('data-orbit');
@@ -61,22 +61,21 @@
 
       // Final: las piezas se asientan enmarcando el conjunto.
       const radius = Math.max(w, natural) * .44;
-      const under = narrow && index < baseCompact.length;
-      const [side, gap, level] = narrow ? [1, .5, .24] : rest[index];
-      const restX = under ? left + (right - left) * baseCompact[index]
+      const [side, gap, level] = narrow ? [restCompact[index][0], 0, restCompact[index][1]] : rest[index];
+      const restX = narrow ? (side < 0 ? w * .6 : width - w * .6)
         : (side < 0 ? left : right) + side * Math.max(w * gap, radius + 24);
-      const restY = under ? bottom + radius + 20 : top + (bottom - top) * level;
+      const restY = top + (bottom - top) * level;
       x = mix(x, restX, settle);
       y = mix(y, restY, settle);
       scale = mix(scale, 1, settle);
       x = Math.min(width - w * .55, Math.max(w * .55, x));
-      y = Math.min(height - natural * .45, Math.max(natural * .45, y));
+      y = Math.min(height - natural * .45, Math.max(natural * .45, (state.safe || 0) + natural * .62, y));
 
-      const front = settle < .5 ? depth > 0 : under || level > .65;
+      const front = settle < .5 ? depth > 0 : level > .65;
       let opacity = entry * (front ? 1 : .84);
       if (front) {
         // Delante nunca tapa: se desvanece antes de tocar la etiqueta o el estuche.
-        const clear = Math.min(...pieces.map(p => Math.hypot(
+        const clear = Math.min(...pieces.concat(state.props || []).map(p => Math.hypot(
           Math.max(0, Math.abs(x - p.x) - p.w / 2), Math.max(0, Math.abs(y - p.y) - p.h / 2)) - radius * scale));
         opacity *= smooth(clear / (narrow ? 12 : 20));
       }
