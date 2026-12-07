@@ -308,7 +308,7 @@
         y: 0,
         opacity: 1,
         ease: 'power1.out',
-        scrollTrigger: { trigger: block, start: 'clamp(top 115%)', end: 'clamp(top 55%)', scrub: true }
+        scrollTrigger: { trigger: block, start: 'clamp(top 108%)', end: 'clamp(top 80%)', scrub: true }
       });
     });
 
