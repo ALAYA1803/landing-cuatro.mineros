@@ -62,7 +62,7 @@ const body = nodes.find(node => node.tag === 'body');
 const main = nodes.find(node => node.tag === 'main');
 const landing = nodes.find(node => 'data-landing' in node.attrs);
 const gate = nodes.find(node => 'data-access-gate' in node.attrs);
-assert.ok(landing && 'hidden' in landing.attrs && descendants(landing).includes(main));
+assert.ok(landing && !('hidden' in landing.attrs) && descendants(landing).includes(main), 'El contenido va en el HTML estático, sin hidden, para que Google lo indexe');
 assert.ok(gate && !('hidden' in gate.attrs));
 const gateButtons = descendants(gate).filter(node => node.tag === 'button');
 assert.deepEqual(gateButtons.filter(node => 'data-access-answer' in node.attrs).map(node => node.attrs['data-access-answer']), ['yes', 'no']);
@@ -141,7 +141,7 @@ for (const node of nodes) {
   if (node.attrs.style) cssResources(node.attrs.style, 'index.html');
   if (node.tag === 'style') cssResources(node.children.join(''), 'index.html');
   if (node.tag === 'img') assert.ok('alt' in node.attrs, 'Cada imagen necesita alt, vacío si es decorativa');
-  if (['a', 'button'].includes(node.tag)) assert.ok(content(node) || node.attrs['aria-label'] || node.attrs['aria-labelledby'] || descendants(node).some(child => child.tag === 'img' && child.attrs.alt), 'Enlace o control sin nombre accesible');
+  if (['a', 'button'].includes(node.tag)) assert.ok(content({ ...node, attrs: {} }) || node.attrs['aria-label'] || node.attrs['aria-labelledby'] || descendants(node).some(child => child.tag === 'img' && child.attrs.alt), 'Enlace o control sin nombre accesible');
 }
 const css = [...cssSources.values()].join('\n');
 assert.match(css, /prefers-reduced-motion\s*:\s*reduce/, 'Falta alternativa con movimiento reducido');
@@ -189,8 +189,55 @@ for (const article of cocktails) {
   assert.equal(article.attrs['data-scene'], 'cocktail', 'Cada copa tiene su propio tramo de scroll');
   assert.match(descendants(article).find(node => node.tag === 'img')?.attrs.src || '', /^assets\/editorial\/[^/]+\.webp$/);
 }
+// Pre-lanzamiento: indexación, textos legales, consentimiento y SEO de compartir.
+assert.ok(!/<!--[\s\S]*?TEMPORAL[\s\S]*?-->/.test(html), 'Retirar los comentarios TEMPORAL antes de publicar');
+const accessSource = fs.readFileSync(path.join(root, 'js/access.js'), 'utf8');
+assert.match(accessSource, /landing\.inert = true/, 'El contenido debe quedar inerte tras la pantalla de acceso');
+assert.doesNotMatch(accessSource, /landing\.hidden/, 'El acceso no debe depender de hidden');
+assert.match(fs.readFileSync(path.join(root, 'styles.css'), 'utf8'), /\.access-gate \{[^}]*position: fixed;[^}]*z-index: 2147483647;/, 'La pantalla de acceso cubre todo');
+const legalPages = ['aviso-legal', 'politica-de-privacidad', 'politica-de-cookies'];
+const legalPlaceholders = [];
+for (const slug of legalPages) {
+  const file = `legal/${slug}.html`;
+  assert.ok(resources.has(file), `index.html debe enlazar ${file}`);
+  const page = fs.readFileSync(path.join(root, file), 'utf8');
+  const tree = descendants(parseHTML(page));
+  assert.match(tree.find(node => node.tag === 'html')?.attrs.lang || '', /^es/, `${file}: idioma`);
+  assert.equal(tree.filter(node => node.tag === 'h1').length, 1, `${file}: un único h1`);
+  assert.ok(tree.some(node => node.tag === 'link' && node.attrs.rel === 'canonical' && node.attrs.href === `https://cuatromineros.com/legal/${slug}.html`), `${file}: canonical`);
+  assert.ok(tree.some(node => node.tag === 'meta' && node.attrs.name === 'description' && node.attrs.content.length > 60), `${file}: description`);
+  assert.ok(!tree.some(node => node.tag === 'meta' && node.attrs.name === 'robots' && /noindex/.test(node.attrs.content)), `${file}: no debe llevar noindex`);
+  assert.ok(content(tree.find(node => node.tag === 'main')).length > 1200, `${file}: texto legal completo`);
+  assert.match(page, /Tomar bebidas alcohólicas en exceso es dañino\. Prohibida la venta a menores de 18 años\./, `${file}: advertencia de alcohol`);
+  for (const other of legalPages) assert.ok(tree.some(node => node.tag === 'a' && node.attrs.href === `${other}.html`), `${file}: enlace a ${other}`);
+  for (const match of page.matchAll(/\[[A-ZÁÉÍÓÚÑ][^\]<]{3,}\]/g)) legalPlaceholders.push(`${file}: ${match[0]}`);
+}
+assert.match(fs.readFileSync(path.join(root, 'legal/politica-de-privacidad.html'), 'utf8'), /29733[\s\S]*016-2024-JUS[\s\S]*Google LLC[\s\S]*ARCO/, 'Privacidad: Ley 29733, reglamento, Google y ARCO');
+assert.match(fs.readFileSync(path.join(root, 'legal/aviso-legal.html'), 'utf8'), /28681/, 'Aviso legal: Ley 28681');
+const legalLinks = nodes.filter(node => node.tag === 'a' && /^legal\//.test(node.attrs.href || ''));
+for (const slug of legalPages) assert.ok(legalLinks.some(node => node.attrs.href === `legal/${slug}.html`), `El pie debe enlazar legal/${slug}.html`);
+const consent = nodes.find(node => node.attrs.id === 'contact-consent');
+assert.ok(descendants(nodes.find(node => node.tag === 'label' && node.attrs.for === 'contact-consent')).some(node => node.tag === 'a' && node.attrs.href === 'legal/politica-de-privacidad.html'), 'La casilla de consentimiento enlaza la Política de Privacidad');
+assert.ok(consent && 'required' in consent.attrs && !('checked' in consent.attrs), 'La casilla de consentimiento es obligatoria y no viene marcada');
+for (const name of ['twitter:card', 'twitter:title', 'twitter:description', 'twitter:image']) {
+  assert.ok(nodes.some(node => node.tag === 'meta' && node.attrs.name === name && node.attrs.content), `Falta ${name}`);
+}
+assert.ok(nodes.some(node => node.tag === 'link' && node.attrs.rel === 'apple-touch-icon'), 'Falta apple-touch-icon');
+assert.ok(nodes.some(node => node.tag === 'link' && node.attrs.rel === 'icon' && /\.ico$/.test(node.attrs.href)), 'Falta favicon.ico');
+const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+for (const slug of legalPages) assert.ok(sitemap.includes(`https://cuatromineros.com/legal/${slug}.html`), `sitemap.xml sin ${slug}`);
+assert.match(fs.readFileSync(path.join(root, 'js/analytics.js'), 'utf8'), /const GA_MEASUREMENT_ID = '[^']*';/, 'Analítica: ID configurable');
+assert.doesNotMatch(html, /googletagmanager/, 'gtag.js solo se carga desde analytics.js tras el consentimiento');
+const footerPlaceholders = [...html.matchAll(/\[[A-ZÁÉÍÓÚÑ][^\]<]{3,}\]/g)].map(match => `index.html: ${match[0]}`);
+const pending = [...footerPlaceholders, ...legalPlaceholders];
 console.log(`OK: contenido final, ${chapterIds.length} capítulos en orden, semántica/anclas y ${resources.size} recursos locales.`);
 console.log('OK: sintaxis JavaScript, fuentes WOFF2, alternativa de movimiento reducido y foco declarados.');
+console.log('OK: indexación (sin hidden), textos legales, consentimiento, iconos, tarjetas sociales y sitemap.');
+if (pending.length) {
+  console.log(`AVISO: faltan ${pending.length} datos legales por completar antes de publicar (no bloquea la prueba):`);
+  for (const item of pending) console.log('  ' + item);
+}
+
 
 async function verifyServer(handlerOnly = false) {
   const { respond } = require('./preview.cjs');
@@ -218,7 +265,7 @@ async function verifyServer(handlerOnly = false) {
     req.on('error', reject);
     req.end();
   });
-  const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.avif': 'image/avif', '.woff2': 'font/woff2' };
+  const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.webp': 'image/webp', '.avif': 'image/avif', '.woff2': 'font/woff2' };
   try {
     for (const filename of resources) {
       const response = await request('/' + filename.split('/').map(encodeURIComponent).join('/'));

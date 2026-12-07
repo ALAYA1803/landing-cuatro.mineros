@@ -2,7 +2,7 @@
 (function initialize() {
   'use strict';
 
-  if (document.querySelector('[data-landing]').hidden) {
+  if (document.documentElement.dataset.access === 'locked') {
     document.addEventListener('mineros:access-granted', initialize, { once: true });
     return;
   }

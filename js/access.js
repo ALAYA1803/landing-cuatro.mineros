@@ -1,5 +1,6 @@
 (function () {
   'use strict';
+  const root = document.documentElement;
   const gate = document.querySelector('[data-access-gate]');
   const landing = document.querySelector('[data-landing]');
   const question = gate.querySelector('[data-access-question]');
@@ -7,10 +8,13 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let leaving = false;
 
+  // El contenido está en el HTML para que los buscadores lo lean, pero queda inerte
+  // (sin foco, sin lectores de pantalla) mientras la pantalla de acceso lo cubre.
+  root.dataset.access = 'locked';
+  landing.inert = true;
+
   async function enter() {
     leaving = true;
-    landing.inert = true;
-    landing.hidden = false;
     gate.inert = true;
     if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
@@ -38,6 +42,7 @@
     gate.hidden = true;
     gate.removeAttribute('data-access-exiting');
     landing.inert = false;
+    root.dataset.access = 'granted';
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     document.dispatchEvent(new Event('mineros:access-granted'));
     document.getElementById('contenido').focus({ preventScroll: true });

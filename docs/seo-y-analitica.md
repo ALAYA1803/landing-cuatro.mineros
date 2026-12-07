@@ -28,22 +28,8 @@
 Eventos: `edad_confirmada`, `generate_lead`, `cambio_idioma`, `inspeccion_3d`, `clic_correo`, `clic_red_social`.
 
 ### Cookies y consentimiento
-Por defecto GA4 arranca con el consentimiento denegado: no crea cookies, pero sí envía señales
-sin cookies a Google, y los informes serán muy limitados. Para informes completos hace falta un
-aviso con opción de aceptar o rechazar que llame a `window.MinerosAnalytics.allow()`.
-Antes de activarlo, publica una política de privacidad y haz revisar tus obligaciones (Ley 29733).
-
-## Posicionamiento
-- La verificación de edad oculta el contenido hasta aceptar. Está en el HTML, pero conviene
-  comprobar en Search Console qué texto procesa Google.
-- El inglés se cambia en el navegador y no tiene URL propia: Google indexará el español.
-  Para posicionar en inglés haría falta una página `/en/` con `hreflang`.
-- Contenido que suma: preguntas frecuentes (qué es la uva Quebranta, cómo se sirve, recetas con medidas),
-  puntos de venta y premios reales cuando existan.
-- Ficha de Perfil de Empresa en Google, si hay un local o zona de atención.
-- Enlaza el dominio desde Instagram y TikTok y busca menciones de medios, bares y tiendas.
-- No inventes reseñas ni premios, ni repitas palabras clave sin sentido.
-- La publicidad de alcohol tiene reglas propias: mantén la advertencia y la restricción de edad.
-
-## Medición de velocidad
-Prueba el dominio en pagespeed.web.dev desde móvil. Objetivos: LCP ≤ 2,5 s, INP ≤ 200 ms, CLS ≤ 0,1.
+`js/analytics.js` no hace nada mientras `GA_MEASUREMENT_ID` esté vacío: sin banner, sin scripts de
+Google y sin cookies. Con un ID válido, tras la pantalla de edad aparece un aviso con «Aceptar» y
+«Rechazar». `gtag.js` solo se descarga si se acepta, y la decisión se guarda en
+`localStorage['mineros-cookies']`. El enlace «Preferencias de cookies» del pie permite cambiarla.
+Antes de activarlo, revisa `legal/politica-de-cookies.html` para que describa lo que midas.
