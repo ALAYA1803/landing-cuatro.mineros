@@ -29,7 +29,7 @@
   const steps = journey ? journey.querySelectorAll('[data-step]').length : 0;
   const compact = matchMedia('(max-width: 760px)');
 
-  // Un fotograma clave por tramo. x: fracción del ancho; s: alto del estuche frente al lienzo;
+  // Un fotograma clave por tramo (cinco tarjetas: las recetas viven en la sección de coctelería). x: fracción del ancho; s: alto del estuche frente al lienzo;
   // r: giro en vueltas. Botella (b) y estuche (t) se calculan solo desde la posición del scroll.
   const keys = ['bx', 'by', 'bs', 'br', 'tx', 'ty', 'ts', 'tr'];
   const frames = rows => rows.map(row => Object.fromEntries(keys.map((key, i) => [key, row[i]])));
@@ -38,9 +38,7 @@
     [-.15, -.035, .81, .22, -.34, -.045, .70, .16],
     [.13, -.035, .76, .50, .32, -.035, .76, .50],
     [-.21, -.205, 1.10, 1.00, -.41, -.03, .50, .82],
-    [.31, -.035, .74, 1.18, .12, -.035, .75, 1.08],
-    [-.12, -.035, .75, 1.84, -.32, -.035, .73, 1.82],
-    [-.075, .08, .54, 2.00, .085, .08, .54, 2.00]
+    [-.075, .08, .54, 2.00, .085, .08, .54, 1.00]
   ]);
   // En móvil las piezas ocupan la mitad superior y las tarjetas la inferior.
   const narrow = frames([
@@ -48,9 +46,7 @@
     [.12, .15, .47, .22, -.24, .14, .39, .16],
     [-.18, .16, .45, .50, .19, .16, .45, .50],
     [0, .13, .56, 1.00, -.64, .16, .35, .82],
-    [.20, .18, .42, 1.18, -.19, .18, .42, 1.08],
-    [-.20, .18, .42, 1.84, .19, .18, .42, 1.82],
-    [-.19, .157, .48, 2.00, .20, .157, .48, 2.00]
+    [-.19, .157, .48, 2.00, .20, .157, .48, 1.00]
   ]);
   const clamp = value => Math.min(1, Math.max(0, value));
   const ease = value => value * value * (3 - 2 * value);

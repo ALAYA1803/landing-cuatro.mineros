@@ -189,6 +189,14 @@ for (const article of cocktails) {
   assert.equal(article.attrs['data-scene'], 'cocktail', 'Cada copa tiene su propio tramo de scroll');
   assert.match(descendants(article).find(node => node.tag === 'img')?.attrs.src || '', /^assets\/editorial\/[^/]+\.webp$/);
 }
+// Cotizador en hoja: precio, número y tramos configurables desde el HTML; envía a WhatsApp.
+const quote = byId.get('cotizar');
+assert.equal(quote?.tag, 'dialog', 'El cotizador debe ser una hoja <dialog id="cotizar">');
+const quoteForm = descendants(quote).find(node => 'data-quote' in node.attrs);
+assert.ok(quoteForm && Number(quoteForm.attrs['data-price']) > 0, 'El cotizador necesita data-price');
+assert.match(quoteForm.attrs['data-whatsapp'] || '', /^51\d{9}$/, 'WhatsApp con código de país 51 y 9 dígitos');
+assert.match(quoteForm.attrs['data-tiers'] || '', /^\d+:\d+(,\d+:\d+)*$/, 'Tramos de descuento con formato botellas:porcentaje');
+assert.ok(scriptPaths.includes('js/cotizador.js'), 'Falta js/cotizador.js');
 // Pre-lanzamiento: indexación, textos legales, consentimiento y SEO de compartir.
 assert.ok(!/<!--[\s\S]*?TEMPORAL[\s\S]*?-->/.test(html), 'Retirar los comentarios TEMPORAL antes de publicar');
 const accessSource = fs.readFileSync(path.join(root, 'js/access.js'), 'utf8');

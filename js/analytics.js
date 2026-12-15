@@ -38,6 +38,7 @@
     const track = (name, data) => { if (window['ga-disable-' + GA_MEASUREMENT_ID] !== true) gtag('event', name, data || {}); };
     document.addEventListener('mineros:access-granted', () => track('edad_confirmada'));
     document.addEventListener('mineros:contact-sent', () => track('generate_lead', { method: 'formulario' }));
+    document.addEventListener('mineros:quote-sent', event => track('generate_lead', { method: 'whatsapp', currency: 'PEN', value: event.detail?.total, botellas: event.detail?.botellas }));
     document.addEventListener('mineros:language', () => track('cambio_idioma', { idioma: document.documentElement.lang }));
     document.addEventListener('click', event => {
       if (event.target.closest('.inspect-open')) track('inspeccion_3d');

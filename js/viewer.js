@@ -100,6 +100,7 @@
     loadOnApproach.observe(product);
   }
 
+  const inspectButton = product?.querySelector('.inspect-open');
   let lenis;
   let activeLink;
   let controlPoints = [];
@@ -135,6 +136,11 @@
     // Un solo color para ambos: marfil si alguno cae sobre oscuro. El que quede sobre
     // claro se apoya en una sombra difusa en vez de un contorno.
     const anyDark = onDark.includes(true);
+    // «Inspeccionar 3D» solo aparece cuando el escenario del pisco ya ocupa la pantalla.
+    if (inspectButton) {
+      const stage = product.getBoundingClientRect();
+      inspectButton.toggleAttribute('data-docked', stage.top <= viewportHeight * .08 && stage.bottom >= viewportHeight * .6);
+    }
     header.dataset.tone = anyDark ? 'light' : 'dark';
     controlPoints.forEach((point, index) => point.control.toggleAttribute('data-veil', anyDark && !onDark[index]));
 
@@ -265,22 +271,62 @@
       });
     }
 
-    // Cada hoja sube a su ritmo; las delanteras crecen, cruzan y se desenfocan.
+    // Cada hoja sube a su ritmo según su plano: el fondo apenas se mueve, el medio acompaña
+    // y el frente cruza rápido, crece y se desenfoca como si pasara junto a la cámara.
+    const planes = {
+      back: { travel: 60, drift: 8, grow: [1.04, .94], soft: [.15, 1], sharp: [.85, 0] },
+      mid: { travel: 125, drift: 16, grow: [.96, 1.06] },
+      front: { travel: 230, drift: 34, grow: [.88, 1.28], soft: [0, 1], sharp: [1, 0] }
+    };
     document.querySelectorAll('[data-leaf]').forEach(leaf => {
       if (!leaf.offsetWidth) return;
-      const front = leaf.dataset.leaf === 'front';
-      const travel = (front ? 190 : 70) * (compact ? .6 : 1);
+      const plane = planes[leaf.dataset.leaf] || planes.back;
+      const travel = plane.travel * (compact ? .6 : 1);
       const inward = leaf.classList.contains('leaf--left') ? 1 : -1;
       const timeline = gsap.timeline({
         defaults: { ease: 'none', duration: 1 },
         scrollTrigger: { trigger: leaf, start: 'top bottom', end: 'bottom top', scrub: compact ? .2 : .6 }
       });
       timeline.fromTo(leaf.querySelector('.leaf-move'),
-        { y: travel, x: 0, rotation: -8 * inward, scale: front ? .9 : 1.04 },
-        { y: -travel, x: inward * (front ? 28 : 10), rotation: 12 * inward, scale: front ? 1.22 : .94, force3D: true }, 0);
-      timeline.fromTo(leaf.querySelector('.leaf-soft'), { opacity: front ? 0 : .15 }, { opacity: 1, ease: 'power1.in' }, 0);
-      timeline.fromTo(leaf.querySelector('.leaf-sharp'), { opacity: front ? 1 : .85 }, { opacity: 0, ease: 'power2.in' }, 0);
+        { y: travel, x: 0, rotation: -8 * inward, scale: plane.grow[0] },
+        { y: -travel, x: inward * plane.drift, rotation: 12 * inward, scale: plane.grow[1], force3D: true }, 0);
+      if (plane.soft) {
+        timeline.fromTo(leaf.querySelector('.leaf-soft'), { opacity: plane.soft[0] }, { opacity: plane.soft[1], ease: 'power1.in' }, 0);
+        timeline.fromTo(leaf.querySelector('.leaf-sharp'), { opacity: plane.sharp[0] }, { opacity: plane.sharp[1], ease: 'power2.in' }, 0);
+      }
     });
+
+    // Paralaje de puntero para el follaje: un solo par de variables en la raíz, suavizado.
+    let stopPointer = () => {};
+    if (wheel) {
+      const aim = { x: 0, y: 0 };
+      const now = { x: 0, y: 0 };
+      let running = false;
+      const follow = () => {
+        now.x += (aim.x - now.x) * .07;
+        now.y += (aim.y - now.y) * .07;
+        root.style.setProperty('--px', now.x.toFixed(4));
+        root.style.setProperty('--py', now.y.toFixed(4));
+        running = Math.abs(aim.x - now.x) + Math.abs(aim.y - now.y) > .001;
+        if (running) requestAnimationFrame(follow);
+      };
+      const onPointer = event => {
+        aim.x = event.clientX / window.innerWidth * 2 - 1;
+        aim.y = event.clientY / window.innerHeight * 2 - 1;
+        if (!running) { running = true; requestAnimationFrame(follow); }
+      };
+      const onLeave = () => { aim.x = 0; aim.y = 0; if (!running) { running = true; requestAnimationFrame(follow); } };
+      window.addEventListener('pointermove', onPointer, { passive: true });
+      document.documentElement.addEventListener('pointerleave', onLeave);
+      window.addEventListener('blur', onLeave);
+      stopPointer = () => {
+        window.removeEventListener('pointermove', onPointer);
+        document.documentElement.removeEventListener('pointerleave', onLeave);
+        window.removeEventListener('blur', onLeave);
+        root.style.removeProperty('--px');
+        root.style.removeProperty('--py');
+      };
+    }
 
     // Cada tarjeta se asienta al entrar en su tramo y cede el paso al salir.
     document.querySelectorAll('[data-journey] [data-step]').forEach((step, index, all) => {
@@ -314,6 +360,7 @@
 
     return () => {
       document.removeEventListener('visibilitychange', handleVisibility);
+      stopPointer();
       gsap.ticker.remove(tick);
       lenis?.destroy();
       lenis = undefined;
